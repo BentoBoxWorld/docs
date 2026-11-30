@@ -31,11 +31,11 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. This addon is one of the first one which uses this functionality. We tried to be as simple as possible for customization, however, some features requires explanation.
+This addon uses BentoBox's customizable GUI templates. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"
-    To customize Addon GUI's you need to have version 1.1. This is a first version that has implemented them. Addon will create a new directory under `/plugins/BentoBox/addons/CheckMeOut` with a name `panels`
+    The addon creates a new directory under `/plugins/BentoBox/addons/CheckMeOut` with a name `panels`
 
     Currently you can customize 1 GUI:
 
@@ -177,7 +177,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ### Events
 
-Since BentoBox 1.17 API implemented a feature that solved an issue with classloaders. Plugins that wants to use events directly, now can do it.
+Plugins can listen to this addon's events directly.
 
 You just need to add CheckMeOut to your project as dependency. You can use Maven for that:
 

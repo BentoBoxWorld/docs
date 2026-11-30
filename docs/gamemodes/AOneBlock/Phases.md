@@ -194,7 +194,7 @@ fixedBlocks:
 
 ### `holograms`
 
-Same numbering, but the value is the text to float above the magic block. Legacy `&` colour codes, `&#RRGGBB` hex colours and [MiniMessage](https://docs.advntr.dev/minimessage/format.html) tags (gradients included) all work and can be mixed *(hex and MiniMessage since 1.27.0)*. The same syntaxes are accepted in the action bar and in locale strings.
+Same numbering, but the value is the text to float above the magic block. Legacy `&` colour codes, `&#RRGGBB` hex colours and [MiniMessage](https://docs.advntr.dev/minimessage/format.html) tags (gradients included) all work and can be mixed. The same syntaxes are accepted in the action bar and in locale strings.
 
 ```yaml
 holograms:
@@ -210,8 +210,8 @@ The very first hologram — the one shown before phase 1 begins — lives in the
 
 ## Phase order and length — `phases_index.yml`
 
-!!! new "Since AOneBlock 1.26.0"
-    Phase order and length are **not** taken from the file names or the top-level keys any more. `phases_index.yml` is the source of truth.
+!!! note "Phase order comes from the index"
+    Phase order and length are **not** taken from the file names or the top-level keys. `phases_index.yml` is the source of truth.
 
 ```yaml
 phases:
@@ -265,7 +265,7 @@ The easiest way to change all of this is in game with `/[admin_command] phases`,
   end-commands: [ ... ]
   end-commands-first-time: [ ... ]
   requirements: { ... }
-  finale: { ... }             # optional boss that ends the phase (1.29.0+)
+  finale: { ... }             # optional boss that ends the phase
 ```
 
 === "name"
@@ -334,9 +334,7 @@ end-commands-first-time:
 
 ## Phase finales — the boss that ends a phase
 
-*Added in AOneBlock 1.29.0.*
-
-A phase with a `finale:` section ends with a boss fight. When the last block of the phase is mined, the magic block seals itself and the boss spawns on top of it. The phase does not change until the boss is dead. A phase with no `finale:` section ends the way it always has.
+A phase with a `finale:` section ends with a boss fight. When the last block of the phase is mined, the magic block seals itself and the boss spawns on top of it. The phase does not change until the boss is dead. A phase with no `finale:` section moves straight on to the next phase.
 
 ```yaml
   finale:
@@ -370,17 +368,17 @@ Finales are skipped on Peaceful difficulty, because the boss could not spawn.
 | Option | What it does | Default |
 |---|---|---|
 | `boss` | `EntityType` of the boss. `GIANT` has no AI in vanilla; AOneBlock gives it one, which needs Paper. With `mythic-boss`, this is the optional fallback | Required, unless `mythic-boss` is set |
-| `mythic-boss` | A [MythicMobs](#mythicmobs-bosses-and-minions) mob type to use as the boss instead (1.30.0+) | None |
-| `mythic-level` | Level of the MythicMobs boss and of `mythic-minions` (1.30.0+) | `1` |
+| `mythic-boss` | A [MythicMobs](#mythicmobs-bosses-and-minions) mob type to use as the boss instead | None |
+| `mythic-level` | Level of the MythicMobs boss and of `mythic-minions` | `1` |
 | `name` | Display name. MiniMessage or legacy `&` codes. Set it for a `mythic-boss` too, or the boss bar shows its type id | The mob's name |
-| `health` | Base max health. `0` keeps the mob's own health (1.30.0+). The server's limit is 1024 unless you raise `settings.attribute.maxHealth` in `spigot.yml` | `100`, or `0` for a `mythic-boss` |
+| `health` | Base max health. `0` keeps the mob's own health. The server's limit is 1024 unless you raise `settings.attribute.maxHealth` in `spigot.yml` | `100`, or `0` for a `mythic-boss` |
 | `scale` | Size multiplier. `1` is normal size | `1`, or the mob's own size for a `mythic-boss` |
 | `damage` | Attack damage. Omit it or use `0` for the mob's own | The mob's own |
 | `speed` | Movement speed. Omit it or use `0` for the mob's own | The mob's own |
 | `void-respawn` | `true`: a boss knocked into the void comes back to the magic block. `false`: the void kills it, and that counts as a win | `true` |
 | `warning` | How many blocks before the end the warning starts. `0` for no warning | `20` |
 | `minions` | Mobs that spawn with the boss, as `TYPE: count` | None |
-| `mythic-minions` | MythicMobs mobs that spawn with the boss, as `type: count`. They use `mythic-level` (1.30.0+) | None |
+| `mythic-minions` | MythicMobs mobs that spawn with the boss, as `type: count`. They use `mythic-level` | None |
 | `drops` | Items dropped when the boss dies, as `MATERIAL: amount` | None |
 | `commands` | Commands run every time the boss is defeated. Same prefixes and placeholders as [`end-commands`](#commands-on-phase-change) | None |
 | `first-time-commands` | Commands run only the first time the island defeats the boss | None |
@@ -388,8 +386,6 @@ Finales are skipped on Peaceful difficulty, because the boss could not spawn.
 The shipped [`0_plains.yml`](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/phases/0_plains.yml) documents every option in its comments. Your server's copy keeps the comments it was created with, so check the shipped file for options added in later versions.
 
 ### MythicMobs bosses and minions
-
-*Added in AOneBlock 1.30.0.*
 
 If the MythicMobs plugin is installed, a finale can use one of your MythicMobs mobs as its boss, and MythicMobs mobs as minions. BentoBox hooks into MythicMobs automatically; there is nothing to turn on.
 
@@ -518,7 +514,7 @@ custom-blocks:
 | `mythic-mob` | Spawns a MythicMob through BentoBox's hook. | MythicMobs plugin |
 | `itemsadder` | Block from [ItemsAdder](https://itemsadder.devs.beer/). | ItemsAdder plugin |
 | `nexo` | Block from [Nexo](https://polymart.org/resource/nexo.6901). | Nexo plugin |
-| `craftengine` | Block from [CraftEngine](https://github.com/Xiao-MoMi/craft-core). | CraftEngine plugin, BentoBox 3.15.0+ |
+| `craftengine` | Block from [CraftEngine](https://github.com/Xiao-MoMi/craft-core). | CraftEngine plugin |
 
 Custom blocks can also be used in `fixedBlocks`, as an object instead of a material name:
 

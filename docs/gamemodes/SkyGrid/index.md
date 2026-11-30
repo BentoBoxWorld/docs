@@ -27,7 +27,7 @@ SkyGrid's `config.yml` lists the blocks that make up the grid in each world, wit
 
 ### Spawner mobs
 
-Since SkyGrid 2.3.0 you choose which mobs come out of the grid's spawners. Each world has its own list, in the format `EntityType: weight`:
+You choose which mobs come out of the grid's spawners. Each world has its own list, in the format `EntityType: weight`:
 
 | World | List |
 |---|---|
@@ -54,7 +54,7 @@ Changes only affect chunks generated afterwards.
 
 ### Grid height and alignment
 
-Grid blocks are placed every 4 blocks. Since 2.3.0, `world.skygrid-height` is rounded to the nearest multiple of 4 (maximum 252), so the centre of each player's area is on a grid layer.
+Grid blocks are placed every 4 blocks. `world.skygrid-height` is rounded to the nearest multiple of 4 (maximum 252), so the centre of each player's area is on a grid layer.
 
 `world.start-x`, `world.start-z` and `world.space-around-players` should also be multiples of 4. SkyGrid logs a warning if they aren't, but doesn't change them, because that would move every area in an existing world.
 

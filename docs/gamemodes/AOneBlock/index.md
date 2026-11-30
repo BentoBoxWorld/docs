@@ -34,22 +34,22 @@ The main `config.yml` file contains basic information about game-mode addon setu
 After addon is successfully installed, it will create a config.yml file. Every option in this file comes with comments about them. Please check file for more information.
 You can find the latest config file: [config.yml](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/resources/config.yml)
 
-!!! new "Since AOneBlock 1.27.0 — `island.save-every`"
+!!! info "`island.save-every`"
     How often island progress is written to the database, in blocks broken. Progress is also saved on every phase change, when a player logs out, and at shutdown, so this only decides how much can be lost if the server dies *without* shutting down cleanly (a crash, a `kill -9`, a hosting-panel force-restart). Lower is safer but writes more often; the minimum is `1`.
 
-    Default: `10` (replacing the old hardcoded 50). Existing configs pick up the default automatically.
+    Default: `10`. Existing configs pick up the default automatically.
 
-!!! new "Since AOneBlock 1.29.0 — `island.phase-finales`"
+!!! info "`island.phase-finales`"
     Whether phases end with a boss fight. A phase whose file has a `finale:` section ends with a boss that must be defeated before the magic block moves on to the next phase. Set this to `false` to turn all finales off. See [Phase finales](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
     Default: `true`. It is added to existing configs automatically.
 
-!!! new "Since AOneBlock 1.30.0 — `island.teams-disabled`"
+!!! info "`island.teams-disabled`"
     Turns off the team system in AOneBlock worlds. Players cannot invite, accept invites, kick, leave, promote, demote or change the island owner. Trust and coop still work. After turning it on, run `/obadmin team disbandall` once to remove existing team members.
 
     Default: `false`. It is added to existing configs automatically.
 
-!!! new "Since AOneBlock 1.30.0 — `world.structure-settings`"
+!!! info "`world.structure-settings`"
     Turns individual vanilla structures on or off in AOneBlock worlds, overriding the global `world.disabled-structures` list in BentoBox's `config.yml`. The key is the vanilla structure id; `false` disables it and `true` forces it on. Structures you don't list follow the BentoBox setting. AOneBlock's own void generator places no structures, so this only matters with `use-own-generator: true`.
 
     ```yaml
@@ -63,8 +63,7 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 
 ### The Phase Index — `phases_index.yml`
 
-!!! new "Added in AOneBlock 1.26.0"
-    `phases_index.yml` sits next to the `phases` folder and is the source of truth for which phases load, in what order, how long each one is, and which Minecraft version each one needs. It is read **before** any phase file is parsed, so a phase that needs a newer Minecraft version is skipped without its YAML — and any items inside it — ever being touched.
+`phases_index.yml` sits next to the `phases` folder and is the source of truth for which phases load, in what order, how long each one is, and which Minecraft version each one needs. It is read **before** any phase file is parsed, so a phase that needs a newer Minecraft version is skipped without its YAML — and any items inside it — ever being touched.
 
 Each entry in the `phases:` list takes these fields:
 
@@ -82,16 +81,16 @@ Start blocks are **computed**: they are the running sum of the lengths of the en
 
 A top-level `adminLengths: true` is written automatically the first time you edit a length in `/[admin_command] phases`. From then on reconciliation never recomputes lengths, so your values survive later file additions, renames and upgrades.
 
-A top-level `shippedPhases` list is also written automatically (since 1.28.0). It records every phase this server has been offered from the addon jar. Leave it in place: it is how AOneBlock tells a phase you removed on purpose from a new one shipped in an upgrade.
+A top-level `shippedPhases` list is also written automatically. It records every phase this server has been offered from the addon jar. Leave it in place: it is how AOneBlock tells a phase you removed on purpose from a new one shipped in an upgrade.
 
 #### Reconciliation
 
-!!! note "Since 1.26.1 the phases folder is the source of truth"
+!!! note "The phases folder is the source of truth"
     The index is reconciled with the files actually on disk on every load, and on every save from the admin panel, so what `/[admin_command] phases` shows is what your server really runs. Watch the startup log for lines beginning `Phase index:` — they say exactly what was changed.
 
 - An entry whose file was **renamed across addon versions** is re-pointed at your file by phase name, so the phase loads again.
 - An entry whose file is **missing but shipped in the jar** is restored automatically, since files in `phases/` are never overwritten.
-- *(1.28.0)* A **phase shipped in a newer addon version** is added once, on the first start after the upgrade, if it is not in the index and not yet in `shippedPhases`. It goes straight after the phase that precedes it in the shipped order, even if you have moved that phase, and its phase and chest files are copied into `phases/`. The log shows `Phase index: added new phase <name>`.
+- A **phase shipped in a newer addon version** is added once, on the first start after the upgrade, if it is not in the index and not yet in `shippedPhases`. It goes straight after the phase that precedes it in the shipped order, even if you have moved that phase, and its phase and chest files are copied into `phases/`. The log shows `Phase index: added new phase <name>`.
 - **Custom phase files** dropped into the folder are added automatically. A numeric key slots in at its legacy start block; anything else is appended at the end for you to arrange in the panel.
 - Entries whose files are gone for good are removed with a warning, so the panel never lists phases that do not exist.
 - When repair was needed, lengths are recomputed from your files' legacy start-block keys, preserving the layout your server actually ran before the index existed — unless `adminLengths` is set.
@@ -112,8 +111,8 @@ There are two files per phase - a file that contains the blocks and mobs, and a 
 
 The first number of any file is how many blocks need to be mined to reach that phase. This is the phase's key number.
 
-!!! tip "Numbers in phase file names are optional since 1.26.1"
-    Custom phase files no longer need a numeric start block in the file name or as the YAML section key — `desert.yml` with a `desert:` section works. Chest files still pair by file name (`<file>_chests.yml`). The numbers in the shipped files are historical: with the index in charge, the panel's start and length values are the truth. Numeric keys remain useful because they tell reconciliation where a file belongs and how long it was.
+!!! tip "Numbers in phase file names are optional"
+    Custom phase files don't need a numeric start block in the file name or as the YAML section key — `desert.yml` with a `desert:` section works. Chest files still pair by file name (`<file>_chests.yml`). The numbers in the shipped files are historical: with the index in charge, the panel's start and length values are the truth. Numeric keys remain useful because they tell reconciliation where a file belongs and how long it was.
 
 === "name"
     !!! summary "Description"
@@ -166,7 +165,7 @@ The first number of any file is how many blocks need to be mined to reach that p
 
 === "requiredMinecraftVersion"
     !!! summary "Description"
-        Since 1.26.0, a phase, a single block, or a single mob can declare the minimum Minecraft version it needs. Anything the server is too old for is skipped with a single info log line instead of throwing `Tried to load invalid item` or `ConfigurationSerialization` errors.
+        A phase, a single block, or a single mob can declare the minimum Minecraft version it needs. Anything the server is too old for is skipped with a single info log line instead of throwing `Tried to load invalid item` or `ConfigurationSerialization` errors.
 
         At the phase level the value belongs in `phases_index.yml` as well, so the phase can be skipped before its file is parsed at all. Set at the phase level, the phase takes up no blocks on an older server and the phases after it collapse up.
 
@@ -255,7 +254,7 @@ The first number of any file is how many blocks need to be mined to reach that p
 === "requirements"
     !!! summary "Description"
         `requirements` section allows limiting access to the next phase until specified requirements are met.
-        Currently, there are 5 requirement fields:
+        There are 5 requirement fields:
     
         - `economy-balance` - the minimum player's economy balance (Requires Vault and an economy plugin)
         - `bank-balance` - the minimum island bank balance (requires Bank Addon)
@@ -317,7 +316,7 @@ The first number of any file is how many blocks need to be mined to reach that p
 
 === "Custom Blocks"
     !!! summary "Description"
-        Since version 1.11 you can now specify custom blocks (thanks to [@HSGamer](https://github.com/HSGamer)).
+        You can specify custom blocks (thanks to [@HSGamer](https://github.com/HSGamer)).
         You can do it in both places: blocks and fixed-blocks. 
         
         To define custom blocks in `blocks` section, you need to add `-` before each element.
@@ -333,7 +332,7 @@ The first number of any file is how many blocks need to be mined to reach that p
           - `mob`: uses Spawn Entity API to create requested entity. Requires `mob` field, and optionally `underlying-block` field (default: STONE)
           - `itemsadder`: uses [ItemsAdder](https://itemsadder.devs.beer/) API to create block. Requires `id` field. ItemsAdder plugin must be installed.
           - `nexo`: uses [Nexo](https://polymart.org/resource/nexo.6901) API to create block. Requires `id` field. Nexo plugin must be installed.
-          - `craftengine`: uses [CraftEngine](https://github.com/Xiao-MoMi/craft-core) API to create block. Requires `id` field. CraftEngine plugin must be installed. Requires BentoBox 3.15.0+.
+          - `craftengine`: uses [CraftEngine](https://github.com/Xiao-MoMi/craft-core) API to create block. Requires `id` field. CraftEngine plugin must be installed.
 
     !!! example "Example"
         ```yaml
@@ -389,7 +388,7 @@ In the chests file, it just has the phase number and a chests section.
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. This addon is one of the first one which uses this functionality. We tried to be as simple as possible for customization, however, some features requires explanation.
+AOneBlock uses BentoBox's customizable GUI system. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"
@@ -450,21 +449,21 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     - `/[player_command] phases`: opens a GUI that allows the viewing and choosing of phases.
     - `/[player_command] setcount <number>`: allows changing the current phase where `<number>` is the phase start number.
     - `/[player_command] check`: spawns particles around the magic block or respawns it, if for some reason it was missing.
-    - `/[player_command] bossbar`: toggles the boss bar display showing phase progress. (Since 1.21.2, requires `bossbar: true` in config)
-    - `/[player_command] actionbar`: toggles the action bar display showing phase progress. (Since 1.21.2, requires `actionbar: true` in config)
+    - `/[player_command] bossbar`: toggles the boss bar display showing phase progress. (Requires `bossbar: true` in config)
+    - `/[player_command] actionbar`: toggles the action bar display showing phase progress. (Requires `actionbar: true` in config)
 
 === "Admin commands"
     - `/[admin_command] sanity [<phase>]`: sends a message if phases (or `<phase>`) chests are correct.
     - `/[admin_command] setcount <player> <number>`: allows changing the current phase to a `<player>` where `<number>` is the phase start number.
     - `/[admin_command] setchest <phase> <rarity>`: saves a chest that player is looking at into `<phase>` chests section with `<rarity>`.
-    - `/[admin_command] phases`: opens the phase order editor. (Since 1.26.0)
+    - `/[admin_command] phases`: opens the phase order editor.
 
     ??? tip "Using the phase order editor"
         `/[admin_command] phases` shows every phase in order with its computed start block, length and state. It edits `phases_index.yml`, and drops and toggles save the index and reload the phases immediately.
 
         - **Left-click** a phase to pick it up — the rest shrink left. Click where it should go to shove the others right and drop it, or use the drop-at-end slot. Click anywhere else, or close the panel, to put it back without saving.
         - **Right-click** toggles a phase on or off.
-        - **Shift-left-click** sets a phase's length (since 1.26.1). The panel closes and a chat prompt shows the current length; type a whole number to apply it, or `cancel` to keep it. Invalid input re-prompts, and the prompt times out after 60 seconds. The first length edit writes `adminLengths: true` into the index so your values are never recomputed again.
+        - **Shift-left-click** sets a phase's length. The panel closes and a chat prompt shows the current length; type a whole number to apply it, or `cancel` to keep it. Invalid input re-prompts, and the prompt times out after 60 seconds. The first length edit writes `adminLengths: true` into the index so your values are never recomputed again.
 
         Disabled phases show as gray glass and version-locked ones as barriers — both can still be reordered. A phase with no configured icon uses its first block.
 
@@ -491,7 +490,7 @@ By default, BentoBox GameMode addons comes with the default sub-command set, how
     - `aoneblock.admin.sanity` - Let the player use the '/[admin_command] sanity' command. Default OP.
     - `aoneblock.admin.setchest` - Let the player use the '/[admin_command] setchest' command. Default OP.
     - `aoneblock.admin.setcount` - Let the player use the '/[admin_command] setcount' command. Default OP.
-    - `aoneblock.admin.phases` - Let the player use the '/[admin_command] phases' command to open the phase order editor. Default OP. (Since 1.26.0)
+    - `aoneblock.admin.phases` - Let the player use the '/[admin_command] phases' command to open the phase order editor. Default OP.
 
 By default, BentoBox GameMode addons comes with the default sub-permission set, however, each addon may introduce even more sub-permissions.
 
@@ -546,7 +545,7 @@ By default, BentoBox GameMode addons comes with [default placeholders set](../..
 ??? question "What phases are there?"
     There are 21 shipped phases, in this order: Plains, Underground, Winter, Ocean, Jungle, Swamp, Dungeon, Desert, The Nether, Plenty, Desolation, Deep Dark, The End, Lush Caves, Dripstone Caves, Mangrove Swamp, Meadow, Cherry Grove, Jagged Peaks, Sulfur Caves, and Dappled Forest.
 
-    Each phase features a set of blocks, items, and mobs appropriate for the setting. Since 1.29.0, each shipped phase also ends with its own boss; see [Phase finales](Phases.md#phase-finales-the-boss-that-ends-a-phase).
+    Each phase features a set of blocks, items, and mobs appropriate for the setting. Each shipped phase also ends with its own boss; see [Phase finales](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
     Sulfur Caves requires Minecraft 26.2 or later, and Dappled Forest requires Minecraft 26.3 or later. On older servers they are skipped and take up no blocks, so the previous phase runs to the loop point instead. You can reorder, disable and resize phases yourself with `/[admin_command] phases`, and add your own phase files to the `phases` folder.
 
@@ -622,20 +621,17 @@ By default, BentoBox GameMode addons comes with [default placeholders set](../..
     Be aware, magic block is located only in overworld.
 
 ??? question "What happens at the end of a phase?"
-    Since AOneBlock 1.29.0, when the last block of a phase is mined the magic block seals itself and a boss rises on top of it. The next phase doesn't start until the boss is dead. If everyone dies or leaves, the boss retreats, and hitting the magic block summons it again.
+    When the last block of a phase is mined the magic block seals itself and a boss rises on top of it. The next phase doesn't start until the boss is dead. If everyone dies or leaves, the boss retreats, and hitting the magic block summons it again.
 
-    Servers that upgraded from an older version don't have bosses until an admin adds a `finale:` section to their phase files. See [Phase finales](Phases.md#phase-finales-the-boss-that-ends-a-phase).
+    Servers that upgraded from before 1.29.0 don't have bosses until an admin adds a `finale:` section to their phase files. See [Phase finales](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
 ??? question "What is the end goal?"
     It's whatever you want it to be! 
 
 ??? question "How to use holograms?"
-    AOneBlock uses [Holographic Displays](https://dev.bukkit.org/projects/holographic-displays) for holograms if you use 1.12.3 and below.
-    You need to install this plugin to use holograms sections!
-    
-    However, since 1.13 version and Minecraft 1.19.4, you do not need any extra plugins for holograms. They will be displayed using Minecraft Text Entity.
+    Holograms are displayed with Minecraft text display entities, so no extra plugin is needed.
 
-    Hologram text accepts legacy `&` colour codes, `&#RRGGBB` hex colours and MiniMessage tags (gradients included) — the hex and MiniMessage forms since 1.27.0. See [Customizing Phases](Phases.md#holograms).
+    Hologram text accepts legacy `&` colour codes, `&#RRGGBB` hex colours and MiniMessage tags (gradients included). See [Customizing Phases](Phases.md#holograms).
 
 ??? question "Should I use the Levels addon?"
     It's up to you, but if you do be aware that levels could get high because players have an infinite block. 
@@ -648,7 +644,7 @@ By default, BentoBox GameMode addons comes with [default placeholders set](../..
 
 ## Api
 
-Since BentoBox 1.17 API implemented a feature that solved an issue with classloaders. Plugins that wants to use access to the code directly, now can do it.
+Plugins can use AOneBlock's API directly.
 
 You just need to add AOneBlock to your project as dependency. You can use Maven for that:
 
@@ -804,7 +800,7 @@ AOneBlock has some custom events that are called only in AOneBlock. But BentoBox
 
 === "PhaseFinaleStartEvent"
     !!! summary "Description"
-        Added in AOneBlock 1.29.0. This event is triggered when a [phase finale](Phases.md#phase-finales-the-boss-that-ends-a-phase) is about to start, before the boss spawns. It is cancellable: cancelling it skips the fight, so no boss spawns and the island moves on to the next phase.
+        This event is triggered when a [phase finale](Phases.md#phase-finales-the-boss-that-ends-a-phase) is about to start, before the boss spawns. It is cancellable: cancelling it skips the fight, so no boss spawns and the island moves on to the next phase.
 
         Link to the class: [PhaseFinaleStartEvent](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/java/world/bentobox/aoneblock/events/PhaseFinaleStartEvent.java)
 
@@ -828,7 +824,7 @@ AOneBlock has some custom events that are called only in AOneBlock. But BentoBox
 
 === "PhaseFinaleEndEvent"
     !!! summary "Description"
-        Added in AOneBlock 1.29.0. This event is triggered when a phase finale ends, either because the boss was defeated or because it left (everyone died or went away, or the boss was removed).
+        This event is triggered when a phase finale ends, either because the boss was defeated or because it left (everyone died or went away, or the boss was removed).
 
         Link to the class: [PhaseFinaleEndEvent](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/java/world/bentobox/aoneblock/events/PhaseFinaleEndEvent.java)
 

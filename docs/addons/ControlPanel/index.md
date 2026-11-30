@@ -84,16 +84,16 @@ The main configuration file has two settings:
     ```
 
 ??? note "template-file"
-    (**1.16.1+**) The template file that control panels are imported from. It is read when panels are first seeded and re-read on every `/{admin} bentobox reload`, so editing it and reloading applies your changes. It must exist in the addon folder (`plugins/BentoBox/addons/ControlPanel/`). The reload, the admin `import` command and the initial seeding all honour this setting, so you can point the addon at your own file.
+    The template file that control panels are imported from. It is read when panels are first seeded and re-read on every `/{admin} bentobox reload`, so editing it and reloading applies your changes. It must exist in the addon folder (`plugins/BentoBox/addons/ControlPanel/`). The reload, the admin `import` command and the initial seeding all honour this setting, so you can point the addon at your own file.
 
     Default: `controlPanelTemplate.yml`
 
 ### controlPanelTemplate.yml
 
-This file defines all control panels and their buttons. After editing it, run `/{admin} bentobox reload` (**1.16.1+**) or `/{admin} cp import` to load your changes.
+This file defines all control panels and their buttons. After editing it, run `/{admin} bentobox reload` or `/{admin} cp import` to load your changes.
 
-!!! warning "Reload replaces stored panels (1.16.1+)"
-    Panels live in BentoBox's database, and before 1.16.1 the template was only a one-time seed: editing it and running `bbox reload` silently did nothing unless you also ran `cp import`. Since **1.16.1** every reload wipes each active game mode's stored panels and re-imports them from the template file. Panels you *removed* from the template disappear too, and anything that existed only in the database is lost — keep all your changes in the template file.
+!!! warning "Reload replaces stored panels"
+    Panels live in BentoBox's database. Every reload wipes each active game mode's stored panels and re-imports them from the template file. Panels you *removed* from the template disappear too, and anything that existed only in the database is lost — keep all your changes in the template file.
 
 #### Panel structure
 
@@ -323,12 +323,12 @@ panel-list:
     ```
 
 ??? tip "Reloading after changes"
-    After editing `controlPanelTemplate.yml`, run `/{admin} bentobox reload` (since **1.16.1** this re-imports the template) or `/{admin} cp import`. Changes to `config.yml` also need `/{admin} bentobox reload`.
+    After editing `controlPanelTemplate.yml`, run `/{admin} bentobox reload` (this re-imports the template) or `/{admin} cp import`. Changes to `config.yml` also need `/{admin} bentobox reload`.
 
 ## FAQ
 
 ??? question "How can I change the ControlPanel?"
-    ControlPanel stores panels in the database, but you edit them through the template file. After making changes to `controlPanelTemplate.yml`, run `/{admin} bentobox reload` (**1.16.1+**) or import them with `/{admin} controlpanel import`. You can also create additional template files and import them by name: `/{admin} controlpanel import myPanels`, or point the `template-file` config option at your own file.
+    ControlPanel stores panels in the database, but you edit them through the template file. After making changes to `controlPanelTemplate.yml`, run `/{admin} bentobox reload` or import them with `/{admin} controlpanel import`. You can also create additional template files and import them by name: `/{admin} controlpanel import myPanels`, or point the `template-file` config option at your own file.
 
 ??? question "Can I have different panels for different users?"
     Yes. Define multiple panels in the template file, each with a different `permission` suffix. Then assign players the corresponding permission, e.g. `bskyblock.controlpanel.panel.vip`. Players without a specific panel permission see the panel marked `defaultPanel: true`.

@@ -28,7 +28,6 @@ Created and maintained by [tastybento](https://github.com/tastybento).
 **Command**: `/[player command] border`  
 **Description**: Turns the border on/off.  
 **Permission**: `[gamemode].border.toggle`. Default: `op`.  
-**Notes**: Since Version 3.0.0 it requires a permission.  
 
 ### border type {...}
 **Command**: `/[player command] border type {barrier | vanilla}`  
@@ -49,8 +48,8 @@ Created and maintained by [tastybento](https://github.com/tastybento).
 Each colour then needs its own permission: `[gamemode].border.color.red`, `[gamemode].border.color.green`, `[gamemode].border.color.blue` (or `[gamemode].border.color.*` for all). Default: `op`.  
 **Example**: `/[player command] border color green`  
 
-!!! warning "Permission changes in 4.8.5"
-    `[gamemode].border.color` was never declared before 4.8.5, so it silently fell back to op-only and ordinary players could not run the colour command at all. It is now declared with a `true` default.
+!!! warning "Upgrading from before 4.8.5"
+    `[gamemode].border.color` was undeclared before 4.8.5, so it fell back to op-only. It defaults to `true` now, so ordinary players can run the colour command unless you deny it.
 
     The declared node `[gamemode].bordertype` was also renamed to `[gamemode].border.bordertype`, which is the node the command really checks. If you granted or denied `[gamemode].bordertype` in LuckPerms (or similar), update the rule — the old node never had any effect.
 

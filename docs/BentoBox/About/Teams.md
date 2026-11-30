@@ -171,7 +171,7 @@ island:
 
 The invite cooldown stops players from repeatedly joining, finishing challenges, leaving, and rejoining.
 
-`invite-expiry-hours` was added in BentoBox 3.24.0; before that, invites did not expire. Invites that are open when you upgrade get one full expiry period from the first time they are checked. Set it to `0` to keep invites open, as before.
+Set `invite-expiry-hours` to `0` to keep invites open until they are accepted, rejected or withdrawn.
 
 ### Turning teams off
 

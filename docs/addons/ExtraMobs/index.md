@@ -63,7 +63,7 @@ The latest `config.yml` can be found [here](https://github.com/BentoBoxWorld/Ext
     Default: `0.1`
 
 ??? note "gamemode-settings"
-    Per-GameMode replacement rules that override the global chances above. Added in 1.15.0.
+    Per-GameMode replacement rules that override the global chances above.
 
     Each key is the exact GameMode addon name (case-sensitive), and each GameMode may define up to three environment sections — `world:` for the overworld, `nether:`, and `end:`. Each section is a list of rules with `old` (the `EntityType` to replace), `new` (the replacement `EntityType`), and `chance` (0.0–1.0).
 

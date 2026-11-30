@@ -14,7 +14,7 @@ The following are switched per-world:
 * Experience
 * Health
 * Game mode (creative, survival, etc.)
-* Money (per-world economy, added in 1.18.0 — **off by default since 1.19.3**, enable with `options.money: true`)
+* Money (per-world economy, **off by default**, enable with `options.money: true`)
 
 ## How to use
 
@@ -95,10 +95,10 @@ worlds:
 - caveblock-world
 - poseidon_world
 - stranger_world
-- skygrid-world     # added to the default config in 1.19.2
-- raft_world        # added in 1.19.2
-- brix_world        # added in 1.19.2
-- parkour_world     # added in 1.19.2
+- skygrid-world
+- raft_world
+- brix_world
+- parkour_world
 - tradewinds_world
 ```
 
@@ -119,8 +119,8 @@ options:
   experience: true
   ender-chest: true
   statistics: true
-  money: false         # Per-world money (added in 1.18.0). Off by default since 1.19.3. Requires Vault.
-  # Per-island inventory switching (added in 1.17.0)
+  money: false         # Per-world money. Requires Vault.
+  # Per-island inventory switching
   # The world-level option must also be true for the island option to take effect.
   islands:
     active: true       # Enable per-island switching overall
@@ -132,14 +132,14 @@ options:
     experience: false
     ender-chest: true
     statistics: false
-    money: false       # Per-island wallets (added in 1.18.0). False = per-world money only.
+    money: false       # Per-island wallets. False = per-world money only.
 ```
 
 Set `islands.active: true` to allow players who own more than one island to maintain separate inventories (and other aspects) per island, not just per gamemode world.
 
 ### Economy
 
-Added in 1.18.0. **Off by default since 1.19.3** — InvSwitcher no longer registers itself as the Vault economy unless you opt in with `options.money: true`. When enabled, InvSwitcher registers itself as the Vault economy provider and keeps a **separate balance for each switched world**. Transactions (shop sales, `/pay`, jobs, etc.) are routed to the balance of the world they belong to — even when the target player is offline or in a different world. Worlds InvSwitcher does not manage are passed through to your existing economy plugin (e.g. EssentialsX); if no other economy is present, InvSwitcher handles every world itself.
+**Off by default** — InvSwitcher only registers itself as the Vault economy if you opt in with `options.money: true`. When enabled, InvSwitcher registers itself as the Vault economy provider and keeps a **separate balance for each switched world**. Transactions (shop sales, `/pay`, jobs, etc.) are routed to the balance of the world they belong to — even when the target player is offline or in a different world. Worlds InvSwitcher does not manage are passed through to your existing economy plugin (e.g. EssentialsX); if no other economy is present, InvSwitcher handles every world itself.
 
 !!! warning "Requires Vault"
     Per-world money requires the [Vault](https://www.spigotmc.org/resources/vault.34315/) plugin. A separate economy plugin is optional — InvSwitcher can be the only economy. If you run the **Bank** addon, island wallets become per-world too.
@@ -159,7 +159,7 @@ economy:
 
 ## Commands
 
-Added in 1.18.0. Each managed game mode gains its own economy commands, scoped to that game mode's world, so `/bsb balance` shows your BSkyBlock balance and `/ai balance` your AcidIsland balance regardless of where you are standing.
+When the per-world economy is enabled, each managed game mode gets its own economy commands, scoped to that game mode's world, so `/bsb balance` shows your BSkyBlock balance and `/ai balance` your AcidIsland balance regardless of where you are standing.
 
 !!! tip
     `[player_command]` and `[admin_command]` are the commands that differ depending on the gamemode you are running.
@@ -185,7 +185,7 @@ Added in 1.18.0. Each managed game mode gains its own economy commands, scoped t
 !!! tip
     `[gamemode]` is a prefix that differs depending on the gamemode you are running — for example `bskyblock.invswitcher.balance`.
 
-The economy commands are only registered when `options.money` is enabled and Vault is installed, so these permissions only matter on servers running the per-world economy. *(Declared in `addon.yml` since 1.19.2 — before that the nodes were unregistered, so the commands were denied to everyone but ops.)*
+The economy commands are only registered when `options.money` is enabled and Vault is installed, so these permissions only matter on servers running the per-world economy.
 
 === "Player permissions"
     - `[gamemode].invswitcher.balance` - (default: `true`) - Player can use the `balance` command.

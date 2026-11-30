@@ -8,11 +8,11 @@ So BentoBox uses very weird format that comes from ASkyBlock times.
 
 ### Generic Minecraft Item Translations
 
-Since BentoBox 2.0.0 you can use minecraft item translations like in give command:
+You can write items the same way as in the vanilla `/give` command, including item components:
 
-    - minecraft:diamond_sword{display:{Lore:["\"A legendary weapon\""]}}
+    - minecraft:diamond_sword[lore=["A legendary weapon"]]
     - minecraft:stone
-    - diamond_chestplate{Enchantments:[{id:mending,lvl:1},{id:protection,lvl:4},{id:unbreaking,lvl:3}]}
+    - diamond_chestplate[enchantments={mending:1,protection:4,unbreaking:3}]
 
 ### General Translation
 

@@ -86,29 +86,29 @@ The latest config.yml can be found [here](https://github.com/BentoBoxWorld/Chall
 
     - `VISIBLE` — undeployed challenges are always shown.
     - `HIDDEN` — undeployed challenges are never shown.
-    - `TOGGLEABLE` — the player GUI gets a button so each player can show or hide undeployed challenges themselves. Defaults to shown, so it starts out like `VISIBLE`. Handy for hyping upcoming challenges while letting players tidy their view. Fully implemented in 1.8.0 — before that it behaved like `VISIBLE`.
+    - `TOGGLEABLE` — the player GUI gets a button so each player can show or hide undeployed challenges themselves. Defaults to shown, so it starts out like `VISIBLE`. Handy for hyping upcoming challenges while letting players tidy their view.
 
     Default: `VISIBLE`
 
 ??? note "gui-settings.open-anywhere"
     Allow players to open the challenges GUI without being on their island. Completing a challenge still requires being on the island when world protection is enabled.
 
-    Default: `false` (added in 1.8.0)
+    Default: `false`
 
 ??? note "gui-settings.description-color"
     Default colour applied to every line of a challenge's own description text, so you do not have to prefix each challenge with the same colour. Uses MiniMessage tags, including hex (e.g. `<white>`, `<#55FFFF>` or `<color:#55FFFF>`); legacy `&` codes also still work. Leave empty for no default. A colour written in the description itself still overrides this. Does not affect per-challenge locale overrides.
 
-    Default: `''` (added in 1.8.0)
+    Default: `''`
 
 ??? note "gui-settings.reward-text-color"
     Default colour applied to every line of a challenge's own reward text, both first-time and repeat reward text. Same format as `description-color`. Leave empty for no default.
 
-    Default: `''` (added in 1.8.0)
+    Default: `''`
 
 ??? note "include-undeployed"
     Whether undeployed challenges count towards level completion. Disabling this means only deployed challenges count, so an undeployed challenge will not block a level from being completed.
 
-    Default: `true` (shipped in `config.yml` since 1.8.0)
+    Default: `true`
 
 ### Template
 
@@ -128,21 +128,21 @@ The example template file: [template.yml](https://github.com/BentoBoxWorld/Chall
     - Statistic Challenge (`STATISTIC_TYPE`) - challenge that requires certain value from player statistic to be completed.
 
 ??? question "What are team challenges?"
-    Since **1.7.0**, any challenge can additionally be marked as a **team challenge** — a challenge that is only available to islands with a team. Team challenges can require a configurable percentage of the team to be online before they can be completed, and support two collaborative modes:
+    Any challenge can additionally be marked as a **team challenge** — a challenge that is only available to islands with a team. Team challenges can require a configurable percentage of the team to be online before they can be completed, and support two collaborative modes:
 
     - **Aggregate ("Pooled Tribute")** — the required items or statistics are summed across the online members. When items are consumed, the cost is split equitably across contributors: everyone chips in equally, and anyone short gives what they have while the rest cover the difference.
     - **Per-member ("Roll Call Feast")** — every present member must contribute their own share, so no one can freeload; the configured amount is the team total, split across the online members.
 
-    Rewards go to every online member, completion and cooldown are shared by the whole team, and team statistic challenges only count progress earned *while on the team*. Team challenges can be shown greyed-out to soloists as a recruitment nudge or hidden entirely. Five reference challenges — **All Hands on Deck**, **Pooled Tribute**, **Synchronized Build**, **Combined Effort** and **Roll Call Feast** — ship in the bundled `default.json`, and the admin challenge editor exposes toggles for all of the new options.
+    Rewards go to every online member, completion and cooldown are shared by the whole team, and team statistic challenges only count progress earned *while on the team*. Team challenges can be shown greyed-out to soloists as a recruitment nudge or hidden entirely. Five reference challenges — **All Hands on Deck**, **Pooled Tribute**, **Synchronized Build**, **Combined Effort** and **Roll Call Feast** — ship in the bundled `default.json`, and the admin challenge editor exposes toggles for all of these options.
 
 ??? question "Can a reward be made rare, or gambled for?"
-    Yes. Since **1.8.0** each challenge can be given a percentage chance to actually grant its reward on completion, set per challenge in the admin editor. This lets you build "lucky" challenges where the reward is not guaranteed — useful for repeatable challenges and loot-style gameplay.
+    Yes. Each challenge can be given a percentage chance to actually grant its reward on completion, set per challenge in the admin editor. This lets you build "lucky" challenges where the reward is not guaranteed — useful for repeatable challenges and loot-style gameplay.
 
 ??? question "Can completing a challenge raise the island level?"
-    Yes. Since **1.8.0** a challenge or a level can award island level points directly through the [Level addon](/en/latest/addons/Level/), so challenges can feed into island progression instead of only handing out items, money and XP. Set it up in the admin editor alongside the other reward types.
+    Yes. A challenge or a level can award island level points directly through the [Level addon](/en/latest/addons/Level/), so challenges can feed into island progression instead of only handing out items, money and XP. Set it up in the admin editor alongside the other reward types.
 
 ??? question "Can a challenge require the player to be in a particular biome?"
-    Yes, for island challenges. Since **1.8.0** island challenges gain a **Required Biomes** option: the player must be standing in one of the chosen biomes to complete the challenge. Biomes are picked from a paginated biome selector in the admin GUI — left-click to add, right-click to clear. Biomes are stored by key, so the data stays robust across Minecraft versions and unknown biomes simply never match.
+    Yes, for island challenges. Island challenges have a **Required Biomes** option: the player must be standing in one of the chosen biomes to complete the challenge. Biomes are picked from a paginated biome selector in the admin GUI — left-click to add, right-click to clear. Biomes are stored by key, so the data stays robust across Minecraft versions and unknown biomes simply never match.
 
 ??? question "Can I specify an enchantment on required/reward items?"
     Unfortunately Spigot does not have a general item parsing mechanics. So plugin authors need to create their own. Challenges addon uses BentoBox [Item Parser](/en/latest/BentoBox/ItemParser/). If function is not supported by it, then you cannot. However, you can always use in-game admin GUI to set any items you want. There is not any limitation.
@@ -156,11 +156,11 @@ The example template file: [template.yml](https://github.com/BentoBoxWorld/Chall
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. Challenges addon is one of the first one which uses this functionality. We tried to be as simple as possible for customization, however, some features requires explanation.
+This addon uses BentoBox's customizable GUI templates. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"
-    To customize Challenges Addon GUI's you need to have version 1.0. This is a first version that has implemented them. Addon will create a new directory under `/plugins/bentobox/addons/challenges` with a name `panels`
+    The addon creates a new directory under `/plugins/bentobox/addons/challenges` with a name `panels`
     
     Currently you can customize 3 GUI's:
 
@@ -467,7 +467,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ## API
 
-Since Challenges 1.0 and BentoBox 1.17 other plugins can access to the Challenges addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
+Other plugins can access the Challenges addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
 
 ### Maven Dependency
 
@@ -500,7 +500,7 @@ The JavaDocs for Challenges can be found [here](https://ci.codemc.io/job/BentoBo
 
 ### Events
 
-Since BentoBox 1.17 API implemented a feature that solved an issue with classloaders. Plugins that wants to use events directly, now can do it.
+Plugins can listen to this addon's events directly.
 
 === "ChallengeCompletedEvent"
     !!! summary "Description"
@@ -611,9 +611,7 @@ Since BentoBox 1.17 API implemented a feature that solved an issue with classloa
 
 ### Addon Request Handlers
 
-Till BentoBox 1.17 we had an issue with accessing data outside BentoBox environment doe to the class loader we used to load addons.
-This meant that data was accessible only from other addons. But BentoBox implemented PlAddon functionality, which means that request
-handlers are not necessary anymore.
+Addons are loaded as Pladdons, so plugins can use the addon's API directly and request handlers are optional. They remain available for plugins that prefer not to add a dependency.
 
 More information about addon request handlers can be found [here](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 

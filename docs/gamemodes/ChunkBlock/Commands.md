@@ -22,7 +22,7 @@ chunkblock:
 Bare `/ch` creates an island the first time and teleports the player home thereafter.
 
 !!! note "Why `/ch` and not `/cb`"
-    ChunkBlock's defaults were `/cb` and `/cbadmin` in 1.0.0, which collide with CaveBlock. Since 1.0.1 fresh installs get `/ch` and `/chadmin`. Servers that already have a `config.yml` keep whatever aliases are in it.
+    `/cb` and `/cbadmin` are taken by CaveBlock, so ChunkBlock uses `/ch` and `/chadmin`. Aliases come from `config.yml`, so a server that first installed ChunkBlock 1.0.0 keeps that version's `/cb` and `/cbadmin` until you change them.
 
 ## ChunkBlock player commands
 

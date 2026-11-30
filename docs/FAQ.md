@@ -113,13 +113,13 @@ If you are using other databases like MySQL, then the steps are the same, but yo
 
 ### How can I enable nether portals to link together?
 
-In BentoBox 1.16 we implemented an option to properly link together portals. However this option works only if `allow-nether` is enabled in server.properties and `allow-end` in bukkit.yml.
+BentoBox can link nether portals together properly. This only works if `allow-nether` is enabled in server.properties and `allow-end` in bukkit.yml.
 
 To enable linking nether portals you need to find option in gamemode config: `create-and-link-portals` and set it to `true`.
 
 To enable creating proper end obsidian platform (like in vanilla end) you need to find option `create-obsidian-platform` and set it to `true`.
 
-If `create-obsidian-platform` is `false`, BentoBox (3.23.4 and later) checks where a player arrives in the End. If there is no floor, it sends them to the nearest safe spot, then the highest block, and builds a small pod if there is neither, so players cannot fall into the void.
+If `create-obsidian-platform` is `false`, BentoBox checks where a player arrives in the End. If there is no floor, it sends them to the nearest safe spot, then the highest block, and builds a small pod if there is neither, so players cannot fall into the void.
 
 Be aware, that enabling these options opens the same exploits with unlimitated obsidian generation that original Minecraft has.
 
@@ -145,7 +145,7 @@ If you hit this, let Multiverse load the worlds early by turning auto-load on fo
 
 Use your own world names. They are listed in `plugins/Multiverse-Core/worlds.yml`.
 
-BentoBox only sets `auto-load: false` the first time it registers a world, so your setting is kept across restarts. This needs BentoBox 3.23.3 or later. Versions 3.22.0 to 3.23.1 reset it to `false` on every startup.
+BentoBox only sets `auto-load: false` the first time it registers a world, so your setting is kept across restarts.
 
 !!! warning "Not for Boxed"
     Only do this for gamemodes whose world generator is ready before Multiverse enables, such as BSkyBlock, AcidIsland, CaveBlock and AOneBlock. Do **not** do it for Boxed: its generator depends on seed worlds that BentoBox has to create first, so a Boxed world loaded early by Multiverse will not generate correctly.
@@ -154,7 +154,7 @@ BentoBox only sets `auto-load: false` the first time it registers a world, so yo
 
 ### Why do my fish, dolphins or squid only spawn near bedrock at y -63?
 
-This is a [Mojang flat-world bug](https://github.com/BentoBoxWorld/BentoBox/issues/2593) that affects Minecraft 1.21.2+: aquatic mobs only spawn near the bottom of flat worlds. Newly created BentoBox worlds on recent BentoBox versions include the workaround. Existing worlds need manual NBT editing of the world's level data — there is no in-game fix.
+This is a [Mojang flat-world bug](https://github.com/BentoBoxWorld/BentoBox/issues/2593) that affects Minecraft 1.21.2+: aquatic mobs only spawn near the bottom of flat worlds. Newly created BentoBox worlds include the workaround. Existing worlds need manual NBT editing of the world's level data — there is no in-game fix.
 
 ### Why do mobs not spawn on islands at all?
 
@@ -206,7 +206,7 @@ The visual border lives at the protection range. If a player has been granted a 
 
 ### I deleted an island but the blocks are still there — "This island is marked for deletion and is awaiting region cleanup"
 
-This is expected behaviour, not a bug. As of **BentoBox 3.16.1**, `/[admin_command] delete <player>` (and `/island reset`) removes the island from the database immediately — the player can make a new island straight away — but the **blocks are reaped on the next housekeeping sweep** (default: every 24 h) rather than instantly. Until then the area is flagged as "deleted" and you'll see the *awaiting region cleanup* message.
+This is expected behaviour, not a bug. `/[admin_command] delete <player>` (and `/island reset`) removes the island from the database immediately — the player can make a new island straight away — but the **blocks are reaped on the next housekeeping sweep** (default: every 24 h) rather than instantly. Until then the area is flagged as "deleted" and you'll see the *awaiting region cleanup* message.
 
 The reap is delayed because BentoBox deletes the underlying region files, and one region file can hold **several islands** packed together. BentoBox will only delete a region file once **no live island** is left in it, so a deleted island whose region still hosts active neighbours stays on the map until those neighbours are also cleared.
 
@@ -310,7 +310,7 @@ Minimum required versions:
 
 ### What can I do when my world size becomes too big?
 
-If your BentoBox world folder has grown huge and you want to shrink it, run a **purge**. Since BentoBox 3.15.0 this is built in — BentoBox deletes the underlying region (`.mca`) files directly, so you no longer need a third-party tool such as Regionerator.
+If your BentoBox world folder has grown huge and you want to shrink it, run a **purge**. Purging is built in: BentoBox deletes the underlying region (`.mca`) files directly, so you don't need a third-party tool such as Regionerator.
 
 The two big space-eaters are (1) old island regions left behind after resets, and (2) chunks generated by players who never came back. There are two ways to reclaim that space:
 
@@ -526,7 +526,7 @@ Pasting the island or generating the chunks are the main causes of this issue.
 
 Firstly, the paste speed may be too much for your server.
 Try lowering it.
-Look in the BentoBox `config.yml` for these settings. On BentoBox 3.24.0 and later, lower `paste-time-budget` first:
+Look in the BentoBox `config.yml` for these settings. Lower `paste-time-budget` first:
 
 ```yaml
 # Number of blocks to paste per tick when pasting blueprints.
@@ -537,7 +537,6 @@ paste-speed: 64
 # Milliseconds per tick that pasting and copying blueprints may use. Blocks are pasted in batches of
 # paste-speed until this time is used up, so larger islands paste much faster when the server has spare time.
 # A tick is 50 ms. Lower this if island creation causes lag. 0 pastes a single batch per tick (the old behavior).
-# Added since 3.24.0.
 paste-time-budget: 10
 ```
 

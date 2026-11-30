@@ -159,7 +159,7 @@ island_creation_panel:          # must match the file name
 | `description` | The lines under the name: text or a locale key |
 | `data` | **What the button is.** `type` picks the button type (see below). Some types take extra settings, for example `tab` on a settings tab button |
 | `actions` | What each click does, and the tooltip line added for it |
-| `fallback` | Another button to show when this one can't be shown, for example when there's nothing left to fill a slot on the last page. It can be a full button or the name of a `reusable` button. Needs BentoBox 3.23.0 or later |
+| `fallback` | Another button to show when this one can't be shown, for example when there's nothing left to fill a slot on the last page. It can be a full button or the name of a `reusable` button. |
 
 ### Repeating buttons (`reusable`)
 
@@ -185,7 +185,7 @@ Each action has a name, a click type and a tooltip:
 
 ### Command and Close buttons
 
-Two button types work in **every** menu that has a template, in BentoBox and in addons. They need BentoBox 3.24.0 or later.
+Two button types work in **every** menu that has a template, in BentoBox and in addons.
 
 | Type | What it does |
 |---|---|

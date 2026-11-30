@@ -43,11 +43,11 @@ You can use only one mode at the time.
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. This addon is one of the first one which uses this functionality. We tried to be as simple as possible for customization, however, some features requires explanation.
+This addon uses BentoBox's customizable GUI templates. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"
-    To customize Addon GUI's you need to have version 2.2. This is a first version that has implemented them. Addon will create a new directory under `/plugins/BentoBox/addons/Likes` with a name `panels`
+    The addon creates a new directory under `/plugins/BentoBox/addons/Likes` with a name `panels`
 
     Currently you can customize 3 GUI:
 
@@ -134,7 +134,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ## API
 
-Since Likes 2.2.0 and BentoBox 1.17 other plugins can access to the Likes addon data directly.
+Other plugins can access the Likes addon data directly.
 
 ### Maven Dependency
 
@@ -298,9 +298,7 @@ The JavaDocs for Likes can be found [here](https://ci.codemc.io/job/BentoBoxWorl
 
 ### Addon Request Handlers
 
-Till BentoBox 1.17 we had an issue with accessing data outside BentoBox environment doe to the class loader we used to load addons.
-This meant that data was accessible only from other addons. But BentoBox implemented PlAddon functionality, which means that request
-handlers are not necessary anymore.
+Addons are loaded as Pladdons, so plugins can use the addon's API directly and request handlers are optional. They remain available for plugins that prefer not to add a dependency.
 
 More information about addon request handlers can be found [here](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 

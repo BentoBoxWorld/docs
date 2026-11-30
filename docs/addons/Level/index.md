@@ -67,7 +67,7 @@ This section defines a number of overall settings for the add-on.
     Default: `true`
 
 ??? note "zero-disabled-game-modes"
-    A list of game modes where island levels are not zeroed. Since Level 2.31.0.
+    A list of game modes where island levels are not zeroed.
 
     Zeroing suits void worlds, where the only blocks at the start are the starter island. In worlds with generated terrain, such as CaveBlock, give natural blocks a value of 0 for that world in [`blockconfig.yml`](#blockconfigyml) and list the game mode here.
 
@@ -83,11 +83,9 @@ This section defines a number of overall settings for the add-on.
 ??? note "donations-only"
     If true, the island block scan is skipped entirely and the island level is computed only from blocks donated via `/island donate`. This removes the per-recalculation CPU cost of scanning the island.
 
-    `/island level`, `/island top`, `/island value`, and `/island donate` continue to work. `/island detail` is not registered in this mode, since there are no scanned blocks to break down. The top-ten panel's viewer button no longer shows "Click to view" or opens the detail panel.
+    `/island level`, `/island top`, `/island value`, and `/island donate` continue to work. `/island detail` is not registered in this mode, since there are no scanned blocks to break down. The top-ten panel's viewer button does not show "Click to view" or open the detail panel.
 
     The zero-island scan that runs on island creation/reset still runs when `zero-new-island-levels: true`, so the starter-island handicap is recorded into `initialCount` and applied correctly if an admin later turns donations-only off. While donations-only is on, the stored `initialCount` is ignored at `/island level` time, so flipping the mode on for a server with existing islands does not push players to wildly negative levels.
-
-    Requires BentoBox 3.16.0 or later.
 
     Default: `false`
 
@@ -158,14 +156,14 @@ This section defines a number of overall settings for the add-on.
     How many block values the island will lose per death.
     Default value of 100 means that for every death, the island will lose 1 level (if levelcost is 100).
 
-    Since v2.29.0 deaths are tracked **per island** by Level itself: only deaths that happen in the island's own space, by one of its members, count against it, and they stay with the island even if that member later leaves. See [How does the death penalty work?](#faq) for the full rules and how this interacts with the game mode's `deaths` settings.
+    Deaths are tracked **per island** by Level itself: only deaths that happen in the island's own space, by one of its members, count against it, and they stay with the island even if that member later leaves. See [How does the death penalty work?](#faq) for the full rules and how this interacts with the game mode's `deaths` settings.
 
     Set to zero to not use this feature.
 
     Default: `100`
 
 ??? note "sumteamdeaths"
-    **Deprecated since v2.29.0.** Level now always counts every death that occurred on the island, regardless of which member died.
+    **Deprecated.** Level always counts every death that occurred on the island, regardless of which member died.
 
     The setting is read exactly once per island, when Level migrates the legacy per-world death counts from BentoBox on the first calculation after upgrading. If `true`, the migrated count is the sum of all members' old deaths; if `false`, only the owner's. Leave it at whatever value you had when you upgrade so migrated levels match, then ignore it.
 
@@ -201,7 +199,7 @@ This section defines values for blocks and limits for them.
 
     Format: `MATERIAL: NUMBER`
 
-    Since Level 2.28.0 these limits also apply to **donated** blocks, so a player cannot earn points past a block's cap by donating instead of placing:
+    These limits also apply to **donated** blocks, so a player cannot earn points past a block's cap by donating instead of placing:
 
     - The level calculation caps each donated block type at its current limit. If you lower a limit after players have donated, only up to the new limit counts.
     - `/[player_command] donate hand`, `/[player_command] donate inv` and the donation panel all check the limit up front, trimming the confirm prompt to the amount that will actually count (with a warning line when trimmed) and refusing outright when everything offered is already at its limit.
@@ -222,7 +220,7 @@ This section defines values for blocks and limits for them.
       mynamespace:custom_ore: 3
     ```
 
-    As of Level 2.27.0, custom blocks are no longer filtered out of `/level value`, render with their real texture/model data and display name in `/level detail` and the value panel, and can be donated via `/island donate hand`, `/island donate inv`, and the donation panel. CraftEngine items are resolved via BentoBox 3.16.0's `CraftEngineHook.getItemId` / `getItemStack` helpers — earlier BentoBox versions will refuse to load Level 2.27.0+.
+    Custom blocks appear in `/level value`, render with their real texture/model data and display name in `/level detail` and the value panel, and can be donated via `/island donate hand`, `/island donate inv`, and the donation panel.
 
 ??? note "worlds"
     List any blocks that have a different value in a specific world. 
@@ -241,15 +239,15 @@ This section defines values for blocks and limits for them.
 
     In this example, AcidIsland will use the same values as BSkyBlock for all blocks except for sand, sandstone and ice.
 
-    Since Level 2.31.0 the default file gives natural terrain, ores, cave decorations, obsidian and naturally generated spawners a value of 0 in `caveblock-world`, and obsidian a value of 0 in `acidisland_world`. Level never overwrites an existing `blockconfig.yml`, so upgraded servers must copy these sections from the [default file](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml) themselves. See [What's new in v2.31.0](#changelog).
+    The default file gives natural terrain, ores, cave decorations, obsidian and naturally generated spawners a value of 0 in `caveblock-world`, and obsidian a value of 0 in `acidisland_world`. Level never overwrites an existing `blockconfig.yml`, so servers upgraded from before 2.31.0 must copy these sections from the [default file](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml) themselves. See [What's new in v2.31.0](#changelog).
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. We tried to be as simple as possible for customization, however, some features requires explanation.
+This addon uses BentoBox's customizable GUI templates. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"
-    To customize Level Addon GUI's you need to have version 2.10.0. This is a first version that has implemented them. Addon will create a new directory under `/plugins/bentobox/addons/level` with a name `panels`
+    The addon creates a new directory under `/plugins/bentobox/addons/level` with a name `panels`
 
     Currently you can customize 3 GUI's:
 
@@ -361,7 +359,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     - `/[player_command] donate inv`: lists every donatable block in the player's inventory with per-material values and a running total, then on confirm donates them all and runs a level recalc. Items with no configured value and non-blocks stay in the inventory. Requires `[gamemode].island.level.donate` permission.
 
     !!! note
-        Since 2.28.0, all three donation paths respect the block `limits` set in [`blockconfig.yml`](#blockconfigyml), and donated points are recalculated from current block values on every recalculation.
+        All three donation paths respect the block `limits` set in [`blockconfig.yml`](#blockconfigyml), and donated points are recalculated from current block values on every recalculation.
 
 
 === "Admin commands"
@@ -412,7 +410,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     Please add it to the list [here](https://github.com/BentoBoxWorld/Level/issues).
 
 ??? question "How does the death penalty work?"
-    Since v2.29.0 Level keeps its own death record for every island, separate from BentoBox's per-player death counter. The rules are:
+    Level keeps its own death record for every island, separate from BentoBox's per-player death counter. The rules are:
 
     - A death counts against an island only if it happens **inside that island's space** and the player who died is a **member** of it. Dying in another world, or while visiting someone else's island, counts for nothing.
     - **Joining a team carries nothing over.** A new member's earlier deaths stay with their own island, so inviting a player who has died a lot does not drop the team's level.
@@ -421,7 +419,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     - The handicap is `deaths × deathpenalty` block values, subtracted before the `level-calc` formula runs.
     - The admin level report (`/[admin_command] level <player>`) breaks the handicap down per member by name, with a separate line for deaths by former members or migrated from the old per-world counter.
 
-    **Game mode `deaths` settings.** Each game mode's `config.yml` has a `deaths` block. After v2.29.0 only two of its settings affect island levels:
+    **Game mode `deaths` settings.** Each game mode's `config.yml` has a `deaths` block. Only two of its settings affect island levels:
 
     | Setting | Effect on Level |
     |---|---|
@@ -430,7 +428,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     | `team-join-reset` | None. Only affects BentoBox's own counter and the `%[gamemode]_deaths%` placeholder. |
     | `reset-on-new-island` | None. Level clears an island's own record on reset or deletion. |
 
-    **Admin deaths commands.** Since v2.30.0 (with BentoBox 3.23.3 or later), the game mode's `/[admin_command] deaths set|add|remove|reset <player>` commands also change the player's deaths on **every island they are a member of** in that game mode. Islands where they are only trusted or coop are not changed.
+    **Admin deaths commands.** The game mode's `/[admin_command] deaths set|add|remove|reset <player>` commands also change the player's deaths on **every island they are a member of** in that game mode. Islands where they are only trusted or coop are not changed.
 
     - **add** adds to the player's count on the island, up to `deaths.max`.
     - **remove** takes from the player's own count first, then from the island's anonymous deaths (former members or migrated). The total never goes below 0.
@@ -630,7 +628,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ## API
 
-Since Level 2.7.2 and BentoBox 1.17 other plugins can access to the Level addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
+Other plugins can access the Level addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
 
 ### Maven Dependency
 Level provides an API for other plugins. This covers Level 2.8.1 and onwards.

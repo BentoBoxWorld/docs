@@ -67,11 +67,11 @@ Default template file can be found here: [biomesTemplate.yml](https://github.com
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. This addon is one of the first one which uses this functionality. We tried to be as simple as possible for customization, however, some features requires explanation.
+This addon uses BentoBox's customizable GUI templates. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"
-    To customize Addon GUI's you need to have version 2.0. This is a first version that has implemented them. Addon will create a new directory under `/plugins/BentoBox/addons/Biomes` with a name `panels`
+    The addon creates a new directory under `/plugins/BentoBox/addons/Biomes` with a name `panels`
 
     Currently you can customize 3 GUI's:
 
@@ -306,7 +306,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ## API
 
-Since Biomes 2.0 and BentoBox 1.17 other plugins can access to the Biomes addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
+Other plugins can access the Biomes addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
 
 ### Maven Dependency
 
@@ -347,9 +347,6 @@ The JavaDocs for Biomes can be found [here](https://ci.codemc.io/job/BentoBoxWor
 
         Link to the class: [BiomeUnlockedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeUnlockedEvent.java)
 
-    !!! summary "Since"
-        Event is added in Biomes 2.0 version.
-
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - the biomesOjbect that is unlocked.
         - `@Nullable User user` - the user who unlocks the biomesObject.
@@ -381,9 +378,6 @@ The JavaDocs for Biomes can be found [here](https://ci.codemc.io/job/BentoBoxWor
 
         Link to the class: [BiomePurchasedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePurchasedEvent.java)
 
-    !!! summary "Since"
-        Event is added in Biomes 2.0 version.
-
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - the biomesOjbect that is purchased.
         - `@NotNull User user` - the user who purchase the biomesObject.
@@ -412,9 +406,6 @@ The JavaDocs for Biomes can be found [here](https://ci.codemc.io/job/BentoBoxWor
         Event is only informative. Cannot be cancelled.
 
         Link to the class: [BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
-
-    !!! summary "Since"
-        Event is added in Biomes 2.0 version.
 
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - the biomesOjbect that is used.
@@ -458,9 +449,6 @@ The JavaDocs for Biomes can be found [here](https://ci.codemc.io/job/BentoBoxWor
         Event is only informative. Cannot be cancelled.
 
         Link to the class: [BiomeChangedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeChangedEvent.java)
-
-    !!! summary "Since"
-        Event is added in Biomes 2.0 version.
 
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - the biomesOjbect that was used.
@@ -506,9 +494,7 @@ The JavaDocs for Biomes can be found [here](https://ci.codemc.io/job/BentoBoxWor
 
 ### Addon Request Handlers
 
-Till BentoBox 1.17 we had an issue with accessing data outside BentoBox environment doe to the class loader we used to load addons. 
-This meant that data was accessible only from other addons. But BentoBox implemented PlAddon functionality, which means that request
-handlers are not necessary anymore.
+Addons are loaded as Pladdons, so plugins can use the addon's API directly and request handlers are optional. They remain available for plugins that prefer not to add a dependency.
 
 
 === "biome-data"

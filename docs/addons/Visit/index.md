@@ -25,11 +25,11 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. This addon is one of the first one which uses this functionality. We tried to be as simple as possible for customization, however, some features requires explanation.
+This addon uses BentoBox's customizable GUI templates. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"
-    To customize Addon GUI's you need to have version 1.5. This is a first version that has implemented them. Addon will create a new directory under `/plugins/BentoBox/addons/Visit` with a name `panels`
+    The addon creates a new directory under `/plugins/BentoBox/addons/Visit` with a name `panels`
 
     Currently you can customize 2 GUI's:
 
@@ -258,7 +258,7 @@ Addon introduces 2 BentoBox protection flags:
 
 ## Api
 
-Since Visit 1.4.0 and BentoBox 1.17 other plugins can access to the Visit addon data directly.
+Other plugins can access the Visit addon data directly.
 
 ### Maven Dependency
 
