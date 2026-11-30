@@ -10,7 +10,7 @@ Created by [Awakened-Redstone](https://github.com/Awakened-Redstone) and maintai
 
 The latest `config.yml` can be found [here](https://github.com/BentoBoxWorld/DimensionalTrees/blob/develop/src/main/resources/config.yml).
 
-Each material slot (`logs` / `leaves`) now accepts a **weighted map** of `material: weight` instead of a single string. Weights summing to exactly 100 apply exact probabilities; weights above 100 are scaled proportionally; weights below 100 leave the remainder as AIR. In both cases a warning is logged on load.
+Each material slot (`logs` / `leaves`) accepts a **weighted map** of `material: weight`. Weights summing to exactly 100 apply exact probabilities; weights above 100 are scaled proportionally; weights below 100 leave the remainder as AIR. In both cases a warning is logged on load.
 
 ```yaml
 nether:

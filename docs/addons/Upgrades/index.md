@@ -6,8 +6,8 @@ Created and maintained by [tastybento](https://github.com/tastybento).
 
 {{ addon_description("Upgrades", true) }}
 
-!!! warning "Version 1.0.0 is a complete rewrite"
-    Upgrades 1.0.0 replaced the old config-file-based system with a fully **database-driven architecture**. Upgrade definitions, tiers, prices, and rewards are now stored in BentoBox's database and managed entirely in-game. **The old `config.yml` no longer defines upgrades** — remove it before installing 1.0.0 if you are upgrading from 0.x. The file 1.0.x generates holds only a handful of settings; see [What `config.yml` still does](#what-configyml-still-does).
+!!! warning "Upgrading from 0.x"
+    Upgrade definitions, tiers, prices, and rewards are stored in BentoBox's database and managed entirely in-game. **`config.yml` does not define upgrades** — if you are upgrading from 0.x, remove the old `config.yml` before installing. See [What `config.yml` does](#what-configyml-does).
 
 ## Installation
 
@@ -22,23 +22,23 @@ Upgrades, their tiers, prices, and rewards are stored in BentoBox's database (YA
 
 On first install the seeder creates 8 example upgrades. Once you delete an example upgrade it will not be re-seeded on the next restart. To re-trigger seeding, delete the `.seeded-gamemodes` marker file from the addon data folder.
 
-### What `config.yml` still does
+### What `config.yml` does
 
-!!! info "Since 1.0.4"
-    The `config.yml` now says up front that upgrades are **not** defined there, and the inert `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` and `command-icon` sections from the old config-driven system have been removed. The latest file is [here](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/config.yml).
+Upgrades are **not** defined in `config.yml`. The latest file is [here](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/config.yml).
 
-    Three sections are still read — `block-limits-upgrade`, `entity-limits-upgrade` and `entity-group-limits-upgrade` — but they do **not** create upgrades. They tell Upgrades which limits it owns, so the [Limits](../Limits/index.md) addon's own permission-based limits are suppressed for them and the two do not fight over the same limit. **Only the key names matter** (`HOPPER`, `CHICKEN`, `group1`…); the tier values beneath them are ignored and kept only so older files still load. A `gamemodes:` block can override the set per game mode.
+Three sections are read — `block-limits-upgrade`, `entity-limits-upgrade` and `entity-group-limits-upgrade` — but they do **not** create upgrades. They tell Upgrades which limits it owns, so the [Limits](../Limits/index.md) addon's own permission-based limits are suppressed for them and the two do not fight over the same limit. **Only the key names matter** (`HOPPER`, `CHICKEN`, `group1`…); the tier values beneath them are ignored and kept only so older files still load. A `gamemodes:` block can override the set per game mode.
 
-    `disabled-gamemodes` (game modes where Upgrades is inactive) and `chat-input-escape` (the string that cancels a chat prompt in the admin panels, default `END`) also still apply. Everything else in an older file is inert and can be deleted; existing files are not rewritten on upgrade.
+`disabled-gamemodes` (game modes where Upgrades is inactive) and `chat-input-escape` (the string that cancels a chat prompt in the admin panels, default `END`) also apply. Everything else is inert: sections such as `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` and `command-icon` in a config from an older version can be deleted, because existing files are not rewritten on upgrade.
 
-    🔺 Before 1.0.4 an `entity-limits-upgrade` entry only took effect if the same entity also appeared in the now-removed `entity-icon` section. Entity entries now take effect on their own — if you had an entity listed without a matching icon, its Limits permissions are now suppressed where previously they were not.
+!!! warning "Upgrading from before 1.0.4"
+    An `entity-limits-upgrade` entry used to take effect only if the same entity also appeared in the removed `entity-icon` section. Entity entries take effect on their own, so if you had an entity listed without a matching icon, its Limits permissions are now suppressed.
 
 ## Tiers and Levels
 
 Each upgrade is made up of one or more **tiers**. A tier covers a range of levels — for example, a tier might cover levels 0 to 4, meaning any player whose upgrade level falls in that range is affected by that tier's rewards.
 
 - When a player purchases an upgrade their level increases by 1.
-- The purchase panel shows each upgrade's progress in the item lore, e.g. `Level: 2 / 5` — the island's current level and the highest level its tiers allow. The line is styled by the `upgrades.ui.upgradepanel.currentlevel` locale key; blank the key to hide it. *(Since 1.0.5.)*
+- The purchase panel shows each upgrade's progress in the item lore, e.g. `Level: 2 / 5` — the island's current level and the highest level its tiers allow. The line is styled by the `upgrades.ui.upgradepanel.currentlevel` locale key; blank the key to hide it.
 - The rewards applied are always those of the tier whose range contains the player's current level. Moving into a new tier's range immediately switches to that tier's rewards.
 - A tier can require **multiple prices** (all must be paid) and grant **multiple rewards** (all are applied).
 - Price and reward formulas can use variables (see [Formula Variables](#formula-variables)) to scale automatically with level, island level, or team size.
@@ -100,7 +100,7 @@ The three Limits rewards all use the **same reward editor** and let you raise a 
 | **Target** | The thing being limited. Type it in chat. For `BLOCK` use a Bukkit [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) name (e.g. `HOPPER`, `CHEST`); for `ENTITY` an [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) name (e.g. `CHICKEN`); for `ENTITY_GROUP` a group name that **matches a group defined in the Limits addon**. |
 | **Amount** | How much the limit is raised **per level**. Accepts a plain number or a formula using the [Formula Variables](#formula-variables) (e.g. `1`, or `[level] * 2`). |
 
-4. List the same Target under the matching section of `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` or `entity-group-limits-upgrade`) so the Limits addon's permission-based limit for it is suppressed — see [What `config.yml` still does](#what-configyml-still-does).
+4. List the same Target under the matching section of `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` or `entity-group-limits-upgrade`) so the Limits addon's permission-based limit for it is suppressed — see [What `config.yml` does](#what-configyml-does).
 
 A green pane in the reward editor means the configuration is valid; a red pane means a required field (usually the Target) is still missing.
 

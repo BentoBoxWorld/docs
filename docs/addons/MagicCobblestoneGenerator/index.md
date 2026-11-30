@@ -137,7 +137,7 @@ The type is set per generator tier, either in the Admin GUI — `/[admin] genera
 
 ### Generator exhaustion (rate limiting)
 
-Since **2.8.0** generators can be capped so they only produce a set number of blocks within a time period before going on cooldown — useful for discouraging fully-automated AFK farms. The feature is **opt-in and disabled by default** (a limit of `0`), so existing setups are unaffected until you enable it. When a generator is temporarily on cooldown, players receive a `generator-exhausted` message.
+Generators can be capped so they only produce a set number of blocks within a time period before going on cooldown — useful for discouraging fully-automated AFK farms. The feature is **opt-in and disabled by default** (a limit of `0`). When a generator is temporarily on cooldown, players receive a `generator-exhausted` message.
 
 #### Where the settings live
 
@@ -204,9 +204,6 @@ Each island counts blocks separately for every generator tier it has active.
 4. While a tier is on cooldown it does not replace any blocks: lava and water make plain vanilla cobblestone, stone or basalt.
 5. When the cooldown is over, a new period starts and the count goes back to 0. If the period ends without the limit being reached, the count also goes back to 0.
 
-!!! note "Before 2.10.1"
-    In versions before **2.10.1**, the count only reset when the period ended, so a cooldown shorter than the period had no effect: the generator stayed stopped until the period was over.
-
 !!! example
     With `limit: 10`, `period: 60`, `cooldown: 1440`: if an island makes 10 blocks within an hour, the generator then stops for 24 hours. To let players make 10 blocks per hour and then just wait for the hour to finish, set `cooldown: 0`. For a short break, set something like `cooldown: 30`.
 
@@ -230,11 +227,11 @@ Only the limit can be set per tier. Every tier uses the same period and cooldown
 
 ### Per-block height ranges
 
-Also since **2.8.0**, generators — and individual blocks within a generator — can be limited to a minimum and maximum Y level, so different materials are produced at different heights. New GUI buttons let admins set and clear the range, and the generator lore shows players where each generator operates. Legacy templates without a height range remain fully compatible.
+Generators — and individual blocks within a generator — can be limited to a minimum and maximum Y level, so different materials are produced at different heights. GUI buttons let admins set and clear the range, and the generator lore shows players where each generator operates. Legacy templates without a height range remain fully compatible.
 
 ### Unlock progression and requirements
 
-Since **2.9.0** generators can be gated behind richer requirements so you can design proper unlock trees instead of a flat list of tiers. All of these are configured from the generator edit panel in the Admin GUI:
+Generators can be gated behind richer requirements so you can design proper unlock trees instead of a flat list of tiers. All of these are configured from the generator edit panel in the Admin GUI:
 
 - **Prerequisite generators** — require one or more other generators to be unlocked first, building multi-step progressions.
 - **AOneBlock phase requirement** — on AOneBlock game modes, gate a generator behind a specific island phase, so tiers unlock as the island advances.
@@ -244,26 +241,26 @@ Since **2.9.0** generators can be gated behind richer requirements so you can de
 
 === "lose-tiers-on-level-loss"
     !!! summary "Description"
-        *Added in 2.9.0.* Restores the pre-2.0.0 behaviour where a generator unlocked by island level is re-locked if the island level later drops below its requirement. Purchased tiers are always kept — only free, level-unlocked tiers are re-locked. Written to `config.yml` automatically on first load after upgrading.
+        When `true`, a generator unlocked by island level is re-locked if the island level later drops below its requirement. Purchased tiers are always kept — only free, level-unlocked tiers are re-locked.
 
         Default: `false`
 
-!!! warning "Permission-gated generators are now revoked"
-    Since **2.9.0**, a generator unlocked via permission is re-checked and **revoked** from an island's unlocked and active lists when the current (online) owner no longer holds the required permission — for example after an ownership transfer. Purchased tiers are preserved, so access returns if the permission is regained; offline owners are left untouched. Previously such a grant was permanent.
+!!! warning "Permission-gated generators can be revoked"
+    A generator unlocked via permission is re-checked and **revoked** from an island's unlocked and active lists when the current (online) owner no longer holds the required permission — for example after an ownership transfer. Purchased tiers are preserved, so access returns if the permission is regained; offline owners are left untouched.
 
 ### Custom block outputs (ItemsAdder, CraftEngine, Oraxen, Nexo)
 
-Since **2.10.0** a generator tier can produce **custom blocks** from ItemsAdder, CraftEngine, Oraxen and Nexo, not just vanilla materials — for example a diamond-encrusted ItemsAdder ore rolls into the weighted-random mix alongside everything else. All access to those plugins is routed through BentoBox core hooks, so the addon never depends on them directly.
+A generator tier can produce **custom blocks** from ItemsAdder, CraftEngine, Oraxen and Nexo, not just vanilla materials — for example a diamond-encrusted ItemsAdder ore rolls into the weighted-random mix alongside everything else. All access to those plugins is routed through BentoBox core hooks, so the addon never depends on them directly.
 
 - Blocks are stored as string IDs: vanilla names such as `COBBLESTONE`, or provider-prefixed IDs `itemsadder:namespace:id`, `craftengine:namespace:id`, `oraxen:id`, `nexo:id`. **Existing databases and templates load unchanged.**
-- The admin edit panel gains an **Add Custom Block** button — enter the ID in chat and it is validated against the hook registry. Panels render custom blocks with the provider's own texture and display name.
+- The admin edit panel has an **Add Custom Block** button — enter the ID in chat and it is validated against the hook registry. Panels render custom blocks with the provider's own texture and display name.
 - If a picked custom block is unavailable at generation time (the provider or block is missing), the generator falls back to the vanilla block and reports why via `/[admin_command] generator why`, rather than failing silently. Unregistered custom blocks in a template import with a warning so templates stay portable across servers.
 
 !!! note "Provider availability"
-    ItemsAdder and CraftEngine generate blocks today. Oraxen and Nexo are wired up and will generate once the matching BentoBox core hooks ship (BentoBox 3.20.0 adds the Nexo hook and `OraxenHook.placeBlock`).
+    ItemsAdder and CraftEngine blocks generate. Oraxen and Nexo IDs are accepted, but the addon does not place them yet, so those picks fall back to the vanilla block (`/[admin_command] generator why` reports it).
 
 !!! warning "Requires BentoBox 3.19.1 or newer"
-    2.10.0 depends on the custom-block hook API added in BentoBox 3.19.1 and **will not load on an older core**. Update BentoBox before dropping in this jar.
+    MagicCobblestoneGenerator depends on the custom-block hook API added in BentoBox 3.19.1 and **will not load on an older core**. Update BentoBox before dropping in this jar.
 
 ## Commands
 
@@ -285,7 +282,7 @@ Since **2.10.0** a generator tier can produce **custom blocks** from ItemsAdder,
     - `/[admin_command] generator database import <file>`: Ability to import database exported <file>.
     - `/[admin_command] generator database export <file>`: Ability to export database into <file> saved in `/plugins/BentoBox/addons/MagicCobblestoneGenerator/` folder.
     - `/[admin_command] generator why <player>`: A debugging command that allows finding issues with generators for each player.
-    - `/[admin_command] generator reset <player>`: Resets a player's island generator data — unlocked, purchased, and active generators — after a confirmation prompt. *(Added in 2.9.0.)*
+    - `/[admin_command] generator reset <player>`: Resets a player's island generator data — unlocked, purchased, and active generators — after a confirmation prompt.
 
 ## Permissions
 
@@ -482,7 +479,7 @@ Since **2.10.0** a generator tier can produce **custom blocks** from ItemsAdder,
 
 ## API
 
-Since MagicCobblestoneGenerator 2.4.0 and BentoBox 1.17 other plugins can access to the MagicCobblestoneData addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
+Other plugins can access the MagicCobblestoneData addon data directly. However, addon requests are still a good solution for a plugins that do not want to use too many dependencies.
 
 ### Maven Dependency
 MagicCobblestoneGenerator provides an API for other plugins. This covers version 2.5.0 and onwards.
@@ -598,8 +595,6 @@ The JavaDocs for MagicCobblestoneGenerator can be found [here](https://ci.codemc
         Event that is triggered **before** a generator is purchased, allowing the buy to be cancelled or inspected. Extends the shared `GeneratorEvent` base.
         This event is cancellable.
 
-        Since 2.9.0 version.
-
         Link to the class: [GeneratorPreBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorPreBuyEvent.java)
 
     !!! question "Variables"
@@ -629,8 +624,6 @@ The JavaDocs for MagicCobblestoneGenerator can be found [here](https://ci.codemc
         Event that is triggered when a treasure is about to drop from a generator, allowing the drop to be cancelled or altered. Extends the shared `GeneratorEvent` base.
         This event is cancellable.
 
-        Since 2.9.0 version.
-
         Link to the class: [GeneratorTreasureDropEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorTreasureDropEvent.java)
 
     !!! question "Variables"
@@ -656,17 +649,13 @@ The JavaDocs for MagicCobblestoneGenerator can be found [here](https://ci.codemc
 
 ### Addon Request Handlers
 
-Till BentoBox 1.17 we had an issue with accessing data outside BentoBox environment doe to the class loader we used to load addons.
-This meant that data was accessible only from other addons. But BentoBox implemented PlAddon functionality, which means that request
-handlers are not necessary anymore.
+Addons are loaded as Pladdons, so plugins can use the addon's API directly and request handlers are optional. They remain available for plugins that prefer not to add a dependency.
 
 More information about addon request handlers can be found [here](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 
 === "active-generator-names"
     !!! summary "Description"
         Returns the names of active generators for the player.
-
-        Since 2.4.0 version.
 
     !!! question "Input"
         - `world-name`: String - the name of the world.
@@ -694,8 +683,6 @@ More information about addon request handlers can be found [here](/en/latest/Ben
 === "generator-data"
     !!! summary "Description"
         Returns the raw data stored for the requested generator object. 
-
-        Since 2.4.0 version.
 
     !!! question "Input"
         - `generator`: String - the UUID of the generator.

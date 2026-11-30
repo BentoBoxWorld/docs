@@ -42,10 +42,10 @@ Prefer to build your own? See the [tutorial video](https://youtu.be/zNzQvIbweQs)
 
 ## Keeping world size down
 
-!!! warning "Regionerator is no longer needed"
-    Older versions of this guide recommended the third-party [Regionerator](https://github.com/Jikoo/Regionerator) plugin to prune unused chunks. **As of BentoBox 3.15.0 this is built in** — BentoBox now deletes region (`.mca`) files directly, so Regionerator is no longer required and is no longer recommended for Boxed. If you are still running it, you can remove it: it is redundant and, unless its seed-world exemptions are set up correctly, it can delete Boxed's seed worlds and make server startup very slow.
+!!! warning "Don't use Regionerator"
+    BentoBox prunes unused chunks itself by deleting region (`.mca`) files directly, so the third-party [Regionerator](https://github.com/Jikoo/Regionerator) plugin is not needed or recommended for Boxed. If you run it, remove it: it is redundant and, unless its seed-world exemptions are set up correctly, it can delete Boxed's seed worlds and make server startup very slow.
 
-Boxed worlds grow as players expand their boxes and reset, and that disk usage is now reclaimed by BentoBox itself in two ways.
+Boxed worlds grow as players expand their boxes and reset, and BentoBox reclaims that disk usage in two ways.
 
 **Automatic housekeeping (on by default).** When a box is reset it is *soft-deleted* — flagged for deletion rather than wiped block-by-block — and a scheduled sweep reaps its region files in the background. The deleted-sweep runs every 24 hours out of the box. The relevant section of BentoBox's `config.yml` is:
 
@@ -76,7 +76,7 @@ island:
 !!! note "Restart after a big purge"
     Region files are deleted from disk immediately, but Paper keeps recently-loaded chunks in an in-memory cache. **Restart the server after a large purge** so that cache is cleared and the freed space is fully released. Purge-protected boxes, spawn islands, and (if the Level addon is installed) boxes above the configured purge level are always skipped. As always, **back up your world folder before purging.**
 
-The old `keep-previous-island-on-reset` setting no longer exists — boxes are always soft-deleted on reset and cleaned up by housekeeping, so there is nothing to configure for Regionerator to "take over".
+Boxes are always soft-deleted on reset and cleaned up by housekeeping, so there is nothing to configure. If your `config.yml` still has a `keep-previous-island-on-reset` line, it does nothing and can be removed.
 
 
 ## Advanced Config
@@ -89,7 +89,7 @@ Each player will have a land of their own to explore up to the limit of the isla
 *World Seed*
 The world seed is what it is used to generate the lands. I recommend keeping this value. If you change it the land may be very different.
 
-Options added in Boxed 3.5.0:
+Other options:
 
 ??? note "boxed.structure-time-budget"
     Milliseconds per tick that placing vanilla structures (villages, shipwrecks and so on) in boxes may use. Structures are placed one at a time until this time is used up, so a new box gets its structures within seconds when the server has time to spare. A tick is 50 ms. Lower this if structure placement causes lag. `0` places one structure per tick.
@@ -115,7 +115,7 @@ Options added in Boxed 3.5.0:
     Default: `false`
 
 !!! tip "If creating a box causes lag"
-    Try BentoBox's chunk pre-generation: `island.pregeneration.enabled: true` in BentoBox's `config.yml` (BentoBox 3.14.0 and newer). It generates the chunks for the next few boxes in the background, before anyone needs them.
+    Try BentoBox's chunk pre-generation: `island.pregeneration.enabled: true` in BentoBox's `config.yml`. It generates the chunks for the next few boxes in the background, before anyone needs them.
 
 ### Blueprint
 

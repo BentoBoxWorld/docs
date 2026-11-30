@@ -22,9 +22,7 @@ The core API package is `world.bentobox.bentobox.api.*`. Methods in those packag
 
 # Cancellable player reset events
 
-*Added in BentoBox 3.17.0.*
-
-When a player leaves a team or their island is reset, BentoBox can clear their inventory, ender chest, money, health, hunger and XP, and untame their animals — depending on each game mode's `island.reset.on-leave` settings. Each of these reset actions now fires a **cancellable** event **before** it runs, so an addon can veto an individual reset instead of all-or-nothing. If a listener cancels the event, BentoBox skips that action.
+When a player leaves a team or their island is reset, BentoBox can clear their inventory, ender chest, money, health, hunger and XP, and untame their animals — depending on each game mode's `island.reset.on-leave` settings. Each of these reset actions fires a **cancellable** event **before** it runs, so an addon can veto an individual reset instead of all-or-nothing. If a listener cancels the event, BentoBox skips that action.
 
 These events live in `world.bentobox.bentobox.api.events.player`:
 
@@ -64,8 +62,6 @@ This is purely additive — all classes are new and no existing API changed, so 
 
 # Modal dialogs
 
-*Added in BentoBox 3.21.0.*
-
 `world.bentobox.bentobox.api.dialogs` wraps Paper's modal dialog system, which requires **Minecraft 26 or later**. Dialogs sit alongside the Panels API: a panel is an inventory the player can click away, a dialog is a modal the player has to answer. Core uses them for command confirmations, the `/island go` destination picker, team invites, and the first-join game-mode chooser.
 
 | Class | Purpose |
@@ -100,8 +96,6 @@ See [Release 3.21.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.21
 
 ## Dialog forms
 
-*Added in BentoBox 3.24.0.*
-
 A dialog can have input fields. Add them with `DialogBuilder.input(DialogField)` and read what the player entered from the `DialogResponse` passed to a submit button.
 
 | Class | Purpose |
@@ -128,8 +122,6 @@ new DialogBuilder()
 `DialogBuilder` also gained `body(ItemStack, Component)` to show an item in the body, `notice(DialogButton)` for a message with a single button, and `afterAction(AfterAction)` to choose what the client does after a click. The existing dialog API is unchanged.
 
 # Paged panels and value pickers
-
-*Added in BentoBox 3.24.0.*
 
 Two additions to the Panels API (`world.bentobox.bentobox.api.panels`) for lists that don't fit in one inventory.
 

@@ -6,7 +6,7 @@
 
 BentoBox is a powerful yet specific plugin to install and run on your server. We at BentoBoxWorld have discussed lengthily the most user-friendly installation method that would fit the best the defining features of BentoBox.
 
-Compared to most Spigot plugins, BentoBox's installation will take a bit more time than a quick drag-and-drop in your server's plugins folder; but the countless possibilities it will bring you are worth it.
+Compared to most Paper plugins, BentoBox's installation will take a bit more time than a quick drag-and-drop in your server's plugins folder; but the countless possibilities it will bring you are worth it.
 
 Let's get started!
 
@@ -14,19 +14,19 @@ Let's get started!
 
 # Download BentoBox
 
-You can download BentoBox **for free** on different websites. Official releases can be found on the plugin's Spigot page or in the [GitHub `Releases` tab](https://github.com/BentoBoxWorld/bentobox/releases), whereas **untested** development builds can be downloaded from [Jenkins](https://ci.codemc.io/job/BentoBoxWorld/job/BentoBox/).
+You can download BentoBox **for free** on different websites. Official releases can be found on [download.bentobox.world](https://download.bentobox.world), [Hangar](https://hangar.papermc.io/BentoboxWorld/) or in the [GitHub `Releases` tab](https://github.com/BentoBoxWorld/bentobox/releases), whereas **untested** development builds can be downloaded from [Jenkins](https://ci.codemc.io/job/BentoBoxWorld/job/BentoBox/).
 
 # Setup BentoBox
 
-Once you have downloaded BentoBox, you have to put it in your server's `plugins` folder. Unlike ASkyBlock, there are no required dependencies: BentoBox will automatically hook into plugins it finds (such as Vault, PlaceholderAPI, Multiverse-Core, ...) to extend its capacity.
+Once you have downloaded BentoBox, you have to put it in your server's `plugins` folder. There are no required dependencies: BentoBox will automatically hook into plugins it finds (such as Vault, PlaceholderAPI, Multiverse-Core, ...) to extend its capacity.
 
-Boot up your server and wait until all plugins are fully enabled. If you connect on your server, you will notice BentoBox doesn't do anything special. As a matter of fact, **BentoBox does nothing on its own**: it needs you to add [Addons](https://github.com/BentoBoxWorld/bentobox/wiki/Addons) so it can "learn" to manage e.g. the Skyblock gamemode.
+Boot up your server and wait until all plugins are fully enabled. If you connect on your server, you will notice BentoBox doesn't do anything special. As a matter of fact, **BentoBox does nothing on its own**: it needs you to add [Addons](Addons.md) so it can "learn" to manage e.g. the Skyblock gamemode.
 
 Now, turn off your server. You can have a look at BentoBox's `config.yml` file.
 
 # Install Addons
 
-[Addons](/BentoBox/Addons) are what makes BentoBox special. However, note that these **are not plugins**: they **won't launch** if you just put them in the `plugins` folder.
+[Addons](Addons.md) are what makes BentoBox special. However, note that these **are not plugins**: they **won't launch** if you just put them in the `plugins` folder.
 
 Firstly, you need to download the Addons you want to add to your server. Official ones can be found in [BentoBoxWorld's repositories list](https://github.com/BentoBoxWorld) and can be downloaded from their `Releases` tab (or from [Jenkins](https://ci.codemc.io/job/BentoBoxWorld/) for **untested** development builds). We will setup a website at some point so it gets easier for you to download them later on.
 

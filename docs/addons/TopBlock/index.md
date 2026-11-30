@@ -36,7 +36,7 @@ This section defines a number of overall settings for the add-on. These settings
 
 ??? note "refresh-time"
     How often the Top Ten should be refreshed in minutes. Minimum is 1 minute, default is 5.
-    Each refresh requires reading every island of every hooked game mode from the database, so this should not be done too often (since 2.1.1 that read runs off the main thread, so it no longer causes lag spikes). If you run both AOneBlock and ChunkBlock, each refresh reads both sets of islands, so consider leaving this at the default or raising it.
+    Each refresh requires reading every island of every hooked game mode from the database, so this should not be done too often (the read runs off the main thread). If you run both AOneBlock and ChunkBlock, each refresh reads both sets of islands, so consider leaving this at the default or raising it.
 
     Default: `5`
 
@@ -49,7 +49,7 @@ This section defines a number of overall settings for the add-on. These settings
 
 ### Customizable GUI's
 
-BentoBox 1.17 API introduced a function that allows to implement customizable GUI's. We tried to be as simple as possible for customization, however, some features requires explanation.
+This addon uses BentoBox's customizable GUI templates. We tried to be as simple as possible for customization, however, some features requires explanation.
 You can find more information how BentoBox custom GUI's works here: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "How can I customize GUI's"

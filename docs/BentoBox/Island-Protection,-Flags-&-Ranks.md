@@ -88,13 +88,11 @@ The **Settings** tab lists the island's **setting flags**: on/off switches for t
 
 Each setting also needs the permission `[gamemode].settings.<FLAG_ID>` (or `[gamemode].settings.*`). This lets a server take a setting away from players completely, for example to stop them turning PVP off. Some settings, such as PVP, have a cooldown between changes.
 
-Since BentoBox 3.24.0 there is also a **Creeper block damage** setting (`CREEPER_BLOCK_DAMAGE`), which lets an owner stop creepers breaking blocks on their island. The explosion still happens and still hurts players and mobs. It is [hidden](#hide-flags) by default, so players don't see it until an operator shows it. If the world setting *Creeper explosions* (`CREEPER_DAMAGE`) is off, creepers break no blocks anywhere, whatever this setting says.
+There is also a **Creeper block damage** setting (`CREEPER_BLOCK_DAMAGE`), which lets an owner stop creepers breaking blocks on their island. The explosion still happens and still hurts players and mobs. It is [hidden](#hide-flags) by default, so players don't see it until an operator shows it. If the world setting *Creeper explosions* (`CREEPER_DAMAGE`) is off, creepers break no blocks anywhere, whatever this setting says.
 
 This tab also has the [Command Ranks](#command-ranks) icon.
 
 ### World Protection view
-
-!!! new "Added in BentoBox 3.22.0"
 
 A player who has no island in the world, and is not standing in another island's area, sees a read-only **World Protections** tab instead. It shows what anyone may do off-island, as set by the admin on the [World Protections](#world-protections) tab. It is for information only and cannot be changed from here.
 
@@ -116,8 +114,7 @@ Depending on the **display mode**, the Settings Panel shows more or fewer flags.
 
 ![Expert Protection Flags](https://user-images.githubusercontent.com/20014332/80592793-4df96d00-8a20-11ea-891e-8833578642e4.png)
 
-!!! new "Changed in BentoBox 3.23.3"
-    The Settings Panel remembers the display mode each player last chose and opens in it the next time. One mode is shared by the Protection and Settings tabs. If a tab has no flags to show in the chosen mode, it shows the next mode up without changing the player's choice. The admin settings panel always opens in `EXPERT`.
+The Settings Panel remembers the display mode each player last chose and opens in it the next time. One mode is shared by the Protection and Settings tabs. If a tab has no flags to show in the chosen mode, it shows the next mode up without changing the player's choice. The admin settings panel always opens in `EXPERT`.
 
 ### Hide Flags
 
@@ -139,8 +136,7 @@ Hiding a flag only removes it from the panel. The flag keeps its current value a
 
 ### Customizing the Settings Panel
 
-!!! new "Added in BentoBox 3.23.0"
-    The Settings Panel is laid out by a template file, like the other [customizable GUIs](/en/latest/Tutorials/generic/Customizable-GUI/).
+The Settings Panel is laid out by a template file, like the other [customizable GUIs](/en/latest/Tutorials/generic/Customizable-GUI/).
 
 The layout of the Settings Panel comes from `plugins/BentoBox/panels/settings_panel.yml`, which BentoBox writes on first start. A game mode addon can ship its own copy in its `panels` folder (for example `plugins/BentoBox/addons/BSkyBlock/panels/settings_panel.yml`), and that one is used for that game mode instead. The default file reproduces the panel exactly as it looked before, so nothing changes until you edit it. If the file cannot be read, BentoBox logs an error and shows the built-in panel.
 
@@ -156,18 +152,17 @@ Every button is placed with a `data.type`:
 
 **Title and tab names are separate.** The panel title is the template's `title`, by default the locale entry `panels.settings.title`, which is translated with `[tab]` (the name of the tab being shown) and `[world_name]`. The default is just `[tab]`. Each tab button has its own `title` and `description`, by default the `protection.panel.PROTECTION.title` and similar entries. So you can style the title one way and the tab buttons another, in either the template or the locale.
 
-**Lore layout.** A flag's lore is built from `protection.panel.flag-item.description-layout` (protection flags), `setting-layout` (settings) or `menu-layout` (flags that open a sub-panel) in the locale. As of 3.23.0 these layouts may contain `[ranks]`, where the rank list of a protection flag is inserted, and `[tooltips]`, where the tooltips of the flag button's `actions` in the template are inserted. Without `[ranks]` the rank list is appended after the layout, as before; without `[tooltips]` any tooltips are appended after an empty line. To move the click hints under the rank list, remove them from the layout, put `[ranks]` and `[tooltips]` where you want them, and declare the hints as tooltips on the `flag_button` in the template. A flag button's own `title` and `description` in the template may name a different locale entry to use as the name and lore layout for that panel only.
+**Lore layout.** A flag's lore is built from `protection.panel.flag-item.description-layout` (protection flags), `setting-layout` (settings) or `menu-layout` (flags that open a sub-panel) in the locale. These layouts may contain `[ranks]`, where the rank list of a protection flag is inserted, and `[tooltips]`, where the tooltips of the flag button's `actions` in the template are inserted. Without `[ranks]` the rank list is appended after the layout, as before; without `[tooltips]` any tooltips are appended after an empty line. To move the click hints under the rank list, remove them from the layout, put `[ranks]` and `[tooltips]` where you want them, and declare the hints as tooltips on the `flag_button` in the template. A flag button's own `title` and `description` in the template may name a different locale entry to use as the name and lore layout for that panel only.
 
 ### Command Ranks
 
 The **Command Ranks** icon on the Settings tab opens a panel where the island owner chooses the lowest [rank](#ranks) that may use each team command, for example who may invite, kick, or set the island's name. **Left-** and **right-clicking** a command cycles through the ranks, as for a Protection Flag. Operators can hide a command from players with ++shift+left-button++, the same way as [hiding a Flag](#hide-flags).
 
-As of BentoBox 3.23.3 a player only sees the commands they have permission to use. If you deny a command's permission on your server, for example `[gamemode].island.border`, it no longer appears in this panel either. Previously only the top-level command was checked, so sub-commands the player could not run were still listed.
+A player only sees the commands they have permission to use. If you deny a command's permission on your server, for example `[gamemode].island.border`, it doesn't appear in this panel either.
 
 #### Customizing the Command Ranks panel
 
-!!! new "Added in BentoBox 3.23.3"
-    The Command Ranks panel is laid out by a template file, like the [Settings Panel](#customizing-the-settings-panel).
+The Command Ranks panel is laid out by a template file, like the [Settings Panel](#customizing-the-settings-panel).
 
 The layout comes from `plugins/BentoBox/panels/command_ranks_panel.yml`, which BentoBox writes on first start. A game mode addon can ship its own copy in its `panels` folder, and that one is used for that game mode instead. The default file keeps the panel looking as it did before: a map for each command, no filler, and only as many rows as the commands need. If the file cannot be read, BentoBox shows the built-in panel.
 
@@ -213,8 +208,7 @@ Run `/[admin_command] settings` with **no arguments** while in the game world to
 !!! tip
     Each game mode has its own admin command and its own settings. Run the command for the game mode you want to change, e.g. `/bsbadmin settings` for BSkyBlock or `/acid settings` for AcidIsland.
 
-!!! new "Added in BentoBox 3.23.0"
-    The Admin Settings Panel is laid out by `plugins/BentoBox/panels/admin_settings_panel.yml`, in the same way as the [player's Settings Panel](#customizing-the-settings-panel). Its tab types are `WORLD_SETTING`, `WORLD_DEFAULTS` and `ISLAND_DEFAULTS`; the last two need the `[gamemode].admin.set-world-defaults` permission and are hidden without it. The same file lays out `/[admin_command] settings <player_name>`: each world tab names an island tab (`PROTECTION`, `SETTING`) as its `fallback`, which is what is shown when there is an island.
+The Admin Settings Panel is laid out by `plugins/BentoBox/panels/admin_settings_panel.yml`, in the same way as the [player's Settings Panel](#customizing-the-settings-panel). Its tab types are `WORLD_SETTING`, `WORLD_DEFAULTS` and `ISLAND_DEFAULTS`; the last two need the `[gamemode].admin.set-world-defaults` permission and are hidden without it. The same file lays out `/[admin_command] settings <player_name>`: each world tab names an island tab (`PROTECTION`, `SETTING`) as its `fallback`, which is what is shown when there is an island.
 
 Changes made in these tabs are saved to the game mode's `config.yml` straight away.
 
@@ -228,8 +222,7 @@ World settings can also be set from the console or chat:
 /[admin_command] settings <FLAG_ID> <Active|Disabled>
 ```
 
-!!! new "Added in BentoBox 3.23.6"
-    The **Always-allowed entity types** item (iron ingot) opens a list of every living entity type. Green types spawn even when animal or monster spawning is off, on any island or in the world; Iron Golem is green by default so village iron farms keep working. The **Global mob spawning** block list still takes priority. The list is stored by BentoBox, not in the game mode's `config.yml`; see [Mob spawning precedence](#mob-spawning-precedence). Requires `[gamemode].admin.settings.ALLOW_MOBS`.
+The **Always-allowed entity types** item (iron ingot) opens a list of every living entity type. Green types spawn even when animal or monster spawning is off, on any island or in the world; Iron Golem is green by default so village iron farms keep working. The **Global mob spawning** block list still takes priority. The list is stored by BentoBox, not in the game mode's `config.yml`; see [Mob spawning precedence](#mob-spawning-precedence). Requires `[gamemode].admin.settings.ALLOW_MOBS`.
 
 #### What each world setting does
 
@@ -255,7 +248,7 @@ These are the world settings most servers will want to review. Defaults are for 
 | **Offline plant growth** | Stop crops and plants from growing on an island when no team members are online, even if a visitor is loading the chunks. | Off |
 | **Offline Redstone** | Disable Redstone circuits on an island when no team members are online. | Off |
 | **Piston outside boundary** | Stop pistons from pushing blocks beyond the island's protection boundary — a common exploit for griefing adjacent islands. | On |
-| **PVP outside islands** | Allow PVP in the parts of the world that have no island. On an island, the island's own PVP setting always decides. Needs BentoBox 3.24.0 or later; before that, PVP was always off where there was no island. | Off |
+| **PVP outside islands** | Allow PVP in the parts of the world that have no island. On an island, the island's own PVP setting always decides. | Off |
 | **Remove mobs on teleport** | Clear hostile mobs from the area when a player teleports to their island home, preventing surprise deaths on arrival. | On |
 | **Spawner type protection** | Prevent players from changing the mob type of spawner blocks using spawn eggs. Useful when spawners are given as rewards. | On |
 | **Tree growth boundary** | Prevent trees from growing beyond the island protection boundary. Without this, trees can intrude on other islands or create unreachable blocks. | On |
@@ -297,9 +290,6 @@ Most protection flags are **not allowed** off-island by default, so players cann
 Players without an island can see these values (read-only) in `/[player_command] settings`. See [World Protection view](#world-protection-view).
 
 ### Island Defaults
-
-!!! new "Added in BentoBox 3.14.0"
-    The **Island Defaults** tab sets the flags that **newly created islands** start with. Before, this could only be done in the game mode's `config.yml`.
 
 The third tab sets the starting value of every flag for **new islands**:
 

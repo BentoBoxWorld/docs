@@ -27,8 +27,7 @@ The latest `config.yml` can be found [here](https://github.com/BentoBoxWorld/Aci
 
 ### Purified water
 
-!!! new "Added in AcidIsland 1.22.0"
-    Acid water is still dangerous, but you can now purify it. Drinking an acid water bottle applies vanilla Poison; drinking a purified water bottle restores health. Water items carry coloured lore so you can tell them apart at a glance. Purify water by smelting a water bottle or bucket in a furnace, brewing water bottles with coal, or catching drips from a dripstone stalactite into a cauldron.
+Acid water is dangerous, but you can purify it. Drinking an acid water bottle applies vanilla Poison; drinking a purified water bottle restores health. Water items carry coloured lore so you can tell them apart at a glance. Purify water by smelting a water bottle or bucket in a furnace, brewing water bottles with coal, or catching drips from a dripstone stalactite into a cauldron.
 
 ??? note "acid.purified-water.enabled"
     Master switch for the purified-water feature. When `false`, no tagging, furnace/brewing interception, or cauldron tracking happens.
@@ -57,37 +56,35 @@ The latest `config.yml` can be found [here](https://github.com/BentoBoxWorld/Aci
 
 ### Sulfur ocean
 
-!!! new "Added in AcidIsland 2.0.0"
-    On Minecraft 26.2 and later the acid sea is acid-green sulfur water, dotted with bubbling sulfur vents that gas the surface with nausea and periodically erupt as geysers. The ocean floor is a weighted mix of sand, gravel, sandstone and tuff with bubbling magma blocks, plus scatterings of sulfur and cinnabar on 26.2+. The same jar still runs on Minecraft 1.21.x servers, where the 26.2 features disable themselves and the water falls back to the classic warm ocean.
+On Minecraft 26.2 and later the acid sea is acid-green sulfur water, dotted with bubbling sulfur vents that gas the surface with nausea and periodically erupt as geysers. The ocean floor is a weighted mix of sand, gravel, sandstone and tuff with bubbling magma blocks, plus scatterings of sulfur and cinnabar on 26.2+. On Minecraft 1.21.x servers the 26.2 features disable themselves and the water falls back to the classic warm ocean.
 
 !!! warning "`default-biome` and `make-structures` are world generation settings"
-    These two bake in when a chunk is generated. BentoBox does not support changing them mid-game — existing chunks keep their current look, so expect a visible seam at old chunk borders unless you start a fresh world. `sulfur-vent-chance` is the exception: since 2.1.0 it can be changed on a live server, it simply only affects chunks generated from then on.
+    These two bake in when a chunk is generated. BentoBox does not support changing them mid-game — existing chunks keep their current look, so expect a visible seam at old chunk borders unless you start a fresh world. `sulfur-vent-chance` is the exception: it can be changed on a live server, and only affects chunks generated from then on.
 
 ??? note "world.default-biome"
     The default biome for the overworld. `SULFUR_CAVES` (Minecraft 26.2+) gives acid-green water with matching green fog. On older servers that biome does not exist and `WARM_OCEAN` is used instead.
 
-    Default: `SULFUR_CAVES` (was `WARM_OCEAN` before 2.0.0)
+    Default: `SULFUR_CAVES`
 
 ??? note "world.sulfur-vent-chance"
     Chance (0–100) per chunk of a sulfur vent generating just below the sea surface. Vents are made of potent sulfur over a magma block and bubble, gas, and erupt as geysers. They come in four natural shapes — chimney, mound, twin and spiky crag — with random variation. Requires Minecraft 26.2 or later; ignored on older servers.
 
-    Since 2.1.0 this can be changed without a world reset — the new value applies to newly generated chunks only.
+    This can be changed without a world reset — the new value applies to newly generated chunks only.
 
     Default: `10`
 
 ??? note "world.make-structures"
     Generate vanilla structures in the worlds. Trial chambers and other underground structures generate buried beneath the ocean floor, giving players a reason to dig down, and making the trial key in the starter kit earnable.
 
-    Default: `true` (was `false` before 2.0.0)
+    Default: `true`
 
 ### Geyser offerings
 
-!!! new "Added in AcidIsland 2.1.0, completed in 2.1.1"
-    Throw items into the water around a sulfur vent and the geyser swallows them as offerings. When the vent next erupts it spews rewards back out of the plume — transmuted, not returned. What you feed it shapes what comes out: sacrifice ores and it leans towards gems, sacrifice wood and it leans towards living things. The mechanic requires Minecraft 26.2 or later (where sulfur vents exist) and quietly disables itself on older servers.
+Throw items into the water around a sulfur vent and the geyser swallows them as offerings. When the vent next erupts it spews rewards back out of the plume — transmuted, not returned. What you feed it shapes what comes out: sacrifice ores and it leans towards gems, sacrifice wood and it leans towards living things. The mechanic requires Minecraft 26.2 or later (where sulfur vents exist) and quietly disables itself on older servers.
 
-    Since 2.1.1 a vent **trades rather than gambles**: it works out what your offering was worth and hands back rewards worth roughly the same, so a diamond comes back in gems and a stack of cobble comes back in cobble-grade tat. Items floating near a vent drift into its pool, so a throw does not have to be accurate, and a fed vent is provoked into erupting a few seconds later so the payout lands while the player is still watching.
+A vent **trades rather than gambles**: it works out what your offering was worth and hands back rewards worth roughly the same, so a diamond comes back in gems and a stack of cobble comes back in cobble-grade tat. Items floating near a vent drift into its pool, so a throw does not have to be accurate, and a fed vent is provoked into erupting a few seconds later so the payout lands while the player is still watching.
 
-    Only items thrown by a player count — death drops, block drops and mob drops that wash into a pool are left alone. Items the acid dissolves within a vent's pool count as offerings instead of being lost, and spewed rewards are tagged so they can never be recycled into new offerings. Mining a vent out forfeits its pending offerings.
+Only items thrown by a player count — death drops, block drops and mob drops that wash into a pool are left alone. Items the acid dissolves within a vent's pool count as offerings instead of being lost, and spewed rewards are tagged so they can never be recycled into new offerings. Mining a vent out forfeits its pending offerings.
 
 ??? note "world.geyser-offerings.enabled"
     Master switch for the geyser offering mechanic.
@@ -100,24 +97,24 @@ The latest `config.yml` can be found [here](https://github.com/BentoBoxWorld/Aci
     Default: `12`
 
 ??? note "world.geyser-offerings.match-value"
-    Answer an offering with rewards of roughly the same worth, instead of one random reward per item. A vent transmutes rather than destroys: feed it a diamond and it owes a diamond's worth back, feed it cobble and it owes cobble. Worth comes from `geyser-values.yml`, which can defer to the Level addon's block values. Turn this off for the 2.1.0 one-roll-per-item payout.
+    Answer an offering with rewards of roughly the same worth, instead of one random reward per item. A vent transmutes rather than destroys: feed it a diamond and it owes a diamond's worth back, feed it cobble and it owes cobble. Worth comes from `geyser-values.yml`, which can defer to the Level addon's block values. Turn this off for one random reward per item offered.
 
-    Default: `true` (added in 2.1.1)
+    Default: `true`
 
 ??? note "world.geyser-offerings.exchange-rate"
     Fraction of the offered worth a vent pays back when matching worth. `1.0` is a fair trade, below `1.0` makes the vent take a cut, above `1.0` makes offering profitable in itself — which players will farm, so raise with care.
 
-    Default: `1.0` (added in 2.1.1)
+    Default: `1.0`
 
 ??? note "world.geyser-offerings.reward-ceiling"
     The most a single reward may be worth, as a multiple of the worth of the richest item offered. A stack of cobble is worth an emerald and a cobble generator is infinite, so without this a vent becomes a gem printer. Rewards named in a `from:` list in `geyser-loot.yml` ignore this — a transmutation the admin has written down is always allowed. Set to `0` for no limit.
 
-    Default: `8.0` (added in 2.1.1)
+    Default: `8.0`
 
 ??? note "world.geyser-offerings.erupt-on-offering"
     Provoke a fed vent into erupting a few seconds after it is fed, instead of waiting for the vanilla eruption cycle, so the reward follows the offering while the player is still there to see it. Turn this off to leave eruption timing entirely to vanilla — offerings are then held until the vent erupts.
 
-    Default: `true` (added in 2.1.1)
+    Default: `true`
 
 #### geyser-loot.yml
 
@@ -171,7 +168,7 @@ Placeholders can be found [here](Placeholders).
 
 ## API
 
-Other addons can hook into the geyser offering mechanic with two events, both added in 2.1.0:
+Other addons can hook into the geyser offering mechanic with two events:
 
 - `GeyserSacrificeEvent` — fired when a vent swallows an offering. Cancellable.
 - `GeyserTransmuteEvent` — fired when a vent spews a reward.

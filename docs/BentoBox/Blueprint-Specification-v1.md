@@ -30,7 +30,7 @@ A [Material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) 
 
 ### Format
 
-The structure specified by this specification is persisted to the user-chosen storage method using the [JavaScript Object Notation](https://json.org) (JSON) format. As of BentoBox 2.x, blueprint files are stored as **plain (uncompressed) JSON** with the `.blueprint` file extension.
+The structure specified by this specification is persisted to the user-chosen storage method using the [JavaScript Object Notation](https://json.org) (JSON) format. Blueprint files are stored as **plain (uncompressed) JSON** with the `.blueprint` file extension.
 
 Legacy blueprint files used a zipped (compressed) binary format with the `.blu` extension. BentoBox will continue to load `.blu` files for backward compatibility, but all newly saved blueprints use the `.blueprint` plain JSON format.
 

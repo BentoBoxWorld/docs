@@ -29,8 +29,10 @@ After addon is successfully installed, it will create config.yml file. Every opt
 
 You can find the latest config file: [config.yml](https://github.com/BentoBoxWorld/CaveBlock/blob/develop/src/main/resources/config.yml)
 
-!!! info "World generation reworked in 1.21.0"
-    Since **1.21.0** the overworld is carved by Minecraft's own vanilla 1.18+ noise generator, so islands run through genuine cheese, spaghetti, lush, dripstone and deep-dark caves — complete with vanilla ores, decorations, structures and underground biomes. Every column is then capped so the world stays solid rock with no open sky. Because the server now handles carving, ores and biomes, the old block-replacement generation options (`generation-tries`, `use-new-material-generator`, the per-dimension `blocks` lists, and the `natural-*` toggles) were removed. The Nether and End keep a fill-and-decorate approach with a new ore-vein populator. See the changelog at the bottom of this page before upgrading.
+!!! info "How the world is generated"
+    The overworld is carved by Minecraft's own vanilla 1.18+ noise generator, so islands run through genuine cheese, spaghetti, lush, dripstone and deep-dark caves — complete with vanilla ores, decorations, structures and underground biomes. Every column is then capped so the world stays solid rock with no open sky. The Nether and End use a fill-and-decorate approach with an ore-vein populator.
+
+    Upgrading from before 1.21.0? The old block-replacement options (`generation-tries`, `use-new-material-generator`, the per-dimension `blocks` lists, and the `natural-*` toggles) were removed. See the changelog at the bottom of this page.
 
 === "world.world-depth"
     !!! summary "Description"
@@ -40,7 +42,7 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 
 === "world.structures"
     !!! summary "Description"
-        *Added in 1.23.0.* A map of vanilla structures that may generate in the **overworld** cave world. Set a structure to `false` to stop it generating; structures not listed here generate as normal. Use the vanilla structure key, for example `ancient_city`, `trial_chambers`, `mineshaft`, `mineshaft_mesa`, `stronghold`, `mansion`, `monument`, `pillager_outpost`, `ruined_portal`, `trail_ruins`, `village_plains`, `desert_pyramid`, `jungle_pyramid`, `igloo`, `swamp_hut`.
+        A map of vanilla structures that may generate in the **overworld** cave world. Set a structure to `false` to stop it generating; structures not listed here generate as normal. Use the vanilla structure key, for example `ancient_city`, `trial_chambers`, `mineshaft`, `mineshaft_mesa`, `stronghold`, `mansion`, `monument`, `pillager_outpost`, `ruined_portal`, `trail_ruins`, `village_plains`, `desert_pyramid`, `jungle_pyramid`, `igloo`, `swamp_hut`.
 
         Large structures like Ancient Cities and Trial Chambers can fill or unbalance a solid cave world, so they are **disabled by default**. Only affects newly generated overworld chunks.
 
@@ -56,7 +58,7 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 
 === "world.overworld-cave-fill"
     !!! summary "Description"
-        *Added in 1.23.0.* Overworld cave density. Vanilla generates a dense 1.18+ cave network (cheese and spaghetti caves) which, on a solid cave world, can feel like "nothing but passageways". This re-solidifies a fraction of that cave air after generation using a low-frequency noise field, so whole regions close up into separate chambers rather than punching random single holes.
+        Overworld cave density. Vanilla generates a dense 1.18+ cave network (cheese and spaghetti caves) which, on a solid cave world, can feel like "nothing but passageways". This re-solidifies a fraction of that cave air after generation using a low-frequency noise field, so whole regions close up into separate chambers rather than punching random single holes.
 
         - `0.0` keeps every vanilla cave (densest, the original behaviour).
         - `1.0` fills nearly all caves (almost solid).
@@ -68,7 +70,7 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 
 === "world.overworld-carvers"
     !!! summary "Description"
-        *Added in 1.23.0.* Generate vanilla carver caves (big ravines and long round tunnels) in the overworld. These stack on top of the noise caves. Set to `false` to remove the ravines and wide tunnels while keeping the noise caves.
+        Generate vanilla carver caves (big ravines and long round tunnels) in the overworld. These stack on top of the noise caves. Set to `false` to remove the ravines and wide tunnels while keeping the noise caves.
 
         !!! warning
             BentoBox does not support changing this value mid-game. If you need to change it, do a full reset of your worlds and databases.

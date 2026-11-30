@@ -58,7 +58,7 @@ This example is for when you are in the BSkyBlock world. For AcidIsland, just us
 
 This version of Greenhouses is an add-on for BentoBox and will not run stand-alone!
 
-1. BentoBox - make sure you use the latest version! Greenhouses 1.11.0 needs BentoBox 3.24.0 or later, Paper 1.21.11 to 26.3 and Java 25.
+1. BentoBox - make sure you use the latest version! Greenhouses needs BentoBox 3.24.0 or later, Paper 1.21.11 to 26.3 and Java 25.
 
 ## Installation and Configuration
 
@@ -72,10 +72,10 @@ This version of Greenhouses is an add-on for BentoBox and will not run stand-alo
 8. Type **/bsbadmin greenhouses reload** in the game to reload the config or restart the server.
 9. Done!
 
-One `config.yml` option was added in Greenhouses 1.11.0:
+A notable `config.yml` option:
 
 ??? note "sample-ticks"
-    Added in Greenhouses 1.11.0. How often, in server ticks (20 = 1 second), random spots in each greenhouse are picked for mob spawning and block conversion. Lower values spread the work more evenly. This does not change the overall rates, which are set by `mobtick` and `blocktick`: on average each spot still gets one chance per `mobtick` or `blocktick`, so mobs arrive gradually instead of all at once.
+    How often, in server ticks (20 = 1 second), random spots in each greenhouse are picked for mob spawning and block conversion. Lower values spread the work more evenly. This does not change the overall rates, which are set by `mobtick` and `blocktick`: on average each spot still gets one chance per `mobtick` or `blocktick`, so mobs arrive gradually instead of all at once.
 
     Default: `20`
 
@@ -94,13 +94,7 @@ Add these commands to /island, /ai. The command label is `greenhouse`, with the 
 * **greenhouses make [recipe]**: Tries to make a greenhouse, by finding the first valid recipe or by using the named one
 * **greenhouses remove**: Removes a greenhouse that you are standing in if you are the owner
 
-!!! warning "`list` and `recipe` were removed in 1.10.0"
-    These two player commands were documented but never actually registered — they were unreachable stubs, and calling them only ever produced an unknown-command error. They were deleted in 1.10.0. `/is greenhouses` with no arguments opens the recipe GUI, which is what they were supposed to do.
-
 ## Admin Commands
-
-!!! new "Added in Greenhouses 1.10.0"
-    Before 1.10.0 the addon had no admin command tree at all. If a greenhouse record went bad, the only option was to stop the server and edit the database by hand.
 
 Registered under your game mode's admin command, e.g. `/bsbadmin greenhouses` or `/acid greenhouses`. The label is `greenhouses`, with the aliases `greenhouse` and `gh`.
 
@@ -112,8 +106,8 @@ Registered under your game mode's admin command, e.g. `/bsbadmin greenhouses` or
 | `tp <id>` | Teleports you to the middle of the greenhouse floor. Alias: `teleport`. |
 | `verify [id]` | Re-checks one or all greenhouses against their recipe and reports what is missing. Alias: `check`. |
 | `reload` | Re-reads `biomes.yml`, then re-loads the greenhouses from the database. |
-| `edit [recipe]` | Opens the [recipe editor](#in-game-recipe-editor), or one recipe's editor. Since 1.11.0. |
-| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | Builds a [test greenhouse](#test-greenhouse-builder) for a recipe, around you or at the given floor centre. Since 1.11.0. |
+| `edit [recipe]` | Opens the [recipe editor](#in-game-recipe-editor), or one recipe's editor. |
+| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | Builds a [test greenhouse](#test-greenhouse-builder) for a recipe, around you or at the given floor centre. |
 
 - IDs come from `list` and can be shortened to any prefix that matches **only one** greenhouse. An ambiguous prefix is treated as no match rather than a guess, because deleting the wrong greenhouse cannot be undone.
 - Everything except `tp`, `edit` and `build` works from the server console.
@@ -124,8 +118,6 @@ Registered under your game mode's admin command, e.g. `/bsbadmin greenhouses` or
     If two persisted greenhouses overlap, one is skipped at startup and named in the log along with the record it overlaps. Use `/bsbadmin greenhouses list` to see the skipped records and why, then `/bsbadmin greenhouses delete <id>` to remove the one you do not want. No database editing and no restart needed.
 
 ### Admin hub
-
-*Added in Greenhouses 1.11.0.*
 
 Running `/bsbadmin greenhouses` with no arguments opens a GUI that gives access to every admin tool. From the console, the command still shows help. The hub has these buttons:
 
@@ -148,8 +140,6 @@ The browser lists every greenhouse, including any that failed to load, and can b
 
 ### In-game recipe editor
 
-*Added in Greenhouses 1.11.0.*
-
 `/bsbadmin greenhouses edit [recipe]` (permission `[gamemode].greenhouses.admin.edit`) creates, edits, duplicates and deletes biome recipes without touching `biomes.yml` or restarting. You can change every part of a recipe:
 
 - icon, name and description;
@@ -170,8 +160,6 @@ When you save:
 Each admin's unsaved changes are kept until they save or discard them. If another admin saves the same recipe while you are editing, you can overwrite their version or start again from it. Deleting a recipe never deletes greenhouses: the greenhouses that used it are listed as unloaded instead.
 
 ### Test greenhouse builder
-
-*Added in Greenhouses 1.11.0.*
 
 `/bsbadmin greenhouses build <recipe> [x y z] [WxDxH] [keep|clear]` (permission `[gamemode].greenhouses.admin.build`) builds a working greenhouse for a recipe and registers it:
 
@@ -209,15 +197,13 @@ Apply the change with **/bsbadmin greenhouses reload** (or your game mode's admi
 
 Things to keep in mind:
 
-* **All the chances in one recipe must add up to 100 or less.** If a new entry pushes the total over 100, that mob is skipped and an error is logged on load (`Mob chances add up to > 100% in NETHER biome recipe! Skipping ...`). Before 1.11.0, a rounding error could reject chances that totalled exactly 100.
+* **All the chances in one recipe must add up to 100 or less.** If a new entry pushes the total over 100, that mob is skipped and an error is logged on load (`Mob chances add up to > 100% in NETHER biome recipe! Skipping ...`).
 * Spawning is also limited by the recipe's `moblimit` and `maxmobs` values, and by the mob tick interval in `config.yml` — so a low percentage can feel rare in practice.
 * The `ENTITY_TYPE` must be a valid [Bukkit EntityType](https://jd.papermc.io/paper/1.21.5/org/bukkit/entity/EntityType.html) name; unknown names are skipped with a warning.
 * On Minecraft 26.x the mooshroom is `MOOSHROOM`, not `MUSHROOM_COW`. Rename any `MUSHROOM_COW` entries in your `biomes.yml`.
-* Since 1.11.0 the same changes can be made in game with the [recipe editor](#in-game-recipe-editor).
+* The same changes can be made in game with the [recipe editor](#in-game-recipe-editor).
 
 ### Mob limits per habitat
-
-*Added in Greenhouses 1.11.0.*
 
 `moblimit` is the number of floor blocks each mob needs, which is the wrong measure for a deep ocean, a lava lake or flying mobs. A recipe can set three more optional keys in `biomes.yml`. Each counts its own mobs, and each value is the number of blocks per mob:
 
@@ -227,13 +213,13 @@ Things to keep in mind:
 | `moblimit-lava` | Mobs that spawn on lava | Lava blocks |
 | `moblimit-air` | Flying mobs: allays, bats, bees, ghasts, parrots, phantoms and vexes | The greenhouse's internal volume |
 
-Ground mobs keep using `moblimit`, and `maxmobs` still caps the total. If a limit is not given, those mobs share `moblimit` with the ground mobs, so recipes without the new keys behave as before. The shipped `biomes.yml` sets:
+Ground mobs use `moblimit`, and `maxmobs` caps the total. If a limit is not given, those mobs share `moblimit` with the ground mobs. The shipped `biomes.yml` sets:
 
 - `moblimit-water`: beaches, snowy beach and ocean (9), and river (1);
 - `moblimit-lava`: nether and warped forest (9);
 - `moblimit-air`: jungle and dripstone caves (27), and soul sand valley (64).
 
-`moblimit` is exact since 1.11.0: 81 blocks at 9 blocks per mob gives 9 mobs, not 10. Natural (vanilla) spawns inside a greenhouse are also cancelled since 1.11.0, so only the recipe's own mobs appear.
+`moblimit` is exact: 81 blocks at 9 blocks per mob gives 9 mobs, not 10. Natural (vanilla) spawns inside a greenhouse are cancelled, so only the recipe's own mobs appear.
 
 ## Permissions
 
@@ -261,7 +247,7 @@ The permission can be anything you like, e.g., a rank permission, **myserver.VIP
      description: Gives access to admin commands
      default: op
 
-Since 1.10.0 each admin sub-command also has its own node — `greenhouses.admin.list`, `.info`, `.delete`, `.tp`, `.verify` and `.reload` — all defaulting to `op`. 1.11.0 adds `.edit` and `.build`. Operators need no action, but if you grant admin access through a permissions plugin you will want to add them. They were missing from `addon.yml` entirely before that release, which is why nothing but op access worked.
+Each admin sub-command also has its own node — `greenhouses.admin.list`, `.info`, `.delete`, `.tp`, `.verify`, `.reload`, `.edit` and `.build` — all defaulting to `op`. Operators need no action, but if you grant admin access through a permissions plugin, grant these nodes too.
 
 ## Translations
 

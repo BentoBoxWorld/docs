@@ -25,9 +25,9 @@ Counts can be rebuilt from what is actually on the island:
 |---|---|
 | `/[player_command] limits recount` | Recount the player's own island. |
 | `/[admin_command] limits calc <player>` | Recount a player's island (blocks and entities). |
-| `/[admin_command] limits calc <player> entities` | (**1.32.0+**) Recount entities only for a player's island; block counts are left untouched. |
-| `/[admin_command] limits calc all` | (**1.32.0+**) Queue every owned island in the world for a recount. |
-| `/[admin_command] limits calc all entities` | (**1.32.0+**) Recount entities only on every owned island. Much cheaper, and the quickest fix for wiped mob counts. |
+| `/[admin_command] limits calc <player> entities` | Recount entities only for a player's island; block counts are left untouched. |
+| `/[admin_command] limits calc all` | Queue every owned island in the world for a recount. |
+| `/[admin_command] limits calc all entities` | Recount entities only on every owned island. Much cheaper, and the quickest fix for wiped mob counts. |
 
 Recounts run strictly one island at a time in the background, and the player `recount` and admin `calc` commands share one queue. Asking to recount an island that is already queued reports that the recount is in progress. With `calc all`, the admin is told how many islands were queued, then how many finished and how many timed out.
 
@@ -41,27 +41,27 @@ The config.yml has the following sections:
 * blocklimits
 * blocklimits-nether
 * blocklimits-end
-* blockgrouplimits *(1.29.0+)*
-* blockgrouplimits-nether / blockgrouplimits-end *(1.29.0+)*
+* blockgrouplimits
+* blockgrouplimits-nether / blockgrouplimits-end
 * worlds
 * entitylimits
 * entitylimits-nether
 * entitylimits-end
 * entitygrouplimits
 
-It also has these top-level toggles (all added in **1.29.0** unless noted): `shared-dimension-limits` (**1.33.0**), `apply-member-limit-perms`, `show-limit-messages`, `stacked-plants-count-as-one`, and `log-limits-on-join`.
+It also has these top-level toggles: `shared-dimension-limits`, `apply-member-limit-perms`, `show-limit-messages`, `stacked-plants-count-as-one`, and `log-limits-on-join`.
 
-!!! info "Per-dimension limits (1.28.2+)"
-    As of **1.28.2**, block counts, entity counts, limits, and offsets are tracked **independently for the overworld, nether, and end**. Unless [`shared-dimension-limits`](#shared-dimension-limits) is on, a single limit defined in `blocklimits` or `entitylimits` applies separately to each dimension — e.g. `HOPPER: 10` allows 10 hoppers in the overworld, 10 in the nether, and 10 in the end (30 total across the island). Use the optional `-nether` / `-end` sections to override a single dimension.
+!!! info "Per-dimension limits"
+    Block counts, entity counts, limits, and offsets are tracked **independently for the overworld, nether, and end**. Unless [`shared-dimension-limits`](#shared-dimension-limits) is on, a single limit defined in `blocklimits` or `entitylimits` applies separately to each dimension — e.g. `HOPPER: 10` allows 10 hoppers in the overworld, 10 in the nether, and 10 in the end (30 total across the island). Use the optional `-nether` / `-end` sections to override a single dimension.
 
-    On first load after upgrading, your existing single-dimension data is migrated automatically into the **overworld** slot. The on-disk format changes, so take a backup before upgrading and note that downgrading afterwards is not supported.
+    When upgrading from before 1.28.2, existing single-dimension data is migrated automatically into the **overworld** slot on first load. The on-disk format changes, so take a backup before upgrading and note that downgrading afterwards is not supported.
 
 ### shared-dimension-limits
 
-!!! info "Since 1.33.0"
+!!! info "Shared limits"
     When `true`, each block, entity and group limit covers the **whole island** — overworld, nether and end together — instead of applying separately in each dimension. `HOPPER: 10` then means 10 hoppers in total, wherever they are. The limits panel shows a single "All dimensions" tab with island-wide totals.
 
-Counts are still kept per dimension behind the scenes, so the setting can be switched on or off at any time with no recount and no data change.
+Counts are kept per dimension behind the scenes, so the setting can be switched on or off at any time with no recount and no data change.
 
 When limits are shared, the island's overworld limits apply to the island as a whole:
 
@@ -76,9 +76,9 @@ Default: `true` for new installs. A `config.yml` from before 1.33.0 has no such 
 
 ### blocklimits
 
-This section lists the maximum number of blocks allowed for each block material. Do not use non-block materials because they will not work. The limits apply independently in every dimension (overworld, nether, end).
+This section lists the maximum number of blocks allowed for each block material. Do not use non-block materials because they will not work. Unless [`shared-dimension-limits`](#shared-dimension-limits) is on, the limits apply independently in every dimension (overworld, nether, end).
 
-Growth and damage variants are normalised to their canonical block — `BAMBOO_SAPLING` counts as `BAMBOO`, and since **1.30.0** `KELP_PLANT` counts as `KELP` — so a variant name used as a limit key (e.g. `KELP_PLANT` or `CHIPPED_ANVIL`) configures the canonical block's limit.
+Growth and damage variants are normalised to their canonical block — `BAMBOO_SAPLING` counts as `BAMBOO`, and `KELP_PLANT` counts as `KELP` — so a variant name used as a limit key (e.g. `KELP_PLANT` or `CHIPPED_ANVIL`) configures the canonical block's limit.
 
 ### blocklimits-nether / blocklimits-end
 
@@ -90,10 +90,10 @@ This section lists block limits for specific worlds. You must name the world spe
 
 ### entitylimits
 
-This section lists the default entity limits within a player's island space (protected area and to island limit). A limit of 5 will allow up to 5 entities. Affects all types of creature spawning. Also includes entities like MINECARTS. As of **1.28.2**, entity limits apply independently per dimension, so the nether and end are now counted and limited correctly (this fixes the long-standing bug where nether/end counts reset to zero on chunk unload).
+This section lists the default entity limits within a player's island space (protected area and to island limit). A limit of 5 will allow up to 5 entities. Affects all types of creature spawning. Also includes entities like MINECARTS. Unless [`shared-dimension-limits`](#shared-dimension-limits) is on, entity limits apply independently per dimension.
 
-!!! tip "Cushions (1.31.0, Minecraft 26.3+)"
-    Cushions can be limited like any other entity, for example `CUSHION: 10`. They can also be limited with permissions (`<gamemode>.island.limit.CUSHION.<number>`) and used in entity groups. Cushions placed before 1.31.0 were never counted, so run `/[admin_command] limits calc <player>` on islands that already have some.
+!!! tip "Cushions (Minecraft 26.3+)"
+    Cushions can be limited like any other entity, for example `CUSHION: 10`. They can also be limited with permissions (`<gamemode>.island.limit.CUSHION.<number>`) and used in entity groups. Cushions placed before Limits 1.31.0 were never counted, so run `/[admin_command] limits calc <player>` on islands that already have some.
 
 ### entitylimits-nether / entitylimits-end
 
@@ -102,9 +102,6 @@ Optional sections that override the `entitylimits` defaults for the nether or th
 Note: Only the first 49 limited blocks and entities are shown in the limits GUI.
 
 ### entitygrouplimits
-
-!!! note "Experimental feature"
-    The following feature is only available in development builds, which you may find on ci.codemc.io.
 
 ```yaml
 entitygrouplimits:
@@ -122,8 +119,7 @@ entitygrouplimits:
 
 ### blockgrouplimits
 
-!!! info "Since 1.29.0"
-    The block-side counterpart to `entitygrouplimits`: one shared limit across a set of block materials. The counts of every member are summed and checked against the group limit, so players can't dodge a limit by converting between related blocks (e.g. grass → dirt) or splitting across variants (piston / sticky piston). Individual `blocklimits` still apply on top if both are set.
+The block-side counterpart to `entitygrouplimits`: one shared limit across a set of block materials. The counts of every member are summed and checked against the group limit, so players can't dodge a limit by converting between related blocks (e.g. grass → dirt) or splitting across variants (piston / sticky piston). Individual `blocklimits` still apply on top if both are set.
 
 Define a named group with an `icon`, a shared `limit`, and a `materials` list:
 
@@ -157,8 +153,7 @@ blockgrouplimits-nether:
 
 ### ItemsAdder & Oraxen custom blocks
 
-!!! info "Since 1.29.0"
-    Custom blocks from **ItemsAdder** and **Oraxen** can be limited using their ids directly in the existing `blocklimits` section (and its `-nether`/`-end` and `worlds:` overrides). Enforcement uses each plugin's own place/break events via BentoBox hooks, registered only when the plugin is installed. Quote keys containing a colon.
+Custom blocks from **ItemsAdder** and **Oraxen** can be limited using their ids directly in the existing `blocklimits` section (and its `-nether`/`-end` and `worlds:` overrides). Enforcement uses each plugin's own place/break events via BentoBox hooks, registered only when the plugin is installed. Quote keys containing a colon.
 
 ```yaml
 blocklimits:
@@ -170,32 +165,31 @@ blocklimits:
 
 === "apply-member-limit-perms"
     !!! summary "Description"
-        (**1.29.0+**) When `true`, a team member's `<gamemode>.island.limit.*` permissions are merged into the island's limits when they log in — the highest value wins. Coop and trusted players are not team members and their permissions never apply.
+        When `true`, a team member's `<gamemode>.island.limit.*` permissions are merged into the island's limits when they log in — the highest value wins. Coop and trusted players are not team members and their permissions never apply.
 
         Default: `false`
 
 === "show-limit-messages"
     !!! summary "Description"
-        (**1.29.0+**) When `false`, limits are enforced silently — placements and spawns are still blocked, but players receive no hit-limit message.
+        When `false`, limits are enforced silently — placements and spawns are still blocked, but players receive no hit-limit message.
 
         Default: `true`
 
 === "stacked-plants-count-as-one"
     !!! summary "Description"
-        (**1.29.0+**) When `true`, a `SUGAR_CANE`, `BAMBOO` or `KELP` (kelp since **1.30.0**) stalk counts as a single plant no matter how tall it grows — only the base segment is counted. Run a recount after changing this option.
+        When `true`, a `SUGAR_CANE`, `BAMBOO` or `KELP` stalk counts as a single plant no matter how tall it grows — only the base segment is counted. Run a recount after changing this option.
 
         Default: `false`
 
 === "log-limits-on-join"
     !!! summary "Description"
-        Log an island's limits to the console when its owner joins. As of **1.29.0** this **defaults to `false`** (it previously defaulted to `true`) because it flooded the console on servers with many permission-based limits. Set it back to `true` if you relied on that output for debugging.
+        Log an island's limits to the console when its owner joins. Off by default because it floods the console on servers with many permission-based limits. Turn it on for debugging.
 
         Default: `false`
 
 ### Automatic entity recounts
 
-!!! info "Since 1.30.2"
-    Entity counts are maintained incrementally, so any missed event (sniffer egg hatches, mobs crossing portals, increments lost in a crash before the batched save) can leave them stuck away from reality with no way to recover except a manual recount. These options reconcile counts automatically in the background. They are **off by default** because a recount loads every chunk of the island's protection area: cost scales with the square of the protection range (64 chunks per world at range 50, 2,601 at range 400). Recounts are async, rate-limited to one island at a time, deduplicated and throttled per island, and only rewrite **entity** counts — block counts are left alone. A recount *replaces* counts rather than merging them, so it is only accurate when the island's chunks are loaded.
+Entity counts are maintained incrementally, so any missed event (sniffer egg hatches, mobs crossing portals, increments lost in a crash before the batched save) can leave them stuck away from reality with no way to recover except a manual recount. These options reconcile counts automatically in the background. They are **off by default** because a recount loads every chunk of the island's protection area: cost scales with the square of the protection range (64 chunks per world at range 50, 2,601 at range 400). Recounts are async, rate-limited to one island at a time, deduplicated and throttled per island, and only rewrite **entity** counts — block counts are left alone. A recount *replaces* counts rather than merging them, so it is only accurate when the island's chunks are loaded.
 
 === "recount-on-join"
     !!! summary "Description"
@@ -241,7 +235,7 @@ Island owners can have exclusive permissions that override the default or world 
 
     example: `bskyblock.island.limit.hopper.10`
 
-2. `GAME-MODE-NAME.island.limit.ENV.MATERIAL.LIMIT` — applied to one dimension only, where `ENV` is one of `overworld`, `nether`, or `end` (1.28.2+).
+2. `GAME-MODE-NAME.island.limit.ENV.MATERIAL.LIMIT` — applied to one dimension only, where `ENV` is one of `overworld`, `nether`, or `end`.
 
     example: `bskyblock.island.limit.nether.hopper.5`
 
@@ -268,7 +262,7 @@ Full permissions are listed [here](Permissions).
 {{ placeholders_source(source="Limits") }}
 
 !!! note "Block placeholder names"
-    `[material]` is the lower-cased Minecraft key without the `minecraft:` namespace, e.g. `%Limits_bskyblock_island_spawner_limit%`. Custom blocks from ItemsAdder or Oraxen use `namespace_key` (for example `itemsadder_ruby_block`), since a colon is not valid in a placeholder name. Between 1.28.0 and 1.30.0 the block `_count`, `_limit` and `_base_limit` placeholders were mistakenly registered with the namespace baked in and did not resolve; fixed in **1.30.1**.
+    `[material]` is the lower-cased Minecraft key without the `minecraft:` namespace, e.g. `%Limits_bskyblock_island_spawner_limit%`. Custom blocks from ItemsAdder or Oraxen use `namespace_key` (for example `itemsadder_ruby_block`), since a colon is not valid in a placeholder name.
 
 
 ## Translations
@@ -299,13 +293,11 @@ Some items cannot be limited (right now). The reasons are usually because there 
 * Ender pearls
 * Ender dragon
 
-!!! tip "Item frames and paintings can now be limited (1.29.0)"
-    Item frames, glow item frames, and paintings were previously on this list. Since **1.29.0** entity counting is persistent and event-driven, so all three can now be configured under `entitylimits` like any other entity.
+!!! tip "Item frames and paintings"
+    Item frames, glow item frames, and paintings are not on this list: they can be configured under `entitylimits` like any other entity.
 
 
 ## For developers: exempting entities
-
-!!! info "Since 1.31.0"
 
 Another plugin or addon can spawn entities that Limits ignores completely. This is useful for temporary mobs such as event waves or minigame NPCs that shouldn't use up an island's entity limits. Tag the entity with the persistent data key `limits:exempt` (any value) **in the spawn consumer**, so the tag is already there when `CreatureSpawnEvent` fires:
 

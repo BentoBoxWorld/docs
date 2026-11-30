@@ -1,10 +1,10 @@
 # Concurrent Islands
 
-Bentobox 2.0.0 and later enable admins to allow players to have more than one island per world. This page explains about how it works and some of the implications of allowing it.
+BentoBox lets admins allow players to have more than one island per world. This page explains how it works and some of the implications of allowing it.
 
 ## How to enable
 
-By default, players have one island. The number can be increased globally via the BentoBox `config.yml` under the `island.concurrent-islands` setting. This value may be overridden by individual game mode config settings if they offer this setting too.
+By default, players have one island. Raise the number for all game modes with `island.concurrent-islands` in BentoBox's `config.yml`, or for one game mode with `world.concurrent-islands` in its own `config.yml` (`0` uses the BentoBox value). Give individual players a different limit with the `[gamemode].island.number.<n>` permission.
 
 ## How to use
 
@@ -22,25 +22,25 @@ Once players have more than one island, they can teleport between them by using 
 
 `/island go`
 
-This command will show any named homes that they player has set along with the names of any islands the player has. If the player has named their island using the `setname` command, then it will be in the list, but if they have not, then the island will be listed by the default island name followed by a number, for example "tastybento's island 2". The number of the island may change when the server is restarted, so players should be encouraged to name their islands.
+This command will show any named homes that the player has set along with the names of any islands the player has. If the player has named their island using the `setname` command, then it will be in the list, but if they have not, then the island will be listed by the default island name followed by a number, for example "tastybento's island 2". The number of the island may change when the server is restarted, so players should be encouraged to name their islands.
 
 ### Setting homes
 
-Players can set the default location of their island by running the `sethome` command. If players have the ability to set multiple homes, then they can set them using the `sethome [home name]` command. The maximum number of homes allowed in the config for the game world is shared across all the islands tat the player owns.
+Players can set the default location of their island by running the `sethome` command. If players have the ability to set multiple homes, then they can set them using the `sethome [home name]` command. The maximum number of homes allowed in the config for the game world is shared across all the islands that the player owns.
 
 ### Island transfer
 
 Island ownership can be transferred to other players on the team using the `setowner` command. Ownership cannot be transferred if the recipient is already at their maximum number of concurrent islands.
 
-As of BentoBox 3.16.0, this cap is enforced on both `/island team setowner` and `/[admin] team setowner`. Earlier versions only emitted a warning after an admin transfer (and the player command had no check at all), which allowed players to be pushed over their `concurrent-islands` limit. To allow more islands for the recipient, raise their `[gamemode].island.number.<n>` permission first.
+The cap applies to both `/island team setowner` and `/[admin] team setowner`. To allow more islands for the recipient, raise their `[gamemode].island.number.<n>` permission first.
 
-*NEW:* When a player transfers ownership they now automatically leave the team.
+After `/island team setowner`, the previous owner stays on the island as a Sub-Owner. After the admin command, they stay as a Member.
 
 #### Transferring from the console (admin)
 
 Run in-game, `/[gamemode] admin team setowner <player>` transfers the island the admin is **standing on** and asks for confirmation.
 
-Since BentoBox 3.18.0 you can also name the island's current owner:
+You can also name the island's current owner:
 
 `/[gamemode] admin team setowner <newOwner> <islandOwner>`
 
@@ -53,40 +53,36 @@ The concurrent-island cap still applies: if `<newOwner>` is already at their max
 
 ### Teams
 
-- Teams are island-based and teams do not span islands.
-- As of BentoBox 2.3.0, there is a setting in to allow team members to have their own islands, in which case players can be members of multiple teams on different islands.
+- Teams belong to an island and don't span islands.
+- By default, a player in a team can't own another island. Set `world.disallow-team-member-islands: false` in the game mode's `config.yml` to let team members have their own islands, in which case players can be members of several teams on different islands.
 
 ## Game Mode Support
 
-All game modes should support concurrent islands.
+All game modes support concurrent islands.
 
 ## Addon Support
 
-This lists the addons and their compatibility with concurrent islands. As of 2024-04-03:
+When an addon needs "the player's island" (for a command, a placeholder or a panel), BentoBox gives it the island the player is standing on if they belong to it, and otherwise the island they were last on. So players with several islands should run island commands while standing on the island they mean.
 
-| Addon | Comments          |
-|-------|-------------------|
-| Bank 1.7.0 | Banks are per-island. Money is not pooled across islands |
-| Biomes 2.1.1 | Compatible |
-| Border 4.1.1 | Compatible  |
-| CauldronWitchery 2.0.1 |   |
-| Challenges 1.2.0 |   |
-| Chat 1.1.4 |   |
-| CheckMeOut 1.1.1 | Compatible  |
-| DimensionalTrees 1.6.0 |   |
-| ExtraMobs 1.12 |   |
-| Greenhouses 1.7.3 | Compatible  |
-| InvSwitcher 1.11.0 | Compatible  |
-| IslandFly 1.11.0 | Compatible  |
-| Level 2.11.0 | Levels are calculated by island. The Top Ten will show the score for the last calculated island. If teleporting is allowed when clicking on the Top Ten head, then players will go to the player's current island.  |
-| Likes 2.3.1 |   |
-| Limits 1.19.1 | Compatible. Limits are per-island.  |
-| MagicCobblestoneGenerator 2.5.1 |   |
-| TwerkingForTrees 1.4.3 | Compatible  |
-| Visit 1.6.0 |   |
-| VoidPortals 1.5.0.0 |   |
-| Warps 1.13.0 | As usual, players may have only one active warp sign.   |
+| Addon | With concurrent islands |
+|-------|-------------------------|
+| Bank | Each island has its own bank account. Money isn't shared between a player's islands. |
+| Biomes | Biome purchases and changes apply to one island. |
+| Border | Each island has its own border. The border type and colour a player picks are personal, so they apply on all their islands. |
+| Challenges | With `store-island-data: true` (the default), progress is kept per island, so each island starts its challenges from scratch. With `false`, progress belongs to the player and is shared by all their islands. Team challenges are always per island. |
+| Chat | Island chat goes to the team of the island the player is on. |
+| CheckMeOut | A player has one submission per world, not one per island. |
+| DeathChest | Chests are tied to the island they were placed on, and are removed when that island is deleted. |
+| Greenhouses | Greenhouses belong to the island they are built on. |
+| InvSwitcher | Inventories switch per world. With `options.islands.active: true` (the default), a player who owns more than one island also gets separate items on each island. Choose what is kept separate under `options.islands`. |
+| IslandFly | Flight works on whichever island the player is on, if their rank there allows it. |
+| IslandStats | Statistics are kept per island. |
+| Level | Each island has its own level. The Top Ten lists islands, so a player with several islands can appear more than once. |
+| Likes | Likes, dislikes and stars are kept per island. |
+| Limits | Block and entity counts and limits are per island. |
+| MagicCobblestoneGenerator | Unlocked and active generators are kept per island. |
+| Upgrades | Upgrade levels are bought and kept per island. |
+| Visit | Visit settings are per island. `/visit <player>` goes to the island BentoBox picks for that player, as described above. |
+| Warps | A player has one warp sign per world, across all their islands. |
 
-
-
-
+CauldronWitchery, DimensionalTrees, ExtraMobs, FarmersDance and TwerkingForTrees keep no island data, so they work the same however many islands a player has.
