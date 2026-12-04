@@ -243,6 +243,8 @@ This section defines values for blocks and limits for them.
 
     Custom blocks appear in `/level value`, render with their real texture/model data and display name in `/level detail` and the value panel, and can be donated via `/island donate hand`, `/island donate inv`, and the donation panel.
 
+    ItemsAdder items that have no block form, such as tokens, can be listed the same way. They can't be placed, but they can be donated (from 2.32.0).
+
 ??? note "worlds"
     List any blocks that have a different value in a specific world. Use the world name, not the game mode name.
 
@@ -729,7 +731,32 @@ As well as the all-time top ten, Level ranks islands by the **levels they gained
 
     [Release v2.30.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.30.0)
 
-!!! warning "What's new in v2.31.0 — CaveBlock servers must edit blockconfig.yml"
+!!! warning "What's new in v2.32.0 — weekly and monthly top tens; requires BentoBox 3.25.0 and Java 25"
+    **Released:** 2026-12-04
+
+    Compatibility: BentoBox API 3.25.0+, Minecraft 1.21.5 – 26.3, Java 25.
+
+    - 🏆 **Weekly and monthly top tens.** Alongside the all-time top ten, islands are ranked by the levels they gained this week and this month, so new players can compete with established islands. `/[player_command] top` has buttons for All-time, This week, Last week, This month and Last month, and `/[player_command] top last [day|week|month]` shows a finished period's final standings. Reward commands in the new `rewards.yml` run for the winners when a period ends. See [Weekly and monthly top tens](#weekly-and-monthly-top-tens), [`rewards.yml`](#rewardsyml) and the new placeholders. [#471](https://github.com/BentoBoxWorld/Level/pull/471), [#473](https://github.com/BentoBoxWorld/Level/pull/473)
+    - 🌋 **Block values for the nether and end.** A `worlds:` entry for a nether or end world in `blockconfig.yml` used to have no effect. Now each block uses the value for the world it is in, and a nether or end world with no entry uses its overworld's values. See [`worlds`](#blockconfigyml). [#472](https://github.com/BentoBoxWorld/Level/pull/472)
+    - 💎 **ItemsAdder items that can't be placed can be donated.** [#470](https://github.com/BentoBoxWorld/Level/pull/470)
+    - 💬 **Text input uses BentoBox prompts.** The block value search opens a dialog where the server supports it, and asks in chat otherwise. Set `island.dialogs.prompts: false` in BentoBox's `config.yml` to keep it in chat. `level.conversations.prefix` and `cancel-string` are no longer used. [#467](https://github.com/BentoBoxWorld/Level/pull/467)
+    - `plugin.yml` lists BentoBox as a dependency, so a jar put in `plugins/` by mistake gets a clear message. [#469](https://github.com/BentoBoxWorld/Level/pull/469)
+
+    🔺 **BentoBox 3.25.0 and Java 25 are required.** Update BentoBox first.
+
+    🔺 **Delete `plugins/BentoBox/addons/Level/panels/top_panel.yml` and restart** to get the new top ten buttons, or add the `PERIOD` buttons to your own copy. Until then, Level logs a warning and the panel shows only the all-time ranking.
+
+    ⚙️ **New config options** `top-ten-periods` and `top-ten-default-view` are added automatically, and `rewards.yml` is created on first start. To turn off weekly and monthly top tens, set `top-ten-periods: []`.
+
+    🔺 **Rewards and permissions.** Islands whose owners lack `[gamemode].intopten`, or that were removed with `/[admin_command] top remove`, are left out of the weekly and monthly top tens too. With `recipients: MEMBERS`, reward commands run once for each member, so take care with commands that give money or items.
+
+    ⚙️ **Nether and end entries in `blockconfig.yml` now take effect.** If you added them before, check their values.
+
+    🔡 **Locales:** new keys for the top ten views and `top last` are added to all 18 bundled locales.
+
+    [Release v2.32.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.32.0)
+
+??? warning "What's new in v2.31.0 — CaveBlock servers must edit blockconfig.yml"
     **Released:** 2026-11-22
 
     Compatibility: BentoBox API 3.16.0 (3.23.3+ needed for the deaths commands), Minecraft 1.21.x and 26.1.x – 26.3, Java 21.
