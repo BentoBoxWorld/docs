@@ -2,7 +2,18 @@
 
 Highlights of recent BentoBox releases for server admins. For every change, see the [GitHub releases](https://github.com/BentoBoxWorld/BentoBox/releases). Game modes and addons list their own changes at the bottom of their pages.
 
-!!! note "What's new in v3.25.0 — bundle preview, typed input in dialogs & tap-friendly team panels"
+!!! warning "What's new in v3.25.1 — false \"not a standalone plugin\" warning on Paper 1.21.x"
+    **Released:** 2026-12-04
+
+    A bug fix release for 3.25.0. Compatibility: Paper Minecraft 1.21.5 – 26.3, Java 25+.
+
+    - 🔺 **False "not a standalone plugin" warning on Paper 1.21.x.** Before 26.1, Paper loads a remapped copy of each plugin jar from `plugins/.paper-remapped`. The check for addons in the wrong folder, added in 3.25.0, looked at that copy, reported every addon as misplaced on every start and moved Paper's cached copy around. BentoBox now checks the jar you installed, so only an addon really dropped in `plugins/` is reported and moved.
+
+    🔺 **If you ran 3.25.0 on Paper 1.21.x:** check `plugins/BentoBox/addons/` for duplicate copies of an addon jar and keep only one per addon. Servers on Paper 26.x were not affected.
+
+    [Release v3.25.1](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.25.1)
+
+??? note "What's new in v3.25.0 — bundle preview, typed input in dialogs & tap-friendly team panels"
     **Released:** 2026-12-02
 
     A feature release about choosing and starting an island. Compatibility: Paper Minecraft 1.21.5 – 26.3, Java 25+.

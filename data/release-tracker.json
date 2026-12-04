@@ -1,9 +1,9 @@
 {
-  "last_run": "2026-12-04T03:40:53Z",
+  "last_run": "2026-12-04T15:08:07Z",
   "repos": {
     "BentoBox": {
-      "last_checked": "2026-12-04T03:40:53Z",
-      "last_release": "3.25.0",
+      "last_checked": "2026-12-04T15:08:07Z",
+      "last_release": "3.25.1",
       "doc_path": "BentoBox/",
       "category": "core"
     },
@@ -68,8 +68,8 @@
       "category": "addon"
     },
     "Biomes": {
-      "last_checked": "2026-12-04T03:40:53Z",
-      "last_release": "2.4.1",
+      "last_checked": "2026-12-04T15:08:07Z",
+      "last_release": "2.4.2",
       "doc_path": "addons/Biomes/index.md",
       "category": "addon"
     },
@@ -140,8 +140,8 @@
       "category": "addon"
     },
     "Level": {
-      "last_checked": "2026-11-22T23:01:55Z",
-      "last_release": "2.31.0",
+      "last_checked": "2026-12-04T15:08:07Z",
+      "last_release": "2.32.0",
       "doc_path": "addons/Level/index.md",
       "category": "addon"
     },
