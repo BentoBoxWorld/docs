@@ -48,6 +48,11 @@ Created and maintained by [tastybento](https://github.com/tastybento).
 Each colour then needs its own permission: `[gamemode].border.color.red`, `[gamemode].border.color.green`, `[gamemode].border.color.blue` (or `[gamemode].border.color.*` for all). Default: `op`.  
 **Example**: `/[player command] border color green`  
 
+### Going past the border
+Operators, and players with `[gamemode].border.bypass`, are not moved back when they go past the border.  
+**Permission**: `[gamemode].border.bypass`. Default: `op`.  
+Added in 4.9.0. If you test the border while opped, de-op first or negate this permission.
+
 !!! warning "Upgrading from before 4.8.5"
     `[gamemode].border.color` was undeclared before 4.8.5, so it fell back to op-only. It defaults to `true` now, so ordinary players can run the colour command unless you deny it.
 
@@ -187,6 +192,19 @@ Important things to know:
 barrier-offset: 0
 ```
 
+### Game mode requests
+A game mode can ask Border for the settings it needs in its own worlds, so you don't have to set them up by hand. It can only ask for how the border behaves: `bounce-back`, `return-teleport`, `return-teleport-safety-block`, `use-barrier-blocks`, `show-max-border`, `show-particles` and `barrier-offset`. Players still choose their own border type, colour and visibility, and game modes can't change `disabled-gamemodes`.
+
+Your `config.yml` is not changed, and other game modes keep the settings in it. What each game mode asked for is listed in the console at startup.
+
+```yml
+game-mode-requests:
+  allow: true   # false ignores every request
+  ignore: []    # game modes whose requests are ignored, e.g. Boxed
+```
+
+If the section is missing, requests are allowed. Added in 4.9.0.
+
 ## Placeholders
 
 | Placeholder | Description | Version |
@@ -235,6 +253,12 @@ barrier-offset: 0
     - The border only appears around your own island's protection range, so you need to be near an edge to see it.
     - If you're using the **barrier** type with `show-particles: false`, the wall is invisible until you touch it — that's expected.
 
+??? question "Why does my border behave differently in one game mode?"
+    That game mode may have asked for its own border settings. Check the console at startup for what it asked for, and see [Game mode requests](#game-mode-requests) to turn requests off.
+
+??? question "I can walk through the border as an operator"
+    Operators bypass the border from 4.9.0. De-op, or negate `[gamemode].border.bypass`, to test it.
+
 ??? question "Can you add a feature X?"
     Please request it on the [issue tracker](https://github.com/BentoBoxWorld/Border/issues).
 
@@ -274,6 +298,22 @@ barrier-offset: 0
     No config or locale changes are required. If you worked around the bug with `bordertype barrier`, you can switch back to `vanilla` once 4.8.4 is installed.
 
     [Release v4.8.4](https://github.com/BentoBoxWorld/Border/releases/tag/4.8.4)
+
+!!! warning "What's new in v4.9.0 — requires Java 25 and BentoBox 3.23.7"
+    **Released:** 2026-12-04
+
+    - 🔺 **Java 25, Paper 26.3 and BentoBox 3.23.7.** Border now needs Java 25 and BentoBox 3.23.7 or later. On older versions the addon won't load.
+    - 🛡️ **Border bypass.** Operators, and players with the new `[gamemode].border.bypass` permission (default `op`), are no longer moved back when they go past the border. See [Going past the border](#going-past-the-border).
+    - ⚙️ **Game mode requests.** Game modes can ask for the border settings they need in their own worlds. A new `game-mode-requests` section turns this off for all or some game modes. See [Game mode requests](#game-mode-requests).
+    - `plugin.yml` lists BentoBox as a dependency, so a jar put in `plugins/` by mistake gives a clear error and BentoBox can move it to the addons folder.
+
+    🔺 **Operators now bypass the border.** If your staff rely on being pushed back, de-op or negate `[gamemode].border.bypass`.
+
+    ⚙️ **New config section.** To get `game-mode-requests` with its comments, regenerate `config.yml` or copy the section from the default config. When it is missing, requests are allowed.
+
+    Compatibility: BentoBox API 3.23.7+, Minecraft (Paper) 1.21.5 – 26.3, Java 25.
+
+    [Release v4.9.0](https://github.com/BentoBoxWorld/Border/releases/tag/4.9.0)
 
 ??? warning "What's new in v4.8.5 — permission changes"
     **Released:** 2026-08-01

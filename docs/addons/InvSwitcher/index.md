@@ -79,11 +79,11 @@ every world, including the ones you still want it to manage.
 
 ## Config.yml
 
-InvSwitcher has a `config.yml` with two main sections.
+InvSwitcher's `config.yml` lists the worlds it manages, what it switches, its economy settings and whether game modes may ask for options.
 
 ### Worlds
 
-Lists the gamemode worlds that InvSwitcher operates in. Nether and End worlds are included automatically.
+Lists the worlds that InvSwitcher operates in. Nether and End worlds are included automatically. Any loaded world can be listed, not just BentoBox game mode worlds: add a lobby or spawn world to give players a separate inventory there. Use the exact world folder name (case sensitive); the world must be loaded before BentoBox finishes starting.
 
 ```yml
 worlds:
@@ -135,7 +135,7 @@ options:
     money: false       # Per-island wallets. False = per-world money only.
 ```
 
-Set `islands.active: true` to allow players who own more than one island to maintain separate inventories (and other aspects) per island, not just per gamemode world.
+Set `islands.active: true` to give players who belong to more than one island separate inventories (and other aspects) per island, not just per gamemode world. From 1.20.0 this applies to team members as well as owners.
 
 ### Economy
 
@@ -156,6 +156,23 @@ economy:
   delegate-unmanaged-worlds: true    # Pass unmanaged worlds through to the previous economy plugin
   debug: false                       # Log every transaction to the console (verbose)
 ```
+
+### Game mode requests
+
+A game mode can ask InvSwitcher for the options it needs in its own worlds, for example Boxed asking for per-island advancements, so you don't have to set them up by hand. When it does:
+
+- InvSwitcher hooks into that game mode's worlds, even if they are not in the `worlds` list.
+- The options it asks for apply in its worlds only. Your `config.yml` is not changed, and other worlds keep the options above.
+- Only `options.*` can be asked for, not money, the economy settings or the worlds list.
+- What each game mode asked for is listed in the console at startup.
+
+```yml
+game-mode-requests:
+  allow: true   # false ignores every request
+  ignore: []    # game modes whose requests are ignored, e.g. Boxed
+```
+
+A game mode on the `ignore` list uses the options above, and only in worlds that are in the `worlds` list. If the section is missing, requests are allowed. Added in 1.20.0.
 
 ## Commands
 
@@ -214,6 +231,23 @@ This addon will give players a separate inventory, health, food level, advanceme
 - It is not limited to just BentoBox worlds. It applies to all worlds on the server (right now).
 
 ## Changelog
+
+!!! warning "What's new in v1.20.0 — requires Java 25 and BentoBox 3.23.7"
+    **Released:** 2026-12-04
+
+    - 🔺 **Java 25, Paper 26.3 and BentoBox 3.23.7.** InvSwitcher no longer loads on Java 21. Servers still on Java 21 should stay on 1.19.3.
+    - **Per-island switching for team members.** Players who are team members (not only the owner) of more than one island now get separate per-island inventories, advancements and other per-island data.
+    - ⚙️ **Game mode requests.** Game modes can ask for the options they need in their own worlds. A new `game-mode-requests` section turns this off for all or some game modes. See [Game mode requests](#game-mode-requests).
+    - 🐛 **Open containers are closed before switching**, so cursor items are no longer lost or duplicated when a player changes world, switches island or disconnects with a chest open.
+    - 🐛 **Ender Chest saved on close**, so a crash or disconnect no longer leaves a stale copy.
+    - 🐛 **Money formatting** is always `1.00`, not `1,00`, on non-US servers.
+    - `plugin.yml` lists BentoBox as a dependency, so Paper gives a clear message if BentoBox is missing.
+
+    ⚙️ **New config section.** To get `game-mode-requests`, add it to `config.yml` or delete the file to regenerate it. When it is missing, requests are allowed.
+
+    Compatibility: BentoBox API 3.23.7+, Paper Minecraft 26.3, Java 25.
+
+    [Release v1.20.0](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.20.0)
 
 ??? note "What's new in v1.19.3"
     **Released:** 2026-08-04
