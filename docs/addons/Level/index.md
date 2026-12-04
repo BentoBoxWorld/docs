@@ -244,9 +244,9 @@ This section defines values for blocks and limits for them.
     Custom blocks appear in `/level value`, render with their real texture/model data and display name in `/level detail` and the value panel, and can be donated via `/island donate hand`, `/island donate inv`, and the donation panel.
 
 ??? note "worlds"
-    List any blocks that have a different value in a specific world. 
-    If a block is not listed, the default value will be used from the blocks section.
-    Prefix with world name. The values will apply to the associated nether and the end if they exist. 
+    List any blocks that have a different value in a specific world. Use the world name, not the game mode name.
+
+    A block uses the value for the world it is in. A block in the nether or end with no value for its own world uses the value for its overworld, then the value in the blocks section. So values for an overworld also apply to its nether and end, unless you list the nether or end world separately.
 
     Example:
 
@@ -259,6 +259,16 @@ This section defines values for blocks and limits for them.
     ```
 
     In this example, AcidIsland will use the same values as BSkyBlock for all blocks except for sand, sandstone and ice.
+
+    From 2.32.0, you can also give blocks a different value in the nether or end:
+
+    ```
+        worlds:
+          bskyblock_world_nether:
+            OAK_LOG: 8
+    ```
+
+    Here, oak logs in the BSkyBlock nether are worth 8. Oak logs in the BSkyBlock overworld and end keep their usual value. Before 2.32.0, nether and end world entries had no effect.
 
     The default file gives natural terrain, ores, cave decorations, obsidian and naturally generated spawners a value of 0 in `caveblock-world`, and obsidian a value of 0 in `acidisland_world`. Level never overwrites an existing `blockconfig.yml`, so servers upgraded from before 2.31.0 must copy these sections from the [default file](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml) themselves. See [What's new in v2.31.0](#changelog).
 
