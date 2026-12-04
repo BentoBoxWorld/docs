@@ -32,6 +32,12 @@ If you change values in biomes.yml, then to apply them, you must run **/[admin_c
 
 Default template file can be found here: [biomesTemplate.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/biomesTemplate.yml)
 
+**Translated templates.** From 2.4.0 the default template also comes in German, Spanish, French, Italian, Japanese, Korean, Classical Chinese, Dutch, Brazilian Portuguese, Russian, Thai, Ukrainian and Simplified Chinese. They have the same biomes, unlock levels, costs and bundles as the English one, with names and descriptions translated. On startup they are saved to `plugins/BentoBox/addons/Biomes/` as `biomesTemplate_<lang>.yml`; existing files are never overwritten. To use one, open the admin panel, choose **Import Template** and click it, or run `/[admin_command] biomes import biomesTemplate_<lang>`. Importing replaces that game mode's biomes.
+
+**`PER_USAGE` costs.** The increment is added once for each earlier use. With a cost of 100 and an increment of 10, the third use costs 100 + 10 × 2 = 120. Before 2.4.0 the increment was multiplied by the cost.
+
+**Item costs** can be larger than a stack (99): the amount is counted, not taken from the stack size.
+
 !!! info "Useful resources about biomes"
     - [Comprehensive list of available biomes on Spigot](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html)
     - ["Biome" page on the official Minecraft wiki](https://minecraft.gamepedia.com/Biome)
@@ -48,14 +54,14 @@ Default template file can be found here: [biomesTemplate.yml](https://github.com
         order: <Integer>                         # Integer. Order of current biome. Default -1.
         unlock:                                  # Section that configures biomes unlock/buy options. Not required.
           level: <Long>                          # Minimal island level for biome to be unlockable. Requires Level addon. Default 0.
-          permissions: [<String>]                # Set of permissions for biome to be unlockable. Default empty.
+          permission: [<String>]                 # Set of permissions for biome to be unlockable. Default empty.
           cost: <Double>                         # Purchase cost (once) for biome. Requires Vault and Economy plugins. Default 0.
           items: [<Item>]                        # Set of items for purchasing biome (once). Write format for each item can be found in: https://docs.bentobox.world/en/latest/BentoBox/ItemParser/. Default empty.
         change:                                  # Section that configures cost for each biome usage. Not required.
           mode: <Mode>                           # Mode how cost is applied. Supported values: STATIC - price never changes, PER_BLOCK - cost is applied for each block in area, PER_USAGE - cost increases by [increment] after each usage. Default STATIC.
           cost: <Double>                         # Biome change cost. Requires Vault and Economy plugins. Default 0.
           items: [<Item>]                        # Set of items for changing biome. Write format for each item can be found in: https://docs.bentobox.world/en/latest/BentoBox/ItemParser/. Default empty.
-          increment: <Double>                    # Increment for all costs (money and items) if usage is set to PER_USAGE. Default 0. (works as static)
+          increment: <Double>                    # Amount added to all costs (money and items) for each earlier usage if mode is PER_USAGE. Default 0. (works as static)
     # Here starts the Bundle List
     bundles:                                     # Internal Data Structure.
       <unique_name>:                             # Unique name for the bundle. Required!
@@ -257,6 +263,42 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ## Changelog
 
+!!! warning "What's new in v2.4.1 — fixes for 2.4.0 biomes, money and items"
+    **Released:** 2026-12-03
+
+    - **Edit dialogs open with the current text.** Name, Description and Unlock Permissions in the biome editor (and Name and Description in the bundle editor) now open with the current value filled in.
+    - 🐛 **New biomes showed their ID and a locale key.** A biome name typed with MiniMessage colour tags (such as `<blue>`) put the tag into the biome's ID. Tags are now kept out of new IDs, and descriptions show again for biomes that already have one. If a biome made in 2.4.0 shows its ID as its name, open it in the admin editor, click **Name** and save.
+    - 🐛 **A new biome's name could go back to its ID** after a restart. It is now saved straight away.
+    - 🔡 **Input questions reworded** in all 23 languages. They no longer tell players to type in chat and finish with `quit`.
+    - 🐛 **Bank payments are waited for.** Nothing is granted until the bank confirms the payment. A failed purchase or change costs nothing: items are checked before money is taken, and money is given back if the items are gone. Bank errors are reported to the player.
+    - 🐛 **Per-block prices** count the edge blocks, so a range of 1 is no longer free.
+    - 🐛 **Biome reset on ownership change** (`reset-biomes`) works again.
+    - 🐛 Chunk mode no longer changes one block past the last chunk; admin changes for an offline player work; bundle edits are saved; the admin **online** tab only shows islands with someone online; re-importing a template removes its old bundles; `migrate` saves what it migrates.
+    - ⚙️ **Click hints** on the next, previous and purchase buttons are fixed in the panel files.
+    - 🔺 **For developers:** `BiomePreChangeEvent` is now `Cancellable`, and the `biome-request-change` handler puts a refusal's text under `reason` instead of overwriting `status`.
+
+    ⚙️ **To get the click hints**, rename or delete `plugins/BentoBox/addons/Biomes/panels/`. 🔡 **To get the new wording**, rename or delete `plugins/BentoBox/locales/Biomes/`. Then restart.
+
+    Compatibility: BentoBox API 3.25.0+, Minecraft 26.3, Java 25.
+
+    [Release v2.4.1](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.4.1)
+
+??? warning "What's new in v2.4.0 — requires BentoBox 3.25.0, Minecraft 26.3 and Java 25"
+    **Released:** 2026-12-02
+
+    - 🌳 **Minecraft 26.3 biomes.** **Dappled Forest** (unlocks at island level 38) and **Sulfur Caves** (level 68) are in the default template. Your biomes are not changed: they only appear after you import a template that has them.
+    - 🔡 **Biome templates in 14 languages.** Pick one with **Import Template** in the admin panel. See [Template](#template).
+    - 💬 **Dialog prompts.** Typed input uses BentoBox's prompts: a dialog with a text box where the server supports it, chat otherwise. Set `island.dialogs.prompts: false` in BentoBox's `config.yml` to keep everything in chat.
+    - 🔺 **Item costs above 99** now work.
+    - 🔺 **`PER_USAGE` increments are added, not multiplied.** With a cost of 100 and an increment of 10, after two uses the price was 2,100 and is now 120. Raise your increments if you relied on the old behaviour.
+    - 🔡 **Cleaner messages:** no more doubled spaces or stray spaces before punctuation around biome names. Traditional Chinese (zh-TW) added.
+
+    🔺 **Requires Java 25, Minecraft 26.3 and BentoBox 3.25.0** or later. Older servers should stay on Biomes 2.3.2.
+
+    🔡 **Locale note:** existing locale files keep their old text. Rename or delete `plugins/BentoBox/locales/Biomes/` and restart to get the spacing fixes. The old `conversations.*` keys are no longer used.
+
+    [Release v2.4.0](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.4.0)
+
 ??? note "What's new in v2.3.2"
     **Released:** 2026-06-15
 
@@ -403,7 +445,7 @@ The JavaDocs for Biomes can be found [here](https://ci.codemc.io/job/BentoBoxWor
     !!! summary "Description"
         Event that is triggered before withdrawing items and changing biome in area.
 
-        Event is only informative. Cannot be cancelled.
+        From 2.4.1 this event is cancellable. Cancelling it stops the change before anything is paid.
 
         Link to the class: [BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
 

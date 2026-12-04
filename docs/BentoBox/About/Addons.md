@@ -14,6 +14,8 @@ You choose exactly which addons to install, so you build exactly the server expe
     ```
     After placing them there, restart the server and they will generate their config files automatically.
 
+    If an addon jar ends up in `plugins/` by mistake, BentoBox moves it to `plugins/BentoBox/addons/` and tells admins in the console and in game to restart the server. If it can't move the jar (Windows locks open jars) or a copy is already there, the message says what to do.
+
 ---
 
 ## Game Mode Addons

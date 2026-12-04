@@ -39,7 +39,14 @@ Trust and coop work the same way as team invites: the other player gets an invit
 
 ## What players can do
 
-Players open the team menu with `/island team`. From the menu they can see their team, invite players, and change ranks without typing commands. All the same actions are also available as commands:
+Players open the team menu with `/island team`. From the menu they can see their team, invite players, and change ranks without typing commands. A click on a member or an invite opens a small menu of the actions that player can take (kick, make owner, leave, accept, reject), so players who can only tap, such as Bedrock touch-screen players, can manage their team too. Shift-click and right-click still work as shortcuts.
+
+In the invite menu, players who may also coop or trust get a **mode** button that sets what a click on a player does: invite, coop or trust. Searching for a player opens a text box (in chat on servers older than Minecraft 26).
+
+!!! note "Custom invite panel"
+    The mode button was added to `panels/team_invite_panel.yml` in BentoBox 3.25.0, as a `MODE` button at row 1, column 7. If you have your own copy of that file, add the button or delete the file to regenerate it.
+
+All the same actions are also available as commands:
 
 | Command | What it does |
 |---|---|

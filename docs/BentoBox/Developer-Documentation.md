@@ -147,3 +147,43 @@ PickerPanel.materials(user)
 Templated panels also understand two button types without any code, `COMMAND` and `CLOSE`; see [Command and Close buttons](../Tutorials/generic/Customizable-GUI.md#command-and-close-buttons). A panel that registers its own type of the same name keeps its own behaviour.
 
 See [Release 3.24.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.24.0).
+
+# Prompts
+
+`world.bentobox.bentobox.api.prompts` asks a player to type something: a line of text, an id, several lines, a number or a yes/no confirmation. The prompt is shown as a dialog with a text box where the server supports dialogs and `island.dialogs.prompts` is on, and in chat otherwise. Either way the answer is checked, the player is asked again if it is wrong, and the result arrives on the main thread.
+
+| Method | Asks for |
+| --- | --- |
+| `Prompts.text(user)` | One line of text |
+| `Prompts.id(user)` | One line, turned into a string that is safe as a unique id or file name |
+| `Prompts.lines(user)` | Several lines, such as a description |
+| `Prompts.integer(user, min, max)`, `Prompts.decimal(user, min, max)` | A number in a range |
+| `Prompts.confirm(user)` | A yes/no confirmation |
+
+```java
+Prompts.text(user)
+    .title("myaddon.rename.title")
+    .initial(thing.getName())
+    .maxLength(32)
+    .validate(name -> taken(name) ? user.getTranslation("myaddon.rename.taken") : null)
+    .onSubmit(thing::setName)
+    .onCancel(() -> panel.open())
+    .open();
+```
+
+This replaces Bukkit's conversation API, which Paper has deprecated for removal. BentoBox's own conversation classes (`blueprints.conversation.*`, `NamePrompt`, `ConfirmPrompt`) still work but are deprecated for removal.
+
+# Game mode hooks
+
+Four `GameModeAddon` methods, added in 3.25.0, let a game mode control how islands are started. The defaults keep the old behaviour, so a game mode that doesn't override them is unaffected.
+
+| Method | What it does |
+| --- | --- |
+| `getNewIslandLocationStrategy(user, bundle, oldIsland)` | Chooses where a new island goes, depending on the chosen bundle. Throw an `IOException` with a locale reference to refuse the island before anything is created. Return `null` for the default strategy |
+| `getBundleAvailability(user, bundle, oldIsland)` | Returns `BundleAvailability.available()`, `locked(message)` (shown with the reason, not clickable) or `hidden()`. Create and reset also check it when a bundle is named in the command |
+| `getIslandLabel(user, island)` | Names an island that has no name in the go command and the homes panel. Return `null` for the owner's name and a number |
+| `getRequestedSettings(addonName)` | Asks another addon to use certain settings in this game mode's worlds, as config paths to values, for example `options.islands.advancements: true` for InvSwitcher |
+
+An addon that accepts requests uses `RequestedSettings.apply(settings, requests, requestable)` to get a copy of its settings with the accepted requests applied, and uses that copy in the requesting game mode's worlds only. The admin's config file is never changed. InvSwitcher and Border accept requests and let admins turn them off in their own `game-mode-requests` config section.
+
+See [Release 3.25.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.25.0).

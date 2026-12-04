@@ -38,16 +38,17 @@ Open the Blueprint Manager with **`/bsbadmin bp`**. It lists the bundles; click 
 
 | To… | Do this |
 |---|---|
-| Create a bundle | Click the green banner, then type a name in chat |
+| Create a bundle | Click the green banner, then type a name |
 | Put a blueprint in a bundle | Click a blueprint at the bottom so it glows, then click the green (Overworld), red (Nether) or yellow (End) slot |
 | Empty a slot | Right-click it |
 | Change the bundle's icon | Click an item in your own inventory |
-| Rename it | Right-click the bundle in the main list, then type the name in chat |
-| Change the description | Inside the bundle, click its icon (top left), then type in chat. Colour codes like `&c` work |
+| Rename it | Right-click the bundle in the main list, then type the name |
+| Change the description | Inside the bundle, click its icon (top left), then type it. Colour codes like `&c` work |
 | Choose where it appears in the menu | Left-click the slot icon to move it later, right-click to move it earlier |
 | Make it VIP-only | Click the painting to require a permission. The permission is shown on the icon, for example `bskyblock.island.create.vip_island` |
 | Charge for it | Click the gold ingot: left/right click adds/removes 1, shift-click 100. Needs Vault and an economy plugin |
-| Run commands when it's chosen | Click the command block and type commands in chat |
+| Run commands when it's chosen | Click the command block and type the commands |
+| Let players preview it | Click the spyglass. See [Letting players preview a bundle](#letting-players-preview-a-bundle) |
 | Limit how many times a player can choose it | Click the clock. Only shown when players can own more than one island |
 | Delete it | Right-click the TNT |
 
@@ -56,6 +57,8 @@ Every game mode has a bundle called `default`, which can't be deleted. It's used
 A bundle **must** have an Overworld blueprint; if it doesn't, the default island is used and an error is logged. Nether and End blueprints are optional; without them, nothing is pasted in those worlds.
 
 **Rename bundles and blueprints in the manager or with `/bsbadmin bp rename`**, not by renaming files.
+
+Where you are asked to type something, BentoBox opens a dialog with a text box on Minecraft 26 and later, and asks in chat on older servers. Set `island.dialogs.prompts: false` in BentoBox's `config.yml` to always ask in chat.
 
 ### Commands when a bundle is chosen
 
@@ -70,6 +73,23 @@ lp user [player] parent add skyblock-starter
 
 Set a cost on the bundle with the gold ingot. The player pays when they create or reset an island with it, and can't pick it if they can't afford it. This needs `use-economy: true` in BentoBox's `config.yml` and Vault with an economy plugin; without them the gold ingot isn't shown.
 
+### Letting players preview a bundle
+
+A player can right-click a bundle in the Create Island menu to look at it before choosing it. They are taken to an empty world, `bentobox_preview`, where they fly in adventure mode around the bundle's Overworld blueprint at full size. Only they see the blocks: nothing is built, and several players can preview at once without seeing each other. Chat offers **[Choose this one]** and **[Back to the list]**. Any command, the time limit or logging out ends the preview and puts the player back where they were. If the server stops during a preview, they are put back when they next join.
+
+Each bundle has its own preview setting, the spyglass in the Blueprint Manager. Until you choose, only the `default` bundle can be previewed, because bundles you made may hold things players are meant to find for themselves.
+
+The preview is set in BentoBox's `config.yml`:
+
+```yaml
+island:
+  blueprint-preview:
+    enabled: true   # false turns previews off for every game mode
+    duration: 60    # seconds before the player is put back
+```
+
+Limits: only the Overworld blueprint is shown, without mobs or chest contents; there is no way to open a preview by tapping, so Bedrock touch-screen players can't use it yet; and a blueprint wider than the player's view distance is cut off at the edges.
+
 ## Signs
 
 | First line of the sign | What happens |
@@ -79,6 +99,25 @@ Set a cost on the bundle with the gold ingot. The player pays when they create o
 | Anything else | Pasted as written |
 
 **Named mobs:** rename a name tag to include `[name]` in an anvil and put it on a mob in your island before copying. The mob is named after the island owner when the island is pasted.
+
+## Books
+
+A book, or a book and quill, in a blueprint can be filled in when the island is pasted. Write only a tag, such as `[welcome]`, on its first page and put it in a chest, another container or a lectern before you copy the island. The text comes from `<gamemode>.books.<tag>` in the game mode's locale files, in the island owner's language:
+
+```yaml
+bskyblock:
+  books:
+    welcome:
+      title: "Welcome"
+      author: "The server"
+      signed: true
+      text: |
+        Hello [name]!
+        [page]
+        This starts a new page.
+```
+
+The text runs over as many pages as it needs, breaking between words. A line that is only `[page]` starts a new page, and `[name]` becomes the owner's name. Formatting works as in other messages. The book is signed by default; `signed: false` leaves an editable book and quill. A book with no matching text is pasted as it is.
 
 ## All blueprint commands
 

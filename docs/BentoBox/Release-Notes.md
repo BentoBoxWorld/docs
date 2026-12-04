@@ -2,7 +2,37 @@
 
 Highlights of recent BentoBox releases for server admins. For every change, see the [GitHub releases](https://github.com/BentoBoxWorld/BentoBox/releases). Game modes and addons list their own changes at the bottom of their pages.
 
-!!! note "What's new in v3.24.0 — smaller blueprints, faster pasting, invite expiry & PVP outside islands"
+!!! note "What's new in v3.25.0 — bundle preview, typed input in dialogs & tap-friendly team panels"
+    **Released:** 2026-12-02
+
+    A feature release about choosing and starting an island. Compatibility: Paper Minecraft 1.21.5 – 26.3, Java 25+.
+
+    - ⚙️🔡 **Preview a bundle before choosing it.** A right click on a bundle in the Create Island menu lets the player fly around its overworld blueprint at full size, in an empty world only they can see. Only the `default` bundle can be previewed until you allow others with the spyglass in the Blueprint Manager. See [Letting players preview a bundle](Blueprints.md#letting-players-preview-a-bundle).
+    - ⚙️🔡 **Typed input in dialogs.** Renaming a home, searching for a player to invite, naming a blueprint bundle and other questions now open a dialog with a text box instead of asking in chat. Set `island.dialogs.prompts` to `false` to keep asking in chat.
+    - ⚙️🔡 **Team panels with a plain click.** A click on a member or an invite opens a menu of actions (kick, make owner, leave, accept, reject), so players who can only tap, such as Bedrock touch-screen players, can manage their team. The invite panel has a new `MODE` button: invite, coop or trust. See [Teams](About/Teams.md#what-players-can-do).
+    - **Books in blueprints.** A book whose first page is only a tag, such as `[welcome]`, is filled in from the game mode's locale files when the island is pasted, in the owner's language. See [Books](Blueprints.md#books).
+    - 🔡 **Addon jars in the wrong folder.** An addon dropped into `plugins/` instead of `plugins/BentoBox/addons/` is moved to the right folder, and admins are told to restart. See [Addons](About/Addons.md).
+    - **Game mode hooks** for developers: game modes can place islands by bundle, lock or hide bundles, name islands, and ask other addons (InvSwitcher, Border) for settings in their worlds. Bukkit conversations are replaced by a new prompts API. See [Prompts](Developer-Documentation.md#prompts) and [Game mode hooks](Developer-Documentation.md#game-mode-hooks).
+    - 🐛 **Teleport to a dug-out home.** When a home isn't safe, the search for a safe spot starts at the home and picks the nearest spot, so Boxed players are no longer put in a cave.
+    - 🐛 **Reset could leave a player without an island.** Reset now checks the chosen bundle before the old island is touched.
+
+    ⚙️ **Config note:** three settings are added under `island` in `config.yml`. Each uses its default if you do nothing.
+
+    | Setting | Default | What it does |
+    | --- | --- | --- |
+    | `blueprint-preview.enabled` | `true` | Let players preview a blueprint bundle before choosing it. |
+    | `blueprint-preview.duration` | `60` | How long a preview lasts, in seconds. |
+    | `dialogs.prompts` | `true` | Ask for typed input in a dialog. Set to `false` to always ask in chat. |
+
+    ⚙️ **Panel note:** `panels/team_invite_panel.yml` gains a `MODE` button at row 1, column 7. If you have your own copy of that file, add the button or regenerate the file. The team panel's action menu needs no template change.
+
+    🔡 **Locale note:** new keys for prompts, the team panel actions and invite mode, the blueprint preview, and the misplaced addon warning. They are added to existing locale files automatically and are translated in every bundled language.
+
+    🔺 **For addon developers:** the old conversation classes (`blueprints.conversation.*`, `NamePrompt`, `ConfirmPrompt`) and the `Conversable` overloads on `BlueprintManagementPanel` still work but are deprecated for removal. Move to `world.bentobox.bentobox.api.prompts`.
+
+    [Release v3.25.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.25.0)
+
+??? note "What's new in v3.24.0 — smaller blueprints, faster pasting, invite expiry & PVP outside islands"
     **Released:** 2026-11-22
 
     A feature release. Compatibility: Paper Minecraft 1.21.5 – 26.3, Java 25+.
