@@ -117,6 +117,39 @@ Level,Level_[gamemode]_rank_value,Displays island rank value,2.7.2
 Level,Level_[gamemode]_island_level_raw,Unformatted island level,2.8.1
 Level,Level_[gamemode]_island_total_points,Total number of points counted before applying level formula,2.10.0
 Level,Level_[gamemode]_island_level_max,Maximum level this island has ever been. Current level maybe lower.,2.10.0
+Level,Level_[gamemode]_daily_period,"ID of the current day, e.g. 2026-12 for a month or 2026-W49 for a week. Only if daily is in top-ten-periods",2.32.0
+Level,Level_[gamemode]_daily_gain,Levels gained by the player's island this day,2.32.0
+Level,Level_[gamemode]_daily_rank,"Rank of the player's island by levels gained this day. Blank if it has not gained any",2.32.0
+Level,Level_[gamemode]_top_daily_name_<number>,Island owner's name of the `<number>`-th island in this day's top ten,2.32.0
+Level,Level_[gamemode]_top_daily_island_name_<number>,Name of the `<number>`-th island in this day's top ten,2.32.0
+Level,Level_[gamemode]_top_daily_members_<number>,List of the members of the `<number>`-th island in this day's top ten,2.32.0
+Level,Level_[gamemode]_top_daily_value_<number>,Levels gained by the `<number>`-th island in this day's top ten,2.32.0
+Level,Level_[gamemode]_last_daily_period,ID of the last day that ended,2.32.0
+Level,Level_[gamemode]_last_daily_name_<number>,Island owner's name of the `<number>`-th island in the last day's final top ten,2.32.0
+Level,Level_[gamemode]_last_daily_island_name_<number>,Name of the `<number>`-th island in the last day's final top ten,2.32.0
+Level,Level_[gamemode]_last_daily_value_<number>,Levels gained by the `<number>`-th island in the last day's final top ten,2.32.0
+Level,Level_[gamemode]_weekly_period,"ID of the current week, e.g. 2026-12 for a month or 2026-W49 for a week. Only if weekly is in top-ten-periods",2.32.0
+Level,Level_[gamemode]_weekly_gain,Levels gained by the player's island this week,2.32.0
+Level,Level_[gamemode]_weekly_rank,"Rank of the player's island by levels gained this week. Blank if it has not gained any",2.32.0
+Level,Level_[gamemode]_top_weekly_name_<number>,Island owner's name of the `<number>`-th island in this week's top ten,2.32.0
+Level,Level_[gamemode]_top_weekly_island_name_<number>,Name of the `<number>`-th island in this week's top ten,2.32.0
+Level,Level_[gamemode]_top_weekly_members_<number>,List of the members of the `<number>`-th island in this week's top ten,2.32.0
+Level,Level_[gamemode]_top_weekly_value_<number>,Levels gained by the `<number>`-th island in this week's top ten,2.32.0
+Level,Level_[gamemode]_last_weekly_period,ID of the last week that ended,2.32.0
+Level,Level_[gamemode]_last_weekly_name_<number>,Island owner's name of the `<number>`-th island in the last week's final top ten,2.32.0
+Level,Level_[gamemode]_last_weekly_island_name_<number>,Name of the `<number>`-th island in the last week's final top ten,2.32.0
+Level,Level_[gamemode]_last_weekly_value_<number>,Levels gained by the `<number>`-th island in the last week's final top ten,2.32.0
+Level,Level_[gamemode]_monthly_period,"ID of the current month, e.g. 2026-12 for a month or 2026-W49 for a week. Only if monthly is in top-ten-periods",2.32.0
+Level,Level_[gamemode]_monthly_gain,Levels gained by the player's island this month,2.32.0
+Level,Level_[gamemode]_monthly_rank,"Rank of the player's island by levels gained this month. Blank if it has not gained any",2.32.0
+Level,Level_[gamemode]_top_monthly_name_<number>,Island owner's name of the `<number>`-th island in this month's top ten,2.32.0
+Level,Level_[gamemode]_top_monthly_island_name_<number>,Name of the `<number>`-th island in this month's top ten,2.32.0
+Level,Level_[gamemode]_top_monthly_members_<number>,List of the members of the `<number>`-th island in this month's top ten,2.32.0
+Level,Level_[gamemode]_top_monthly_value_<number>,Levels gained by the `<number>`-th island in this month's top ten,2.32.0
+Level,Level_[gamemode]_last_monthly_period,ID of the last month that ended,2.32.0
+Level,Level_[gamemode]_last_monthly_name_<number>,Island owner's name of the `<number>`-th island in the last month's final top ten,2.32.0
+Level,Level_[gamemode]_last_monthly_island_name_<number>,Name of the `<number>`-th island in the last month's final top ten,2.32.0
+Level,Level_[gamemode]_last_monthly_value_<number>,Levels gained by the `<number>`-th island in the last month's final top ten,2.32.0
 Likes,[gamemode]_likes_addon_island_likes_count,Count of likes that are set to player island,1.7.0
 Likes,[gamemode]_likes_addon_island_likes_place,Island place by likes count,1.7.0
 Likes,[gamemode]_likes_addon_island_dislikes_count,Count of dislikes that are set to player island,1.7.0

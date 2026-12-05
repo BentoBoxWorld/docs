@@ -16,10 +16,11 @@ Created and maintained by [tastybento](https://github.com/tastybento).
 
 ## Configuration
 
-Level addon has 3 general configuration things:
+Level addon has 4 general configuration things:
 
 - config.yml file contains default addon configuration files.
 - blockconfig.yml file contains value for each block.
+- rewards.yml file contains the commands run when a weekly or monthly top ten ends.
 - /panels/ contains files that manages player GUI's
 
 ### config.yml
@@ -88,6 +89,26 @@ This section defines a number of overall settings for the add-on.
     The zero-island scan that runs on island creation/reset still runs when `zero-new-island-levels: true`, so the starter-island handicap is recorded into `initialCount` and applied correctly if an admin later turns donations-only off. While donations-only is on, the stored `initialCount` is ignored at `/island level` time, so flipping the mode on for a server with existing islands does not push players to wildly negative levels.
 
     Default: `false`
+
+??? note "top-ten-periods"
+    The periods to track for the weekly and monthly top tens. Options are `DAILY`, `WEEKLY` and `MONTHLY`. See [Weekly and monthly top tens](#weekly-and-monthly-top-tens).
+
+    Each tracked period gets its own view in the `/[player_command] top` panel, its own placeholders and its own section in [`rewards.yml`](#rewardsyml). Use an empty list `[]` to turn them off.
+
+    ```yaml
+    top-ten-periods:
+    - WEEKLY
+    - MONTHLY
+    ```
+
+    Default: `[WEEKLY, MONTHLY]`
+
+??? note "top-ten-default-view"
+    The view the `/[player_command] top` panel opens with. Players can switch views with the buttons in the panel.
+
+    Options are `ALL_TIME`, `TODAY`, `YESTERDAY`, `THIS_WEEK`, `LAST_WEEK`, `THIS_MONTH` and `LAST_MONTH`. A view for a period that is not listed in `top-ten-periods` falls back to `ALL_TIME`.
+
+    Default: `ALL_TIME`
 
 ??? note "login"
     Allows to set that island level is calculated on player login.
@@ -222,10 +243,12 @@ This section defines values for blocks and limits for them.
 
     Custom blocks appear in `/level value`, render with their real texture/model data and display name in `/level detail` and the value panel, and can be donated via `/island donate hand`, `/island donate inv`, and the donation panel.
 
+    ItemsAdder items that have no block form, such as tokens, can be listed the same way. They can't be placed, but they can be donated (from 2.32.0).
+
 ??? note "worlds"
-    List any blocks that have a different value in a specific world. 
-    If a block is not listed, the default value will be used from the blocks section.
-    Prefix with world name. The values will apply to the associated nether and the end if they exist. 
+    List any blocks that have a different value in a specific world. Use the world name, not the game mode name.
+
+    A block uses the value for the world it is in. A block in the nether or end with no value for its own world uses the value for its overworld, then the value in the blocks section. So values for an overworld also apply to its nether and end, unless you list the nether or end world separately.
 
     Example:
 
@@ -239,7 +262,67 @@ This section defines values for blocks and limits for them.
 
     In this example, AcidIsland will use the same values as BSkyBlock for all blocks except for sand, sandstone and ice.
 
+    From 2.32.0, you can also give blocks a different value in the nether or end:
+
+    ```
+        worlds:
+          bskyblock_world_nether:
+            OAK_LOG: 8
+    ```
+
+    Here, oak logs in the BSkyBlock nether are worth 8. Oak logs in the BSkyBlock overworld and end keep their usual value. Before 2.32.0, nether and end world entries had no effect.
+
     The default file gives natural terrain, ores, cave decorations, obsidian and naturally generated spawners a value of 0 in `caveblock-world`, and obsidian a value of 0 in `acidisland_world`. Level never overwrites an existing `blockconfig.yml`, so servers upgraded from before 2.31.0 must copy these sections from the [default file](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml) themselves. See [What's new in v2.31.0](#changelog).
+
+### rewards.yml
+
+Commands that run when a weekly or monthly top ten ends. Use them to give the winners prizes and to tell them they won. The file is created the first time Level runs.
+
+The latest rewards.yml can be found [here](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/resources/rewards.yml).
+
+??? note "recipients"
+    Who the commands run for, for each island that placed:
+
+    - `OWNER` - only the island owner.
+    - `MEMBERS` - every island member. The commands run once for each member, so take care with commands that give money or items, and with broadcasts.
+
+    Default: `MEMBERS`
+
+??? note "daily, weekly, monthly"
+    List the commands under the period and then the place. A place can be a single place, such as `'1'`, or a range of places, such as `'4-10'`. If more than one entry matches a place, for example `'1'` and `'1-10'`, all of their commands run.
+
+    Commands run as the console. Start a command with `[SUDO]` to run it as the player instead. These placeholders are replaced:
+
+    | Placeholder | Replaced with |
+    |---|---|
+    | `[player]` | The player receiving the reward |
+    | `[owner]` | The island owner |
+    | `[rank]` | The place, e.g. `1` |
+    | `[gain]` | The levels the island gained in the period |
+    | `[period]` | The period that ended, e.g. `2026-11` or `2026-W48` |
+    | `[world]` | The world name |
+
+    If a player is offline when the period ends, their commands run the next time they log in.
+
+    The default file only sends messages, so winners are told without being given anything:
+
+    ```yaml
+    recipients: MEMBERS
+
+    daily: {}
+
+    weekly:
+      '1-10':
+        - 'tellraw [player] {"text":"Your island placed #[rank] in the weekly top ten for [period], gaining [gain] levels!","color":"gold"}'
+
+    monthly:
+      '1':
+        - 'tellraw [player] {"text":"Your island won the monthly top ten for [period], gaining [gain] levels!","color":"gold","bold":true}'
+        # Example prize. Remove the # to use it.
+        # - 'give [player] minecraft:diamond 10'
+      '2-10':
+        - 'tellraw [player] {"text":"Your island placed #[rank] in the monthly top ten for [period], gaining [gain] levels!","color":"gold"}'
+    ```
 
 ### Customizable GUI's
 
@@ -278,7 +361,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
       ```
 
 ??? question "What does `TOP` button type?"
-    This button is available in top_panel. It shows island at the top X by island level.
+    This button is available in top_panel. It shows island at the top X by island level, or by levels gained in the weekly and monthly views.
     
     The `icon` by default will be `PLAYER_HEAD` with a proper player skin. Enabling it will replace it with specified material.
 
@@ -310,6 +393,36 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
           icon: LIME_STAINED_GLASS_PANE
           title: level.gui.buttons.island.empty
     ```
+
+??? question "What does `PERIOD` button type?"
+    This button is available in top_panel. It switches the panel to another top ten view. Set the view with `view` in the data field:
+
+    | View | Shows |
+    |---|---|
+    | `ALL_TIME` | Island levels |
+    | `TODAY`, `THIS_WEEK`, `THIS_MONTH` | Levels gained so far in the current period |
+    | `YESTERDAY`, `LAST_WEEK`, `LAST_MONTH` | The final standings of the last period that ended |
+
+    The button for the view being shown glows. Buttons for periods not listed in [`top-ten-periods`](#configyml) are hidden. You can move, remove, replace or add these buttons. `[view]` and `[period]` can be used in the button's title and description.
+
+    The default panel has All-time, This week, Last week, This month and Last month buttons along the top row.
+
+    Example:
+    ```yaml
+        icon: FILLED_MAP
+        title: level.gui.buttons.view.name
+        description: level.gui.buttons.view.description
+        data:
+          type: PERIOD
+          view: LAST_MONTH
+        actions:
+          select:
+            click-type: unknown
+            tooltip: level.gui.tips.click-to-select
+    ```
+
+    !!! warning "Upgrading"
+        Panel templates are not overwritten when Level is updated. To get these buttons on an existing server, delete `plugins/BentoBox/addons/Level/panels/top_panel.yml` and restart, or add the buttons yourself. Level logs a warning at startup if your `top_panel.yml` has no `PERIOD` buttons.
 
 ??? question "What does `VIEW` button type?"
     This button is available in top_panel. It shows viewer island level.
@@ -343,6 +456,27 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
         type: BLOCK
     ```
 
+## Weekly and monthly top tens
+
+As well as the all-time top ten, Level ranks islands by the **levels they gained** each week and month, and optionally each day. New players can compete with established islands without the world being reset, and players who stopped playing drop out of the rankings.
+
+- **Choose the periods** with [`top-ten-periods`](#configyml). Weeks start on Monday and periods use the server's time zone.
+- **Players see them** in the `/[player_command] top` panel, using the buttons to switch between all-time, this week, last week, this month and last month. `/[player_command] top last [day|week|month]` opens a finished period's final standings directly.
+- **When a period ends**, the final top ten is saved and written to the console, and the commands in [`rewards.yml`](#rewardsyml) run for the islands that placed. If the server was offline when a period ended, this happens the next time it starts.
+- **Placeholders** show each period's rankings and the last period's winners, e.g. `%Level_bskyblock_monthly_gain%` and `%Level_bskyblock_last_monthly_name_1%`. See [Placeholders](#placeholders).
+
+??? question "How are gains worked out?"
+    Level saves each island's level at the start of every period. An island's gain is its current level minus that saved level, so it changes only when the island's level is calculated. Enable [`login`](#configyml) to calculate levels when players join and keep gains up to date.
+
+    An island's level only changes when it is calculated, so the saved starting level is the level from its last calculation before the period started. Building done near the end of a period counts towards the next period if the island is not calculated until after the period ends.
+
+    Islands that lose levels in a period are not ranked. Islands that cannot be in the all-time top ten, because of the `[gamemode].intopten` permission or `/[admin_command] top remove`, are not in the weekly and monthly top tens either.
+
+??? question "What happens when I upgrade or turn this on?"
+    Existing islands start the current period with a gain of 0, not their whole level, so established islands do not get a head start. The rankings fill up as islands are calculated.
+
+    Only the top ten of each finished period is kept.
+
 ## Commands
 
 !!! tip
@@ -351,7 +485,8 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     As an example, on BSkyBlock, the default `[player_command]` is `island`, and the default `[admin_command]` is `bsbadmin`.
 
 === "Player commands"
-    - `/[player_command] top`: access to the top panel. Requires `[gamemode].island.top` permission.
+    - `/[player_command] top`: access to the top panel. It opens with the view set by [`top-ten-default-view`](#configyml). Requires `[gamemode].island.top` permission.
+    - `/[player_command] top last [day|week|month]`: shows the final top ten of the last day, week or month. With no argument it shows the default view if that is a last-period view, otherwise last month. Only tracked periods can be chosen. Requires `[gamemode].island.top` permission.
     - `/[player_command] level`: triggers level calculation for player. Requires `[gamemode].island.level` permission.
     - `/[player_command] value [material]`: allows to check block value. Requires `[gamemode].island.value` permission.
     - `/[player_command] donate`: opens a chest-style GUI to donate blocks directly to your island's level. Donated points survive future level recalculations. Requires `[gamemode].island.level.donate` permission.
@@ -596,7 +731,32 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
     [Release v2.30.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.30.0)
 
-!!! warning "What's new in v2.31.0 — CaveBlock servers must edit blockconfig.yml"
+!!! warning "What's new in v2.32.0 — weekly and monthly top tens; requires BentoBox 3.25.0 and Java 25"
+    **Released:** 2026-12-04
+
+    Compatibility: BentoBox API 3.25.0+, Minecraft 1.21.5 – 26.3, Java 25.
+
+    - 🏆 **Weekly and monthly top tens.** Alongside the all-time top ten, islands are ranked by the levels they gained this week and this month, so new players can compete with established islands. `/[player_command] top` has buttons for All-time, This week, Last week, This month and Last month, and `/[player_command] top last [day|week|month]` shows a finished period's final standings. Reward commands in the new `rewards.yml` run for the winners when a period ends. See [Weekly and monthly top tens](#weekly-and-monthly-top-tens), [`rewards.yml`](#rewardsyml) and the new placeholders. [#471](https://github.com/BentoBoxWorld/Level/pull/471), [#473](https://github.com/BentoBoxWorld/Level/pull/473)
+    - 🌋 **Block values for the nether and end.** A `worlds:` entry for a nether or end world in `blockconfig.yml` used to have no effect. Now each block uses the value for the world it is in, and a nether or end world with no entry uses its overworld's values. See [`worlds`](#blockconfigyml). [#472](https://github.com/BentoBoxWorld/Level/pull/472)
+    - 💎 **ItemsAdder items that can't be placed can be donated.** [#470](https://github.com/BentoBoxWorld/Level/pull/470)
+    - 💬 **Text input uses BentoBox prompts.** The block value search opens a dialog where the server supports it, and asks in chat otherwise. Set `island.dialogs.prompts: false` in BentoBox's `config.yml` to keep it in chat. `level.conversations.prefix` and `cancel-string` are no longer used. [#467](https://github.com/BentoBoxWorld/Level/pull/467)
+    - `plugin.yml` lists BentoBox as a dependency, so a jar put in `plugins/` by mistake gets a clear message. [#469](https://github.com/BentoBoxWorld/Level/pull/469)
+
+    🔺 **BentoBox 3.25.0 and Java 25 are required.** Update BentoBox first.
+
+    🔺 **Delete `plugins/BentoBox/addons/Level/panels/top_panel.yml` and restart** to get the new top ten buttons, or add the `PERIOD` buttons to your own copy. Until then, Level logs a warning and the panel shows only the all-time ranking.
+
+    ⚙️ **New config options** `top-ten-periods` and `top-ten-default-view` are added automatically, and `rewards.yml` is created on first start. To turn off weekly and monthly top tens, set `top-ten-periods: []`.
+
+    🔺 **Rewards and permissions.** Islands whose owners lack `[gamemode].intopten`, or that were removed with `/[admin_command] top remove`, are left out of the weekly and monthly top tens too. With `recipients: MEMBERS`, reward commands run once for each member, so take care with commands that give money or items.
+
+    ⚙️ **Nether and end entries in `blockconfig.yml` now take effect.** If you added them before, check their values.
+
+    🔡 **Locales:** new keys for the top ten views and `top last` are added to all 18 bundled locales.
+
+    [Release v2.32.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.32.0)
+
+??? warning "What's new in v2.31.0 — CaveBlock servers must edit blockconfig.yml"
     **Released:** 2026-11-22
 
     Compatibility: BentoBox API 3.16.0 (3.23.3+ needed for the deaths commands), Minecraft 1.21.x and 26.1.x – 26.3, Java 21.
@@ -699,6 +859,29 @@ The JavaDocs for Level can be found [here](https://ci.codemc.io/job/BentoBoxWorl
             List<String> report = event.getReport();
         }
         ``` 
+
+=== "TopTenPeriodEndedEvent"
+    !!! summary "Description"
+        Event that is triggered when a weekly or monthly top ten ends, before the commands in rewards.yml run. If the period ended while the server was offline, the event is fired when the server starts, and may be fired asynchronously.
+
+        Link to the class: [TopTenPeriodEndedEvent](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/java/world/bentobox/level/events/TopTenPeriodEndedEvent.java)
+
+    !!! question "Variables"
+        - `World world` - the game mode world.
+        - `TopTenPeriod period` - `DAILY`, `WEEKLY` or `MONTHLY`.
+        - `String periodId` - the period that ended, e.g. `2026-11` or `2026-W48`.
+        - `List<PeriodTopTen.Entry> ranking` - the final top ten, first place first. Each entry has the island ID, owner UUID, owner name and levels gained.
+
+    !!! example "Code example"
+        ```java
+        @EventHandler
+        public void onPeriodEnded(TopTenPeriodEndedEvent event) {
+            if (event.getPeriod() == TopTenPeriod.MONTHLY && !event.getRanking().isEmpty()) {
+                PeriodTopTen.Entry winner = event.getRanking().get(0);
+                // winner.ownerName(), winner.owner(), winner.islandId(), winner.gain()
+            }
+        }
+        ```
 
 === "IslandPreLevelEvent "
     !!! summary "Description"
