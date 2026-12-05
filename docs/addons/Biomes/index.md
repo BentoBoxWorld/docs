@@ -32,6 +32,8 @@ If you change values in biomes.yml, then to apply them, you must run **/[admin_c
 
 Default template file can be found here: [biomesTemplate.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/biomesTemplate.yml)
 
+On a server older than Minecraft 26.3, biomes the server doesn't have (such as the 26.3 biomes Dappled Forest and Sulfur Caves) are skipped when a template is imported, and the console lists what was skipped (from 2.4.2).
+
 **Translated templates.** From 2.4.0 the default template also comes in German, Spanish, French, Italian, Japanese, Korean, Classical Chinese, Dutch, Brazilian Portuguese, Russian, Thai, Ukrainian and Simplified Chinese. They have the same biomes, unlock levels, costs and bundles as the English one, with names and descriptions translated. On startup they are saved to `plugins/BentoBox/addons/Biomes/` as `biomesTemplate_<lang>.yml`; existing files are never overwritten. To use one, open the admin panel, choose **Import Template** and click it, or run `/[admin_command] biomes import biomesTemplate_<lang>`. Importing replaces that game mode's biomes.
 
 **`PER_USAGE` costs.** The increment is added once for each earlier use. With a cost of 100 and an increment of 10, the third use costs 100 + 10 × 2 = 120. Before 2.4.0 the increment was multiplied by the cost.
@@ -263,7 +265,21 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ## Changelog
 
-!!! warning "What's new in v2.4.1 — fixes for 2.4.0 biomes, money and items"
+!!! warning "What's new in v2.4.2 — 26.3 biomes no longer turn islands into void on older servers"
+    **Released:** 2026-12-04
+
+    A bug fix release for servers running a Minecraft version older than 26.3.
+
+    - 🔺 **Unknown biomes are skipped when the template is imported.** On a server older than 26.3, the 26.3 biomes in the default template (**Dappled Forest** and **Sulfur Caves**) were imported as `THE_VOID`, so a player who picked one turned their island into void. They are now left out, and one INFO line per game mode lists the biomes that were skipped. On 26.3 the full template is imported as before.
+    - 🐛 **No error spam on first start.** Items the server doesn't have are left out of the template quietly instead of logging an error for each one.
+
+    🔺 **Imported the template on an older server with 2.4.0 or 2.4.1?** Updating doesn't change biomes that are already imported. If Dappled Forest or Sulfur Caves are in your biome list, remove them: run `/[admin_command] biomes`, open **Manage Biomes**, select them and click **Remove Biome**. Do this for each game mode.
+
+    Compatibility: BentoBox API 3.25.0+, Minecraft 26.3 and older servers (tested on Paper 1.21.7), Java 25.
+
+    [Release v2.4.2](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.4.2)
+
+??? warning "What's new in v2.4.1 — fixes for 2.4.0 biomes, money and items"
     **Released:** 2026-12-03
 
     - **Edit dialogs open with the current text.** Name, Description and Unlock Permissions in the biome editor (and Name and Description in the bundle editor) now open with the current value filled in.
@@ -293,7 +309,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     - 🔺 **`PER_USAGE` increments are added, not multiplied.** With a cost of 100 and an increment of 10, after two uses the price was 2,100 and is now 120. Raise your increments if you relied on the old behaviour.
     - 🔡 **Cleaner messages:** no more doubled spaces or stray spaces before punctuation around biome names. Traditional Chinese (zh-TW) added.
 
-    🔺 **Requires Java 25, Minecraft 26.3 and BentoBox 3.25.0** or later. Older servers should stay on Biomes 2.3.2.
+    🔺 **Requires Java 25, Minecraft 26.3 and BentoBox 3.25.0** or later. Older servers should stay on Biomes 2.3.2, or use 2.4.2, which also runs on Minecraft versions older than 26.3.
 
     🔡 **Locale note:** existing locale files keep their old text. Rename or delete `plugins/BentoBox/locales/Biomes/` and restart to get the spacing fixes. The old `conversations.*` keys are no longer used.
 
