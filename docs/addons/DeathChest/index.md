@@ -90,6 +90,27 @@ Requires `commands.allow-teleport` to be `true` in `config.yml`. A chest with no
 **Description**: Expires every chest that is already past due, immediately, rather than waiting for the next check.
 **Permission**: `[gamemode].admin.deathchest`. Default: `op`.
 
+### admin deathchest give {player} {number}
+**Command**: `/[admin command] deathchest give {player} {number}`
+**Description**: Gives a player back everything in one of their death chests — the items in the chest block, anything the addon is holding, and any stored experience — then removes the chest. Items that do not fit in their inventory are dropped at their feet. The player must be online, and is told that an admin restored their chest.
+**Permission**: `[gamemode].admin.deathchest`. Default: `op`.
+**Example**: `/[admin command] deathchest give tastybento 1`
+
+The number is the one shown by `/[admin command] deathchest {player}`. Each give is written to the server log.
+
+### admin deathchest tp {player} {number}
+**Command**: `/[admin command] deathchest tp {player} {number}`
+**Description**: Teleports you to one of a player's death chests. In game only; a chest with no block in the world cannot be visited.
+**Permission**: `[gamemode].admin.deathchest`. Default: `op`.
+**Example**: `/[admin command] deathchest tp tastybento 1`
+
+### admin deathchest debug
+**Command**: `/[admin command] deathchest debug`
+**Description**: Turns debug mode on or off, without a restart. While it is on, every death is reported in detail in the server console. Turning it on also prints the addon's current state straight away.
+**Permission**: `[gamemode].admin.deathchest`. Default: `op`.
+
+The setting is saved to the `debug` option in `config.yml` — see [Debug](#debug).
+
 !!! tip
     `[gamemode]` is a prefix that differs depending on the game mode you are running.
     The prefix is the lowercased name of the game mode, i.e. if you are using BSkyBlock, the prefix is `bskyblock`.
@@ -101,6 +122,8 @@ Requires `commands.allow-teleport` to be `true` in `config.yml`. A chest with no
 |---|---|---|
 | `[gamemode].deathchest` | `true` | Use `/[player command] deathchest` to list chests and claim held items |
 | `[gamemode].deathchest.teleport` | `true` | Use `/[player command] deathchest tp {number}` |
+| `[gamemode].deathchest.maxchests.<number>` | `false` | How many death chests the player may have at once, e.g. `bskyblock.deathchest.maxchests.5`. Overrides `chest.max-per-player`. `0` means unlimited |
+| `[gamemode].deathchest.expiry.<number>` | `false` | How many minutes the player's death chests last, e.g. `bskyblock.deathchest.expiry.120`. Overrides `chest.expiry-minutes`. `0` means never |
 | `[gamemode].admin.deathchest` | `op` | Use the admin command |
 
 ## How items are stored
@@ -111,16 +134,24 @@ Anything that does not fit is kept by the addon and moved into the chest automat
 
 If the chest block goes away for a reason the addon did not cause — a world edit, a rollback, a manual `/setblock` — the record survives and turns into a held chest that can be recovered with `deathchest claim`.
 
+## Holograms
+
+A floating label above each death chest makes it easy to spot from a distance. It shows **Death Chest** and the name of the player who died.
+
+The text is the `deathchest.hologram` entry in the addon's locale files. It uses MiniMessage formatting, can span several lines, and `[player]` is replaced with the player's name. Set it to an empty string to turn holograms off.
+
+Holograms are never saved into the world: each one is recreated when its chunk loads and removed with its chest, so a crash or a deleted record cannot leave one behind.
+
 ## Protection
 
-Only the owner can open or break their own death chest. Anyone else is refused and told whose chest it is.
+The owner can always open or break their own death chest. Anyone else is refused and told whose chest it is, unless the island lets them in.
 
-- `chest.team-access` extends that to island team members, but only when the chest sits on an island that both the owner and the other player belong to.
+- **The `DEATH_CHEST_ACCESS` island flag** decides, by rank, who else may open or break a death chest on that island. Island owners change it in their island settings like any other protection flag. Its default comes from `chest.team-access`: members and above when `true`, the owner only when `false`.
+- Another player only gets in while the chest's owner is **still in that island's team**. A player who was kicked, or left, does not have their chest looted by the team they left.
 - `chest.protect-from-explosions` keeps death chests out of creeper, TNT and bed explosion block lists.
+- `chest.protect-from-hoppers` stops hoppers and hopper minecarts pulling items out of death chests. Hoppers can still put items in.
+- A chest placed next to a death chest does not join it into a double chest, so a hopper under the ordinary half cannot drain it either.
 - Records are deleted when an island is reset or deleted, because the blocks are about to be wiped along with it.
-
-!!! warning "Hoppers are not blocked"
-    A hopper underneath a death chest will drain it. The chest is on the owner's own island, so this is self-inflicted rather than griefing, but it is worth knowing if your players build sorting systems near their island home. Tracked as [issue #5](https://github.com/BentoBoxWorld/DeathChest/issues/5).
 
 ## Configuration
 
@@ -190,6 +221,8 @@ chest:
 ### Expiry minutes
 How many minutes a death chest lasts before it expires. `0` means never.
 
+The `[gamemode].deathchest.expiry.<number>` permission overrides this per player.
+
 ```yml
 chest:
   expiry-minutes: 60
@@ -217,6 +250,8 @@ chest:
 ### Max per player
 Maximum number of death chests a player may have at once. When exceeded, the player's oldest chest is expired early, following the `expiry-action` above. `0` means unlimited.
 
+The `[gamemode].deathchest.maxchests.<number>` permission overrides this per player.
+
 This stops a player who keeps dying from littering their island with chests.
 
 ```yml
@@ -225,9 +260,11 @@ chest:
 ```
 
 ### Team access
-Let island team members open each other's death chests.
+Default for the `DEATH_CHEST_ACCESS` island flag, which island owners can change in their island settings.
 
-Set to `false` if only the owner should ever open their own chest.
+`true` lets island members open each other's death chests; `false` leaves it to the island owner. The owner of a chest can always open it, and other players can only open it while its owner is still in the island's team — see [Protection](#protection).
+
+Changing this needs a server restart, because the flag is registered at startup.
 
 ```yml
 chest:
@@ -240,6 +277,14 @@ Stop death chests being blown up by creepers, TNT and so on.
 ```yml
 chest:
   protect-from-explosions: true
+```
+
+### Protect from hoppers
+Stop hoppers and hopper minecarts pulling items out of death chests. Moving items into a death chest is still allowed.
+
+```yml
+chest:
+  protect-from-hoppers: true
 ```
 
 ### Store experience
@@ -278,6 +323,15 @@ Players still need the `[gamemode].deathchest.teleport` permission.
 ```yml
 commands:
   allow-teleport: true
+```
+
+### Debug
+Write a detailed report of every death to the server console: which world it was in, whether another plugin kept the inventory or took the drops, and where the chest ended up. Turn this on if death chests are not appearing and you need to find out why.
+
+It can also be toggled in game, without a restart, with `/[admin command] deathchest debug`.
+
+```yml
+debug: false
 ```
 
 ## Translations
