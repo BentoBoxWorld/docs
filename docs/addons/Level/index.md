@@ -209,6 +209,9 @@ This section defines values for blocks and limits for them.
     Values in this file supports only integers -> full numbers.
 
 !!! tip
+    From 2.33.0, you can change a value without editing this file: `/[admin_command] setvalue <block> <value> [world]` writes it here and reloads the values. See [Commands](#commands).
+
+!!! tip
     The correct material names can be found in Spigot material page. 
 
     Note: this is latest spigot material list: [MATERIALS](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
@@ -501,6 +504,7 @@ As well as the all-time top ten, Level ranks islands by the **levels they gained
     - `/[admin_command] level <player>`: triggers level calculation for player. Requires `[gamemode].admin.level` permission.
     - `/[admin_command] levelstatus`: shows how many islands are in the queue. Requires `[gamemode].admin.levelstatus` permission.
     - `/[admin_command] sethandicap <player> <number>`: allows to set initial number of island level. Requires `[gamemode].admin.level.sethandicap` permission.
+    - `/[admin_command] setvalue <block> <value> [world]`: sets the value of a block in [`blockconfig.yml`](#blockconfigyml) and reloads it, so islands use the new value from their next level calculation. With no world, the value is set in `blocks` for all worlds and the block is removed from every `worlds:` section. With a world, it is set only in that world's section. The command says what it will change and asks you to confirm. Works from the console. Requires `[gamemode].admin.level.setvalue` permission.
     - `/[admin_command] top`: shows the top 10 islands in chat. Requires `[gamemode].admin.top` permission.
     - `/[admin_command] top remove <player>`: allows to remove player from the top. Requires `[gamemode].admin.top.remove` permission.
 
@@ -527,6 +531,7 @@ As well as the all-time top ten, Level ranks islands by the **levels they gained
     - `[gamemode].admin.level` - (default: `op`) - Let the player use the `/[admin_command] level <player>` command.
     - `[gamemode].admin.levelstatus` - (default: `op`) - Let the player use the `/[admin_command] levelstatus` command.
     - `[gamemode].admin.level.sethandicap` - (default: `op`) - Let the player use the `/[admin_command] sethandicap <player> <number>` command.
+    - `[gamemode].admin.level.setvalue` - (default: `op`) - Let the player use the `/[admin_command] setvalue <block> <value> [world]` command.
     - `[gamemode].admin.top` - (default: `op`) - Allows the access to `/[admin_command] top` command.
     - `[gamemode].admin.top.remove` - (default: `op`) - Allows the access to `/[admin_command] top remove <player>` command.
 
@@ -731,7 +736,31 @@ As well as the all-time top ten, Level ranks islands by the **levels they gained
 
     [Release v2.30.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.30.0)
 
-!!! warning "What's new in v2.32.0 — weekly and monthly top tens; requires BentoBox 3.25.0 and Java 25"
+??? warning "What's new in v2.31.0 — CaveBlock servers must edit blockconfig.yml"
+    **Released:** 2026-11-22
+
+    Compatibility: BentoBox API 3.16.0 (3.23.3+ needed for the deaths commands), Minecraft 1.21.x and 26.1.x – 26.3, Java 21.
+
+    - ⚡ **Level scans no longer generate chunks.** A scan skips any chunk that has never been generated. Before this, the first scan of a new CaveBlock island tried to generate its whole 2000 × 2000 block area, ran past the 5 minute `calculation-timeout` and held up every other island's scan. [#464](https://github.com/BentoBoxWorld/Level/pull/464)
+    - ⚡ **Chunks are loaded in parallel,** 100 at a time. On a test server, a scan of 2,927 generated chunks dropped from over a minute to about 10 seconds. [#465](https://github.com/BentoBoxWorld/Level/pull/465)
+    - ⚙️ **New setting `zero-disabled-game-modes`** (empty by default) switches zeroing off for the game modes you list. See [config.yml](#configyml).
+    - 🔺 **New default block values.** In `caveblock-world`, natural terrain, all ores, cave decorations, bubble columns, naturally generated spawners and obsidian are worth 0. In `acidisland_world`, obsidian is worth 0. Blocks from generated structures such as mineshafts keep their value. These values are only written to a **new** `blockconfig.yml`.
+    - 🐛 A player asking for their own level during the cooldown is refused before the command runs, so it is no longer counted as a bad-arguments error.
+
+    🔺 **If you run CaveBlock, edit `plugins/BentoBox/addons/Level/blockconfig.yml` before players run `/cb level`:**
+
+    1. Replace the `caveblock-world` section under `worlds:` with the one from the [default blockconfig.yml](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml). At the default protection range of 1000, scans could not finish before this release, so islands show level 0. They now finish, and with the old values they count all the natural terrain in the cave.
+    2. Add `CaveBlock` to `zero-disabled-game-modes` in `config.yml`. Islands zeroed under the old values have an initial count that includes natural terrain, which would hold levels down once that terrain is worth 0.
+
+    CaveBlock levels and the top ten will change either way. Deepslate, ores, obsidian and the other listed blocks earn nothing in CaveBlock, including ones a player places. With zeroing off, blocks from generated structures already in a cave (rails, planks, fences, chests) start to count.
+
+    **AcidIsland (optional):** add `obsidian: 0` under `acidisland_world`. Islands lose 10 points for each obsidian block on them.
+
+    Other game modes are not affected.
+
+    [Release v2.31.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.31.0)
+
+??? warning "What's new in v2.32.0 — weekly and monthly top tens; requires BentoBox 3.25.0 and Java 25"
     **Released:** 2026-12-04
 
     Compatibility: BentoBox API 3.25.0+, Minecraft 1.21.5 – 26.3, Java 25.
@@ -756,29 +785,21 @@ As well as the all-time top ten, Level ranks islands by the **levels they gained
 
     [Release v2.32.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.32.0)
 
-??? warning "What's new in v2.31.0 — CaveBlock servers must edit blockconfig.yml"
-    **Released:** 2026-11-22
+!!! note "What's new in v2.33.0 — set block values in game"
+    **Released:** 2026-12-16
 
-    Compatibility: BentoBox API 3.16.0 (3.23.3+ needed for the deaths commands), Minecraft 1.21.x and 26.1.x – 26.3, Java 21.
+    Compatibility: BentoBox API 3.25.0+, Minecraft 1.21.5 – 26.4, Java 25.
 
-    - ⚡ **Level scans no longer generate chunks.** A scan skips any chunk that has never been generated. Before this, the first scan of a new CaveBlock island tried to generate its whole 2000 × 2000 block area, ran past the 5 minute `calculation-timeout` and held up every other island's scan. [#464](https://github.com/BentoBoxWorld/Level/pull/464)
-    - ⚡ **Chunks are loaded in parallel,** 100 at a time. On a test server, a scan of 2,927 generated chunks dropped from over a minute to about 10 seconds. [#465](https://github.com/BentoBoxWorld/Level/pull/465)
-    - ⚙️ **New setting `zero-disabled-game-modes`** (empty by default) switches zeroing off for the game modes you list. See [config.yml](#configyml).
-    - 🔺 **New default block values.** In `caveblock-world`, natural terrain, all ores, cave decorations, bubble columns, naturally generated spawners and obsidian are worth 0. In `acidisland_world`, obsidian is worth 0. Blocks from generated structures such as mineshafts keep their value. These values are only written to a **new** `blockconfig.yml`.
-    - 🐛 A player asking for their own level during the cooldown is refused before the command runs, so it is no longer counted as a bad-arguments error.
+    - 🧱 **Set block values in game.** `/[admin_command] setvalue <block> <value> [world]` changes a block's value in `blockconfig.yml` from in game or the console, without editing the file. With no world, the value applies to all worlds and the block is removed from every `worlds:` section. With a world, only that world's section changes. The command says what it will do and asks you to confirm, and islands use the new value from their next level calculation. New permission `[gamemode].admin.level.setvalue` (default `op`). See [Commands](#commands). [#478](https://github.com/BentoBoxWorld/Level/pull/478)
+    - 💎 **ItemsAdder icons** for items that can't be placed show correctly again in the value and details panels. [#475](https://github.com/BentoBoxWorld/Level/pull/475)
+    - 🇫🇷 **French translation** reviewed. [#477](https://github.com/BentoBoxWorld/Level/pull/477)
+    - **Minecraft 26.4** is supported. Its new blocks are added to `blockconfig.yml` with a value of 1. [#476](https://github.com/BentoBoxWorld/Level/pull/476)
 
-    🔺 **If you run CaveBlock, edit `plugins/BentoBox/addons/Level/blockconfig.yml` before players run `/cb level`:**
+    🔡 **Locales:** the `setvalue` messages are in English and French; other languages show them in English.
 
-    1. Replace the `caveblock-world` section under `worlds:` with the one from the [default blockconfig.yml](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml). At the default protection range of 1000, scans could not finish before this release, so islands show level 0. They now finish, and with the old values they count all the natural terrain in the cave.
-    2. Add `CaveBlock` to `zero-disabled-game-modes` in `config.yml`. Islands zeroed under the old values have an initial count that includes natural terrain, which would hold levels down once that terrain is worth 0.
+    No panel or `config.yml` changes.
 
-    CaveBlock levels and the top ten will change either way. Deepslate, ores, obsidian and the other listed blocks earn nothing in CaveBlock, including ones a player places. With zeroing off, blocks from generated structures already in a cave (rails, planks, fences, chests) start to count.
-
-    **AcidIsland (optional):** add `obsidian: 0` under `acidisland_world`. Islands lose 10 points for each obsidian block on them.
-
-    Other game modes are not affected.
-
-    [Release v2.31.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.31.0)
+    [Release v2.33.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.33.0)
 
 ## Translations
 
