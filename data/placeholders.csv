@@ -102,6 +102,8 @@ Challenges,[gamemode]_challenges_latest_level_id,Latest unlocked challenge level
 Challenges,[gamemode]_challenges_latest_level_completed_count,Number of challenges the player has completed in latest unlocked level,0.8.3
 Challenges,[gamemode]_challenges_latest_level_uncompleted_count,Number of challenges the player has not yet completed in latest unlocked level,0.8.3
 Challenges,[gamemode]_challenges_latest_level_completed_percent,Percentage of challenges the player has completed in latest unlocked level,1.8.0
+Challenges,[gamemode]_challenges_top_completed_name_<1-10>,Name of the player (or island owner) at this position on the most-challenges-completed top ten,1.9.0
+Challenges,[gamemode]_challenges_top_completed_count_<1-10>,Number of different challenges completed by the player (or island) at this position on the top ten,1.9.0
 Level,Level_[gamemode]_island_level,Island level of the player's island,1.9.0
 Level,Level_[gamemode]_visited_island_level,Island level of the island the player is standing on,1.9.0
 Level,Level_[gamemode]_top_value_<number>,Island level of the `<number>`-th island in the Top 10,1.9.0
