@@ -31,7 +31,7 @@ There are four ways to get challenges into a game mode:
 | By hand | **Add Challenge** / **Add Level** | You want to build your own from scratch. |
 
 !!! warning
-    **Import Database** and **Import Template** replace all challenges and levels that the game mode already has. Use **Export Challenges** first if you want a backup.
+    **Library**, **Import Database** and **Import Template** all replace the challenges and levels that the game mode already has. Player progress is kept. Use **Export Challenges** first if you want a backup.
 
 ## Web Library
 
@@ -42,12 +42,14 @@ The Web Library is a public collection of challenge packs that the addon downloa
 1. Run `/[admin_command] challenges` to open the Admin GUI.
 2. Click the **Library** button (cobweb icon, bottom right). If it shows a barrier with "Library download requested...", the list is still downloading: wait a few seconds and it changes by itself.
 3. Pick a pack. Hover over an entry to see its author, description, the game mode it was written for, and its language.
-4. Type `confirm` in chat when asked. The pack is downloaded and imported into the game mode you opened the Admin GUI for.
+4. Confirm when asked. Depending on the server, this is a dialog, or you type `confirm` in chat. The pack is downloaded and imported into the game mode you opened the Admin GUI for.
 
 The list is filtered by language. It starts on your Minecraft client language, or English if there are no packs in your language. Click the **Language** button at the top of the Library to see packs in other languages. The cobweb button next to it, **Download Libraries**, fetches the list again if you want to check for new packs without waiting.
 
-!!! warning "The Library only installs into an empty game mode"
-    If the game mode already has challenges or levels, the download is refused with "Challenges already exist in your world. Cannot proceed!". To switch packs, first click **Challenge Wipe** (TNT icon) in the Admin GUI, then install the new pack. Challenge Wipe removes challenges and levels only. Right-clicking that button switches it to **Complete Wipe**, which also removes all player progress.
+!!! warning "Installing a pack replaces your current challenges"
+    Since v1.9.0, installing a pack removes all challenges and levels the game mode already has, then loads the pack. This is the same as **Import Database** and **Import Template**. Player progress is kept. The old challenges are only removed once the download has been read successfully, so a failed download leaves them as they were. If you have built your own challenges, click **Export Challenges** first to keep a copy.
+
+    Older versions refused to install into a game mode that already had challenges ("Challenges already exist in your world. Cannot proceed!"). There, click **Challenge Wipe** (TNT icon) first. Challenge Wipe removes challenges and levels only. Right-clicking that button switches it to **Complete Wipe**, which also removes all player progress.
 
 ### Available packs
 
@@ -270,7 +272,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     This type allows accepting input number and complete challenge that much time.
 
     Specifying `type: ACCEPT` under action allows to complete challenge. 
-    Specifying `type: INPUT` under action allows request player to write number in chat.
+    Specifying `type: INPUT` under action asks the player to type a number. Since v1.9.0 this is a dialog with a text box where the server supports it, and chat otherwise.
 
 ## Commands
 
@@ -316,6 +318,8 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 ## Placeholders
 
 {{ placeholders_source(source="Challenges") }}
+
+The `top_completed` placeholders rank by the number of different challenges completed in that game mode. With `store-island-data: true` they rank islands under the owner's name, otherwise they rank players. The ranking is rebuilt every 5 minutes. Empty places show a blank name and a count of `0`.
 
 ## FAQ
 
@@ -382,7 +386,24 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 
 ## Changelog
 
-!!! note "What's new in v1.8.1"
+!!! warning "What's new in v1.9.0 — requires BentoBox 3.25.0 and Java 25"
+    **Released:** 2026-12-17
+
+    Compatibility: BentoBox 3.25.0 · Minecraft 1.21.5 – 26.4 · Java 25.
+
+    - 🏆 **Top completed placeholders.** `[gamemode]_challenges_top_completed_name_<1-10>` and `[gamemode]_challenges_top_completed_count_<1-10>` show a leaderboard of who has completed the most different challenges. See [Placeholders](#placeholders).
+    - 💬 **Input uses BentoBox prompts.** Wherever Challenges asks a player or admin to type something (numbers, names, IDs, confirmations), it now shows a dialog with a text box where the server supports it, and asks in chat otherwise. To keep everything in chat, set `island.dialogs.prompts: false` in **BentoBox's** `config.yml`.
+    - 📚 🔺 **Web Library installs replace existing challenges.** Installing a pack now removes the game mode's challenges and levels and loads the pack, as the confirmation always said. Before, it was refused if any challenges existed. Player progress is kept. See [Web Library](#web-library).
+    - 🌐 French translation reviewed and updated.
+    - 🔧 Published for Minecraft 26.2, 26.3 and 26.4. `plugin.yml` now depends on BentoBox, so if the jar is put in `/plugins` by mistake, BentoBox can move it to `plugins/BentoBox/addons`.
+
+    🔺 **Update BentoBox to 3.25.0 and run Java 25 first.** This build won't load on older versions.
+
+    🔡 **Locale note.** The cancel, done and confirm words and the "not a number" errors now come from BentoBox's locale (`prompts.*`). These keys in Challenges' `conversations` section are no longer used: `confirm-string`, `deny-string`, `exit-string`, `cancel-string`, `numeric-only`, `not-valid-value` and `prefix`. The unused `challenges.errors.exist-challenges-or-levels` key was removed. If you've customised `fr.yml`, compare it with the new bundled file.
+
+    [Release v1.9.0](https://github.com/BentoBoxWorld/Challenges/releases/tag/1.9.0)
+
+??? note "What's new in v1.8.1"
     **Released:** 2026-09-05
 
     A bug-fix and translation release. Compatibility: BentoBox 3.14.0 · Minecraft 1.21.x · Java 21. No config keys were added or renamed.
