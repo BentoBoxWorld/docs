@@ -35,6 +35,7 @@ This example is for when you are in the BSkyBlock world. For AcidIsland, just us
 * Use bonemeal to grow small plants on grass blocks immediately in the greenhouse.
 * Or place bonemeal in the hopper to have the greenhouse sprinkle bonemeal automatically. Come back later to see what grows!
 * Place a bucket of water (or more) in the hopper to cause snow to fall in cold biomes. Snow will fall when it rains in the world. Each snowfall empties one bucket of water.
+* In greenhouses whose recipe needs ice, snowfall can also freeze still surface water into ice, like a pond outside. Only water above the recipe's water requirement freezes, so freezing never breaks the greenhouse. The ice stays after the rain stops.
 * Friendly biome-specific mobs may spawn in your greenhouse - the usual rules apply (be more than 24 blocks away).
 
 ## FAQ
@@ -49,6 +50,7 @@ This example is for when you are in the BSkyBlock world. For AcidIsland, just us
 * Can I grow swamp flowers with this? Yes. Make a swamp biome and use bonemeal.
 * How much bonemeal is used to grow plants? One per successful plant.
 * How much water do I need to put into the hopper to make it snow? One bucket of water (just the water) is used up every time it rains. This only happens in cold biomes.
+* Why is the water in my cold greenhouse turning to ice? When it snows in a greenhouse whose recipe needs ice (`icecoverage` above 0), surplus still water at the surface can freeze. It uses the same `snowdensity` chance as snow and never freezes the water below the recipe's `watercoverage`. If you don't want ice, keep the water close to the recipe's minimum.
 * Can I build a Nether greenhouse? Try it and see... (Actually, you may need permission)
 * Can I build greenhouses in the Nether? Yes. You can colonize the nether with them.
 * What kind of mobs spawn in the biomes? It's what you would expect, wolves in Cold Taiga, horses on plains, etc.
@@ -58,7 +60,7 @@ This example is for when you are in the BSkyBlock world. For AcidIsland, just us
 
 This version of Greenhouses is an add-on for BentoBox and will not run stand-alone!
 
-1. BentoBox - make sure you use the latest version! Greenhouses needs BentoBox 3.24.0 or later, Paper 1.21.11 to 26.3 and Java 25.
+1. BentoBox - make sure you use the latest version! Greenhouses needs BentoBox 3.24.0 or later, Paper 1.21.11 to 26.4 and Java 25.
 
 ## Installation and Configuration
 
@@ -253,7 +255,21 @@ Each admin sub-command also has its own node — `greenhouses.admin.list`, `.inf
 
 {{ translations("Greenhouses") }}
 
-!!! warning "What's new in v1.11.0 — admin hub and recipe editor; requires BentoBox 3.24.0"
+!!! note "What's new in v1.12.0 — water freezes when it snows"
+    **Released:** 2026-12-17
+
+    Compatibility: BentoBox API 3.24.0 or later · Paper 1.21.11 to 26.4 · Java 25. No config changes.
+
+    - 🧊 **Water freezes when it snows.** In greenhouses whose recipe has `icecoverage` above 0, snow landing on a still water source at the surface can turn it to ice, using the same `snowdensity` roll as snow. Only the surplus freezes: water never drops below the recipe's `watercoverage`, and only still water counts towards the surplus, so freezing can't break a greenhouse. The ice stays after the rain stops. Contributed by [preston16161](https://github.com/preston16161) — their first contribution.
+    - 🔡 **French translation reviewed** and reworded throughout.
+    - 🐛 Fixed possible null-pointer errors when removing a greenhouse with no world, and when setting a roof hopper on a greenhouse with no world.
+    - Published for Minecraft 26.2, 26.3 and 26.4 on Modrinth, CurseForge and Hangar.
+
+    🔡 **French locale.** BentoBox adds new locale keys to existing files but does not update changed ones. To get the reviewed French text, delete `plugins/BentoBox/locales/Greenhouses/fr.yml` and restart.
+
+    [Release v1.12.0](https://github.com/BentoBoxWorld/Greenhouses/releases/tag/1.12.0)
+
+??? warning "What's new in v1.11.0 — admin hub and recipe editor; requires BentoBox 3.24.0"
     **Released:** 2026-11-22
 
     Compatibility: BentoBox API 3.24.0 or later · Paper 1.21.11 to 26.3 · Java 25.
