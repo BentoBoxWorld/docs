@@ -10,6 +10,9 @@ Created and maintained by [tastybento](https://github.com/tastybento).
 
 ## Installation
 
+!!! note "Requirements"
+    Limits 1.33.1 and later need **Java 25** and Paper Minecraft 1.21.11 – 26.4. Servers that must stay on Java 21 should use Limits 1.33.0. Put the jar in BentoBox's `addons` folder, not in `plugins/`.
+
 1. Place the Limits addon jar in the addons folder of the BentoBox plugin
 2. Restart the server
 3. The addon will create a data folder and inside the folder will be a config.yml
@@ -94,6 +97,9 @@ This section lists the default entity limits within a player's island space (pro
 
 !!! tip "Cushions (Minecraft 26.3+)"
     Cushions can be limited like any other entity, for example `CUSHION: 10`. They can also be limited with permissions (`<gamemode>.island.limit.CUSHION.<number>`) and used in entity groups. Cushions placed before Limits 1.31.0 were never counted, so run `/[admin_command] limits calc <player>` on islands that already have some.
+
+!!! tip "Mob stackers count each stack as one"
+    Limits counts the mobs that actually exist in the world, so a stack from a mob stacking plugin (for example UpgradeableSpawners) counts as one entity whatever its size. To cap the size of mob farms, use the stacking plugin's maximum stack size, or limit `SPAWNER` under `blocklimits`.
 
 ### entitylimits-nether / entitylimits-end
 
@@ -321,6 +327,31 @@ Untagged entities on the same island are limited as usual. The tag is saved with
 
 
 ## Changelog
+
+??? note "What's new in v1.33.2 — entity counts stop creeping up"
+    **Released:** 2026-12-17
+
+    Compatibility: BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25. No config or locale changes.
+
+    - 🐛 **Killing stacked mobs no longer raises the count.** UpgradeableSpawners announces a stack's replacement mob twice, and Limits counted both, so each kill from a stack added one to the island's count until the spawner was blocked. Each mob is now counted once, however many spawn events it gets. [PR #325](https://github.com/BentoBoxWorld/Limits/pull/325)
+    - 🐛 **Counts drop when a mob dies**, not when its body disappears. Plugins that remove dead mobs themselves no longer leave them counted, and armor stands broken by a player are now subtracted. [PR #324](https://github.com/BentoBoxWorld/Limits/pull/324)
+
+    These fixes don't correct counts that have already drifted. After upgrading, run `/[admin_command] limits calc all entities` once (e.g. `/bsbadmin limits calc all entities`).
+
+    [Release v1.33.2](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.2)
+
+??? warning "What's new in v1.33.1 — Java 25 required, golem dupe fixed"
+    **Released:** 2026-12-12
+
+    Compatibility: BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25.
+
+    - 🔺 **Built for Java 25.** The server must run Java 25 or newer, on every supported Minecraft version (Paper 1.21.11 also runs on Java 25). Servers that must stay on Java 21 should stay on Limits 1.33.0. Minecraft 26.3 and 26.4 are now supported.
+    - 🐛 **Golem dupe fixed.** With `async-golums` on (the default), an iron or snow golem built upside down or on its side spawned without its blocks being removed. The blocks are now found and removed in every orientation; if they can't be found, the golem doesn't spawn. Thanks to @daniel-skopek. [PR #321](https://github.com/BentoBoxWorld/Limits/pull/321)
+    - 🔡 **French translation reviewed** throughout. If you edited or regenerated `fr.yml`, delete it so the new translation is copied in.
+    - **Clearer error when BentoBox is missing:** a Limits jar placed in `plugins/` without BentoBox now reports the missing dependency instead of a `NoClassDefFoundError`.
+    - Releases are now also published on CurseForge and Hangar.
+
+    [Release v1.33.1](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.1)
 
 ??? note "What's new in v1.33.0 — shared limits across dimensions"
     **Released:** 2026-11-07
