@@ -265,6 +265,56 @@ def _fetch_server_count() -> int:
     return n
 
 
+# ---------------------------------------------------------------------------
+# Platform support (Paper / Pumpkin), from data/platforms.csv
+# ---------------------------------------------------------------------------
+
+PUMPKIN_REPO = "https://github.com/BentoBoxWorld/BentoBox-rs"
+_platforms_cache: dict = {}
+
+
+def _load_platforms() -> dict:
+    """Rows of data/platforms.csv keyed by component name."""
+    if not _platforms_cache:
+        with open("data/platforms.csv", newline="") as csvfile:
+            for row in csv.DictReader(csvfile):
+                _platforms_cache[row["component"]] = row
+    return _platforms_cache
+
+
+def _platform_note(name: str, base: str) -> str:
+    """Admonition saying whether a game mode or addon runs on Pumpkin.
+
+    ``base`` is the relative path from the calling page to the docs root.
+    Components with no row in platforms.csv are Paper only and get no note.
+    """
+    row = _load_platforms().get(name)
+    if not row:
+        return ""
+    pumpkin = f"{base}Pumpkin/index.md"
+    status = row["pumpkin"]
+    if status == "planned":
+        return (
+            f'!!! note "Paper only for now"\n'
+            f"    {name} is planned for [BentoBox for Pumpkin]({pumpkin}) but is not "
+            f"there yet. See the [roadmap]({PUMPKIN_REPO}/blob/main/ROADMAP.md).\n\n"
+        )
+    since = f" since {row['since']}" if row["since"] else ""
+    if status == "supported":
+        title = "Also on Pumpkin"
+    else:
+        title = "Also on Pumpkin, with gaps"
+    text = (
+        f'!!! success "{title}"\n'
+        f"    {name} is part of [BentoBox for Pumpkin]({pumpkin}){since}. Commands, "
+        f"menus and file formats match this page; config files are TOML, and "
+        f"[some things differ]({base}Pumpkin/Differences.md)."
+    )
+    if row["note"]:
+        text += f" {row['note']}"
+    return text + "\n\n"
+
+
 def define_env(env):
 
     @env.macro
@@ -341,6 +391,8 @@ def define_env(env):
     **{addon_name}** is currently in **Beta**.\n
     Keep in mind that **you are more likely to encounter bugs** and **some features might not be stable**.\n\n"""
 
+        result += _platform_note(addon_name, "../../")
+
         result += f"""!!! info "Useful links"
     - [GitHub repository](https://github.com/BentoBoxWorld/{addon_name})
     ([Releases](https://github.com/BentoBoxWorld/{addon_name}/releases))
@@ -348,6 +400,34 @@ def define_env(env):
     - [Development builds](https://ci.codemc.io/job/BentoBoxWorld/job/{addon_name})
     ([Latest stable build](https://ci.codemc.io/job/BentoBoxWorld/job/{addon_name}/lastStableBuild/))"""
 
+        return result
+
+    @env.macro
+    def platform_support(name: str, base: str = "../../"):
+        """Pumpkin support note for a game mode or addon page."""
+        return _platform_note(name, base)
+
+    @env.macro
+    def platform_matrix():
+        """Table of every game mode and addon that runs, or will run, on Pumpkin."""
+        labels = {
+            "supported": "✅ Yes",
+            "partial": "🟡 Yes, with gaps",
+            "planned": "🕒 Planned",
+        }
+        result = "| Game mode or addon | Paper | Pumpkin | Notes |\n| --- | --- | --- | --- |\n"
+        for kind in ("gamemode", "addon"):
+            for row in _load_platforms().values():
+                if row["kind"] != kind:
+                    continue
+                folder = "gamemodes" if kind == "gamemode" else "addons"
+                status = labels.get(row["pumpkin"], row["pumpkin"])
+                if row["since"]:
+                    status += f" ({row['since']})"
+                result += (
+                    f"| [{row['component']}](../{folder}/{row['component']}/index.md) "
+                    f"| ✅ Yes | {status} | {row['note']} |\n"
+                )
         return result
 
     @env.macro

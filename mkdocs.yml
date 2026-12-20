@@ -8,12 +8,18 @@ edit_uri: ""
 nav:
     - Home: index.md
     - Getting Started:
-        - "How To Install": BentoBox/Install-Bentobox.md
+        - "Paper or Pumpkin?": Pumpkin/index.md
+        - "Install on Paper": BentoBox/Install-Bentobox.md
+        - "Install on Pumpkin": Pumpkin/Install.md
         - "Your First 30 Minutes": BentoBox/First-Steps.md
         - "Choosing a Game Mode": gamemodes/Comparison.md
         - "Set a BentoBox world as the server's default world": BentoBox/Set-a-BentoBox-world-as-the-server-default-world.md
         - Glossary: Glossary.md
     - "Player Guide": BentoBox/Player-Guide.md
+    - Pumpkin:
+        - "BentoBox for Pumpkin": Pumpkin/index.md
+        - "Install on Pumpkin": Pumpkin/Install.md
+        - "What's Different": Pumpkin/Differences.md
     - Admin Guides:
         - "Protection, Flags & Ranks": "BentoBox/Island-Protection,-Flags-&-Ranks.md"
         - "Teams & Ranks": BentoBox/About/Teams.md

@@ -40,6 +40,9 @@ A language file that contains all the in-game text for BentoBox or an addon in a
 ## Owner
 The player who created an island or has had ownership transferred to them. There is always exactly one owner per island. Owners have full control over their island settings and team.
 
+## Paper
+The Java Minecraft server most BentoBox servers run on, along with Spigot and other servers based on it. Most of these docs describe BentoBox for Paper. See also [Pumpkin](#pumpkin).
+
 ## Placeholder
 A short code like `%bskyblock_island_name%` that other plugins can use to display BentoBox data — for example in chat, scoreboards, or holograms. BentoBox uses PlaceholderAPI. See [Placeholders](BentoBox/Placeholders.md).
 
@@ -48,6 +51,9 @@ The main command players use to interact with a game mode. For BSkyBlock it is `
 
 ## Protection Range
 The radius of the area around an island centre that is protected. No other player can build, break, or interact in this area without permission. Always smaller than or equal to half the [island distance](#island-distance). Can be expanded by admin command or player permission.
+
+## Pumpkin
+A Minecraft server written in Rust. BentoBox for Pumpkin is one plugin file (`bentobox.wasm`) that holds the game modes and addons, with no addons folder. See [BentoBox for Pumpkin](Pumpkin/index.md).
 
 ## Rank
 A trust level assigned to players in relation to a specific island. From lowest to highest: **Banned**, **Visitor**, **Coop**, **Trusted**, **Member**, **Sub-Owner**, **Owner**. Ranks control what actions a player can take on an island. See [Teams](BentoBox/About/Teams.md).
