@@ -209,6 +209,18 @@ You just need to add CheckMeOut to your project as dependency. You can use Maven
         }
         ```
 
+## Changelog
+
+??? note "What's new in v1.2.1"
+    **Released:** 2026-12-12
+
+    Compatibility: BentoBox 2.7.1+ · Minecraft 1.21.3 – 26.4 · Java 17+ (Minecraft 26.x needs Java 25). No config changes.
+
+    - 🔡 Simplified Chinese (`zh-CN`) translation updated.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    [Release v1.2.1](https://github.com/BentoBoxWorld/CheckMeOut/releases/tag/1.2.1)
+
 ## Translations
 
 {{ translations("CheckMeOut") }}

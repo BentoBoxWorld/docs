@@ -136,6 +136,7 @@ Biomes,BIOMES_WORLD_PROTECTION,Biome Island limitation,GRASS_BLOCK,Toggle requir
 CauldronWitchery,CAULDRON_WITCHERY_ISLAND_PROTECTION,Cauldron Witchery Protection,CHICKEN_SPAWN_EGG,Toggle who can use cauldron witchery on this island.,PROTECTION,BASIC,VISITOR_RANK,VISITOR_RANK,OWNER_RANK
 Challenges,CHALLENGES_WORLD_PROTECTION,Challenges Island limitation,GRASS_BLOCK,Toggle requirement for players to be on their island to complete a challenge,WORLD_SETTING,BASIC,true,,
 Challenges,CHALLENGES_ISLAND_PROTECTION,Challenges protection,COMMAND_BLOCK,Toggle who can complete challenges.,PROTECTION,BASIC,VISITOR_RANK,VISITOR_RANK,OWNER_RANK
+DeathChest,DEATH_CHEST_ACCESS,Death chests,CHEST,Who may open and break other players' death chests on the island. The default comes from chest.team-access in the addon's config.yml.,PROTECTION,BASIC,MEMBER_RANK,VISITOR_RANK,OWNER_RANK
 Greenhouses,GREENHOUSE,Greenhouses,GREEN_STAINED_GLASS,Toggle who can control greenhouses.,PROTECTION,BASIC,VISITOR_RANK,VISITOR_RANK,OWNER_RANK
 IslandFly,ISLAND_FLY_PROTECTION,Fly prevention,ELYTRA,Toggle who can fly on your island.,PROTECTION,ADVANCED,MEMBER_RANK,VISITOR_RANK,OWNER_RANK
 MagicCobblestoneGenerator,MAGIC_COBBLESTONE_GENERATOR,Magic Generator,DIAMOND_PICKAXE,Toggle to enable or disable all Magic Generators on the whole island.,SETTING,BASIC,true,,

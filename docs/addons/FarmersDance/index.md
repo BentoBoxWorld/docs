@@ -44,11 +44,23 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 
 ## Compatibility
 
-- [x] BentoBox - 1.20.0 version
-
-Addon is build on Minecraft 1.19.2 and BentoBox 1.20.0 version.
+- [x] BentoBox 2.4.0 or later
+- [x] Minecraft 1.21.4 – 26.4
+- [x] Java 21 or later (Minecraft 26.x needs Java 25)
 
 Addon supports all Game mode addons.
+
+## Changelog
+
+??? note "What's new in v1.2.3"
+    **Released:** 2026-12-12
+
+    No gameplay changes.
+
+    - Now published for Minecraft 1.21.5 – 26.4, and on CurseForge and Hangar as well as Modrinth.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    [Release v1.2.3](https://github.com/BentoBoxWorld/FarmersDance/releases/tag/1.2.3)
 
 ## Translations
 

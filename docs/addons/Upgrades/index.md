@@ -28,7 +28,7 @@ Upgrades are **not** defined in `config.yml`. The latest file is [here](https://
 
 Three sections are read — `block-limits-upgrade`, `entity-limits-upgrade` and `entity-group-limits-upgrade` — but they do **not** create upgrades. They tell Upgrades which limits it owns, so the [Limits](../Limits/index.md) addon's own permission-based limits are suppressed for them and the two do not fight over the same limit. **Only the key names matter** (`HOPPER`, `CHICKEN`, `group1`…); the tier values beneath them are ignored and kept only so older files still load. A `gamemodes:` block can override the set per game mode.
 
-`disabled-gamemodes` (game modes where Upgrades is inactive) and `chat-input-escape` (the string that cancels a chat prompt in the admin panels, default `END`) also apply. Everything else is inert: sections such as `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` and `command-icon` in a config from an older version can be deleted, because existing files are not rewritten on upgrade.
+`disabled-gamemodes` (game modes where Upgrades is inactive) and `chat-input-escape` (a word that cancels an admin panel prompt when it is asked in chat, default `END`) also apply. Everything else is inert: sections such as `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` and `command-icon` in a config from an older version can be deleted, because existing files are not rewritten on upgrade.
 
 !!! warning "Upgrading from before 1.0.4"
     An `entity-limits-upgrade` entry used to take effect only if the same entity also appeared in the removed `entity-icon` section. Entity entries take effect on their own, so if you had an entity listed without a matching icon, its Limits permissions are now suppressed.
@@ -97,12 +97,17 @@ The three Limits rewards all use the **same reward editor** and let you raise a 
 | Setting | What it does |
 |---|---|
 | **Type** | Click to cycle between `BLOCK`, `ENTITY`, and `ENTITY_GROUP`. Choose `BLOCK` to limit a block such as a hopper. |
-| **Target** | The thing being limited. Type it in chat. For `BLOCK` use a Bukkit [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) name (e.g. `HOPPER`, `CHEST`); for `ENTITY` an [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) name (e.g. `CHICKEN`); for `ENTITY_GROUP` a group name that **matches a group defined in the Limits addon**. |
+| **Target** | The thing being limited. Type it when asked; upper or lower case and a `minecraft:` prefix are fine, and the panel checks it. The target must match the **Type**: `BEE` needs `ENTITY`, not `BLOCK`. For `BLOCK` use a Bukkit [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) name (e.g. `HOPPER`, `CHEST`); for `ENTITY` an [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) name (e.g. `CHICKEN`); for `ENTITY_GROUP` a group name that **matches a group defined in the Limits addon**. |
 | **Amount** | How much the limit is raised **per level**. Accepts a plain number or a formula using the [Formula Variables](#formula-variables) (e.g. `1`, or `[level] * 2`). |
 
 4. List the same Target under the matching section of `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` or `entity-group-limits-upgrade`) so the Limits addon's permission-based limit for it is suppressed — see [What `config.yml` does](#what-configyml-does).
 
 A green pane in the reward editor means the configuration is valid; a red pane means a required field (usually the Target) is still missing.
+
+!!! warning "The limit must already exist in the Limits addon"
+    Upgrades raises a limit; it can't create one. If the block, entity or group has no base limit in the Limits addon's `config.yml` (or from a permission), it is unlimited and the upgrade does nothing. From 1.1.0, the console warns about this.
+
+    Also from 1.1.0, every reward is checked before the price is taken. If a reward is set up wrongly, the player isn't charged, and the console says what to fix.
 
 !!! tip "Different blocks need different upgrades or tiers"
     Each Limits reward targets a single block/entity/group. To raise the limit on several block types, add a separate Limits reward for each one — either as multiple rewards on the same tier or as separate upgrades — and give each its own Target.
@@ -169,6 +174,23 @@ Permissions are granted automatically by the addon based on upgrade configuratio
 The `UpgradeAPI` class is exposed for other addons to query and modify upgrade data programmatically. See the JavaDocs linked from the addon description above.
 
 ## Changelog
+
+!!! warning "What's new in v1.1.0 — requires BentoBox 3.25.0 and Java 25"
+    **Released:** 2026-12-08
+
+    Compatibility: BentoBox API 3.25.0+ · Minecraft 1.21.5 – 26.3 · Java 25 · Limits optional.
+
+    - 🔺 **BentoBox 3.25.0 and Java 25 are required.** Update BentoBox first.
+    - 🐛 **Limit upgrades no longer charge for nothing.** Every reward is checked before the price is taken. If one can't be applied, the player keeps their money and level, and the console says what is wrong.
+    - 🐛 **Limit upgrades are saved.** Raised limits were lost on restart.
+    - 🔡 **19 new languages**, and the French, Japanese, Polish and Simplified Chinese translations are complete.
+    - 🔡 **Admin prompts in dialogs.** Admins type values in a dialog with a text box where the server supports it. Set `island.dialogs.prompts: false` in BentoBox's `config.yml` to keep asking in chat.
+
+    🔺 **Check your limit upgrades.** After updating, look for `LimitsReward` warnings in the console. Each reward's type must match its target, and the target must have a base limit in the Limits addon. See [Configuring a limit reward](#configuring-a-limit-reward). Players who already paid for an upgrade that did nothing are not refunded.
+
+    🔡 **Locale note:** if you edited a locale file, add the new keys from the jar's copy, or delete yours to get the new one. Missing keys show in English.
+
+    [Release v1.1.0](https://github.com/BentoBoxWorld/Upgrades/releases/tag/1.1.0)
 
 ??? note "What's new in v1.0.5"
     **Released:** 2026-08-03

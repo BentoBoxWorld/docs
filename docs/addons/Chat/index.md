@@ -109,6 +109,18 @@ You can [sponsor](https://github.com/sponsors/tastybento) to get more addons lik
 
     [Release v1.4.1](https://github.com/BentoBoxWorld/Chat/releases/tag/1.4.1)
 
+??? note "What's new in v1.4.2"
+    **Released:** 2026-12-12
+
+    Compatibility: BentoBox API 3.14+ · Minecraft 1.21.5 – 26.4 · Java 21 (Minecraft 26.x needs Java 25). No config or locale changes.
+
+    - 🐛 **Island chat goes to the right island.** When two players used `/[player_command] chat` with a message at the same time, one player's message could be sent to the other's island.
+    - 🔺 **BentoBox 3.14 is now the minimum.** The addon won't load on older versions.
+    - Now published on CurseForge.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    [Release v1.4.2](https://github.com/BentoBoxWorld/Chat/releases/tag/1.4.2)
+
 ## Translations
 
 {{ translations("Chat") }}
