@@ -68,7 +68,7 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
 === "Player commands"
     - `/[player_command] likes`: opens GUI for adding / removing likes, dislikes or star. 
     - `/[player_command] likes top`: opens GUI that display Top islands by Likes, Dislikes or Stars
-    - `/[player_command] likes view <player>`: opens GUI that shows who add likes or stars to the island.
+    - `/[player_command] likes view <player>`: opens GUI that shows who add likes or stars to the island. If a player has several islands, it uses the one they are standing on if they are a member of it, and otherwise their primary island. The `island_*` placeholders work the same way.
 
 === "Admin commands"
     - `/[admin_command] likes`: opens Admin GUI.
@@ -127,6 +127,24 @@ You can find more information how BentoBox custom GUI's works here: [Custom GUI'
     2. adding permission to island owner: `[gamemode].likes.icon.[MATERIAL]`
         
     Be aware, PLAYER_HEAD will be converted to island owner head.
+
+## Changelog
+
+!!! warning "What's new in v2.6.0 — multi-island support; requires BentoBox 3.25.0 and Java 25"
+    **Released:** 2026-12-12
+
+    Compatibility: BentoBox API 3.25.0+ · Minecraft 1.21.5 – 26.4 · Java 25.
+
+    - 🔺 **BentoBox 3.25.0 and Java 25 are required.** Update BentoBox first. Servers on an older BentoBox should stay on Likes 2.5.0.
+    - 🏝️ **Players with several islands.** Visiting from the top panel goes to the island shown, and warping is only offered on the island that has the owner's warp sign. `likes view`, the viewer button and the `island_*` placeholders use the island the player is standing on if they are a member of it, and otherwise their primary island. The admin "online" filter lists every island of each online player.
+    - 🔡 **Typed input in dialogs.** Likes now asks in a dialog with a text box where the server supports it. Set `island.dialogs.prompts: false` in BentoBox's `config.yml` to keep asking in chat. In chat, only BentoBox's confirm word accepts a confirmation.
+    - 🐛 Top lists are sorted again when likes change, deleted islands are removed from them, and `top_*` placeholders are empty instead of causing an error when the list is too short.
+
+    ⚙️ **Panel note:** if you edited your own copy of `panels/view_panels.yml`, change its four `tipped_arrow{CustomPotionColor:…}` icons to `tipped_arrow[potion_contents={custom_color:…}]`, or delete the file to get the new default.
+
+    🔡 **Locale note:** messages for bad numbers and the cancel, done and confirm words now come from BentoBox's own `prompts.*` entries. The addon's `conversations.confirm-string`, `deny-string`, `exit-string`, `cancel-string`, `numeric-only`, `not-valid-value` and `prefix` entries are no longer used.
+
+    [Release v2.6.0](https://github.com/BentoBoxWorld/Likes/releases/tag/2.6.0)
 
 ## Translations
 

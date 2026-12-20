@@ -439,11 +439,21 @@ Try booting your server up while adding a single plugin at a time to find out wh
 **Why?**
 
 This is often the situation.
-While setting the default world of your server to be the Gamemode addon's world, you forgot to specify the right generator for said world in the `bukkit.yml` file.
+While setting the default world of your server to be the Gamemode addon's world, you forgot to specify the right generator for said world in the `bukkit.yml` file. On Paper 26.4 and later, the generator goes in [`config/paper-global.yml`](BentoBox/Set-a-BentoBox-world-as-the-server-default-world.md#paper-264-and-later) instead.
 
 **Solutions**
 
 Make sure you followed each step of [this tutorial](BentoBox/Set-a-BentoBox-world-as-the-server-default-world.md) thoroughly.
+
+##### The server runs an early Paper 26.4 build
+
+**Why?**
+
+Paper 26.4 builds before 26.4.1 build 79 ignore plugin world generators, so island worlds get vanilla terrain ([PaperMC/Paper#14561](https://github.com/PaperMC/Paper/issues/14561)).
+
+**Solutions**
+
+Use Paper 26.3, or 26.4.1 build 79 or later. Chunks that were already generated keep their vanilla terrain.
 
 ##### The `use-own-generator` option from the Gamemode's config is set to `true`
 

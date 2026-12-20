@@ -7,7 +7,7 @@ Created and maintained by [tastybento](https://github.com/tastybento).
 {{ addon_description("TwerkingForTrees") }}
 
 !!! info "Compatibility"
-    Requires **BentoBox 3.14.0** or newer, **Minecraft 1.21.3 – 1.21.4**, and **Java 21**.
+    Requires **BentoBox 3.14.0** or newer, **Minecraft 1.21.5 – 26.4**, and **Java 21** (Minecraft 26.x needs Java 25).
 
 ## Installation
 
@@ -73,6 +73,13 @@ effects:
 ## Translations
 
 {{ translations("TwerkingForTrees") }}
+
+??? note "What's new in v1.6.1"
+    **Released:** 2026-12-12
+
+    No gameplay changes. Now published for Minecraft 26.2 – 26.4, and on CurseForge. Minecraft 1.21.3 and 1.21.4 are no longer listed, because BentoBox 3.14 doesn't run on them.
+
+    [Release v1.6.1](https://github.com/BentoBoxWorld/TwerkingForTrees/releases/tag/1.6.1)
 
 ??? warning "What's new in v1.6.0 — Breaking changes"
     **Released:** 2026-06-01

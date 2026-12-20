@@ -7,7 +7,7 @@ Created and maintained by [BONNe](https://github.com/BONNe).
 {{ addon_description("VoidPortals", beta=True) }}
 
 !!! info "Compatibility"
-    Requires **BentoBox 3.14.0** or newer, **Minecraft 1.21+**, and **Java 21**.
+    Requires **BentoBox 3.14.0** or newer, **Minecraft 1.21.5 – 26.4**, and **Java 21** (Minecraft 26.x needs Java 25).
 
 ## Installation
 
@@ -24,6 +24,16 @@ VoidPortals adds a single world setting flag. Toggle it per world from the Game 
 ## Translations
 
 {{ translations("VoidPortals") }}
+
+??? note "What's new in v1.6.2"
+    **Released:** 2026-12-12
+
+    No gameplay changes.
+
+    - Now published for Minecraft 26.x up to 26.4, and on CurseForge.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    [Release v1.6.2](https://github.com/BentoBoxWorld/VoidPortals/releases/tag/1.6.2)
 
 ??? note "What's new in v1.6.1"
     **Released:** 2026-06-01

@@ -117,6 +117,17 @@ You can [sponsor](https://github.com/sponsors/tastybento) to get more addons lik
 
 ## Changelog
 
+??? note "What's new in v1.10.2"
+    **Released:** 2026-12-12
+
+    Compatibility: BentoBox API 1.15.4+ · Minecraft 1.21.5 – 26.4 · Java 21 (Minecraft 26.x needs Java 25). No config changes.
+
+    - 🔡 New Traditional Chinese (`zh-TW`) translation.
+    - Now published for Minecraft 26.2 – 26.4, and on CurseForge.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    [Release v1.10.2](https://github.com/BentoBoxWorld/Bank/releases/tag/1.10.2)
+
 ??? note "What's new in v1.10.1"
     **Released:** 2026-06-21
 

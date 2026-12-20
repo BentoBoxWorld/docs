@@ -43,9 +43,9 @@ Welcome to a world where the ocean is both your sanctuary and your greatest thre
 
 | Feature             | Supported                         |
 |---------------------|------------------------------------|
-| Minecraft Version   | ✅ 1.21.4+ (not compatible with older versions) |
-| BentoBox Version    | ✅ 3.3.0 or later                  |
-| Java Version        | ✅ Java 21                         |
+| Minecraft Version   | ✅ 1.21.5 – 26.4 (not compatible with older versions) |
+| BentoBox Version    | ✅ 3.2.3 or later                  |
+| Java Version        | ✅ Java 21 (Minecraft 26.x needs Java 25) |
 
 ## Player command
 
@@ -82,6 +82,18 @@ Commands can be found [here](Commands).
 Placeholders can be found [here](Placeholders).
 
 ## Changelog
+
+??? note "What's new in v1.1.2"
+    **Released:** 2026-12-12
+
+    Compatibility: BentoBox API 3.2.3+ · Minecraft 1.21.5 – 26.4 · Java 21 (Minecraft 26.x needs Java 25). On Paper 26.4, read the [world generation warning](../../BentoBox/Release-Notes.md) first.
+
+    - 🏠 **Players can manage their homes.** `/po homes`, `/po renamehome` and `/po deletehome` worked only for operators. Their permissions (`poseidon.island.homes`, `.renamehome` and `.deletehome`) now default to everyone. To keep them operator-only, negate them in your permissions plugin.
+    - `config.yml` comments now say which `deaths` settings affect realm levels with Level 2.29.0 and later. No settings changed.
+    - Now published on CurseForge and Hangar as well as Modrinth.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    [Release v1.1.2](https://github.com/BentoBoxWorld/poseidon/releases/tag/1.1.2)
 
 ??? note "What's new in v1.1.1"
     **Released:** 2026-06-28

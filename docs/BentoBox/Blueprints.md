@@ -155,6 +155,8 @@ Copying and pasting happen a little at a time, so large islands don't freeze the
 
 If island creation causes lag, lower `paste-time-budget` first.
 
+From 3.26.0, progress is shown above the hotbar: `Building: N%` to the player whose island is being created, and `Copied N%` or `Building: N%` to an admin copying or pasting a blueprint.
+
 ## Troubleshooting
 
 **"At least one bedrock block must be in a blueprint!"**

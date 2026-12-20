@@ -2,7 +2,27 @@
 
 Highlights of recent BentoBox releases for server admins. For every change, see the [GitHub releases](https://github.com/BentoBoxWorld/BentoBox/releases). Game modes and addons list their own changes at the bottom of their pages.
 
-!!! warning "What's new in v3.25.1 — false \"not a standalone plugin\" warning on Paper 1.21.x"
+!!! warning "What's new in v3.26.0 — Minecraft 26.4 support & progress in the action bar"
+    **Released:** 2026-12-12
+
+    A feature release. Compatibility: Paper Minecraft 1.21.5 – 26.4, Java 25+.
+
+    🔺 **Paper 26.4: island worlds can get vanilla terrain.** Paper 26.4 ignored the terrain that plugins generate, so new island worlds, or new chunks in existing ones, can come out as normal overworld terrain ([PaperMC/Paper#14561](https://github.com/PaperMC/Paper/issues/14561)). Paper merged a fix on 2026-12-20, first included in **Paper 26.4.1 build 79**, which is still an alpha build. Don't run island worlds on an earlier 26.4 build. Paper 26.3 is not affected and is the safe choice until you have tested a fixed build on a copy of your server.
+
+    🔺 **World generators have moved on Paper 26.4.** Paper reads them from `world-generators:` in `config/paper-global.yml` and no longer reads `bukkit.yml`. This matters if a BentoBox world is your server's default world. See [Paper 26.4 and later](Set-a-BentoBox-world-as-the-server-default-world.md#paper-264-and-later).
+
+    - **Minecraft 26.4.** The new mobs and items are covered by the existing protection flags: Frostbite counts as a hostile mob, and Ice Balls get the usual projectile checks.
+    - 🔡 **Progress in the action bar.** Island creation shows a single `Building: N%` above the hotbar instead of chat lines with estimates and block counts. Blueprint copying shows `Copied N%`, and admins now see progress when pasting a blueprint.
+    - 🔡 **French translation reviewed.** Messages now use the informal *tu*, and the purge confirmation tells admins to type `confirm`, the word that works.
+    - **For addon developers:** `User.sendActionBar(...)` and `BlueprintPaster.withProgress(user)`. See [Action bar messages](Developer-Documentation.md#action-bar-messages).
+
+    ⚠️ **Known gap on 26.4:** Brittle Ice breaks when any living entity walks on it, and the server doesn't say who caused it, so BentoBox cannot stop visitors from breaking an island's brittle ice.
+
+    🔡 **Locale note:** `commands.island.create.pasting.progress` replaces `estimated-time`, `blocks` and `entities` in the same section. It is translated in every bundled language. If you edited `fr.yml`, compare it with the new file, because almost every message has changed.
+
+    [Release v3.26.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.26.0)
+
+??? warning "What's new in v3.25.1 — false \"not a standalone plugin\" warning on Paper 1.21.x"
     **Released:** 2026-12-04
 
     A bug fix release for 3.25.0. Compatibility: Paper Minecraft 1.21.5 – 26.3, Java 25+.

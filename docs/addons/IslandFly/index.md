@@ -73,6 +73,18 @@ You can find the latest config file: [config.yml](https://github.com/BentoBoxWor
 ??? question "I have a bug, where should I report it?"
     Please add it to the list [here](https://github.com/BentoBoxWorld/IslandFly/issues).
 
+## Changelog
+
+??? note "What's new in v1.14.4"
+    **Released:** 2026-12-12
+
+    Compatibility: BentoBox API 1.15.4+ · Minecraft 1.21.1 – 26.4 · Java 17+ (Minecraft 26.x needs Java 25). No gameplay changes.
+
+    - Now published for Minecraft 26.2 – 26.4, and on CurseForge.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    [Release v1.14.4](https://github.com/BentoBoxWorld/IslandFly/releases/tag/1.14.4)
+
 ## Translations
 
 {{ translations("IslandFly") }}

@@ -252,6 +252,22 @@ Addon introduces 2 BentoBox protection flags:
 ??? question "How can I allow|disallow island members to change visiting location?"
     Island owners (and members with `CHANGE_SETTINGS` allowance) can edit `RANKED_COMMANDS` access via Settings panel. There will be `/[player_cmd] visit setlocation` command in listing.
 
+## Changelog
+
+!!! warning "What's new in v1.8.0 — requires BentoBox 3.25.0 and Java 25"
+    **Released:** 2026-12-17
+
+    Compatibility: BentoBox API 3.25.0+ · Minecraft 1.21.5 – 26.4 · Java 25. No config changes.
+
+    - 🔺 **BentoBox 3.25.0 and Java 25 are required.** Update BentoBox first. Servers on an older BentoBox should stay on Visit 1.7.0.
+    - 🔡 **Typed input in dialogs.** Visit now asks in a dialog with a text box where the server supports it. Set `island.dialogs.prompts: false` in BentoBox's `config.yml` to keep asking in chat. In chat, only BentoBox's confirm word accepts a confirmation.
+    - 🔡 Simplified Chinese translation updated.
+    - `plugin.yml` now depends on BentoBox: Paper gives a clear message if BentoBox is missing, and BentoBox can move the jar to the addons folder if it was put in `plugins/` by mistake.
+
+    🔡 **Locale note:** messages for bad numbers and the cancel, done and confirm words now come from BentoBox's own `prompts.*` entries. The addon's `conversations.confirm-string`, `deny-string`, `exit-string`, `cancel-string`, `numeric-only`, `not-valid-value` and `prefix` entries are no longer used.
+
+    [Release v1.8.0](https://github.com/BentoBoxWorld/Visit/releases/tag/1.8.0)
+
 ## Translations
 
 {{ translations("Visit") }}

@@ -52,10 +52,15 @@ The addon works through three stages and stops at the first that succeeds.
 ### deathchest
 **Command**: `/[player command] deathchest`
 **Aliases**: `deaths`, `grave`
-**Description**: Lists your death chests, newest first, with where each one is and how long it has left.
+**Description**: Opens a panel with one icon per death chest, showing where it is, how long it has left and how many item stacks the addon is holding. Left click claims held items; right click teleports to the chest.
 **Permission**: `[gamemode].deathchest`. Default: `true`.
 
 Chests held by the addon rather than placed in the world are shown as held instead of with coordinates.
+
+### deathchest list
+**Command**: `/[player command] deathchest list`
+**Description**: Lists your death chests in chat instead of the panel. The numbers are the ones used by `claim` and `tp`.
+**Permission**: `[gamemode].deathchest`. Default: `true`.
 
 ### deathchest claim {number}
 **Command**: `/[player command] deathchest claim {number}`
@@ -71,7 +76,7 @@ This is how a player recovers a chest that could not be placed in the world. It 
 **Permission**: `[gamemode].deathchest.teleport`. Default: `true`.
 **Example**: `/[player command] deathchest tp 1`
 
-Requires `commands.allow-teleport` to be `true` in `config.yml`. A chest with no block in the world cannot be visited — claim it instead.
+Requires `commands.allow-teleport` to be `true` in `config.yml`. It only goes to chests on your own islands. A chest with no block in the world cannot be visited — claim it instead.
 
 ### admin deathchest
 **Command**: `/[admin command] deathchest`
@@ -120,7 +125,7 @@ The setting is saved to the `debug` option in `config.yml` — see [Debug](#debu
 
 | Permission | Default | Description |
 |---|---|---|
-| `[gamemode].deathchest` | `true` | Use `/[player command] deathchest` to list chests and claim held items |
+| `[gamemode].deathchest` | `true` | Use `/[player command] deathchest` to see your chests and claim held items |
 | `[gamemode].deathchest.teleport` | `true` | Use `/[player command] deathchest tp {number}` |
 | `[gamemode].deathchest.maxchests.<number>` | `false` | How many death chests the player may have at once, e.g. `bskyblock.deathchest.maxchests.5`. Overrides `chest.max-per-player`. `0` means unlimited |
 | `[gamemode].deathchest.expiry.<number>` | `false` | How many minutes the player's death chests last, e.g. `bskyblock.deathchest.expiry.120`. Overrides `chest.expiry-minutes`. `0` means never |
@@ -136,9 +141,9 @@ If the chest block goes away for a reason the addon did not cause — a world ed
 
 ## Holograms
 
-A floating label above each death chest makes it easy to spot from a distance. It shows **Death Chest** and the name of the player who died.
+A floating label above each death chest makes it easy to spot from a distance. It shows **Death Chest**, the name of the player who died and a countdown to when the chest expires.
 
-The text is the `deathchest.hologram` entry in the addon's locale files. It uses MiniMessage formatting, can span several lines, and `[player]` is replaced with the player's name. Set it to an empty string to turn holograms off.
+The text is the `deathchest.hologram` entry in the addon's locale files. It uses MiniMessage formatting, can span several lines, and `[player]` is replaced with the player's name and `[time]` with the countdown. Set it to an empty string to turn holograms off.
 
 Holograms are never saved into the world: each one is recreated when its chunk loads and removed with its chest, so a crash or a deleted record cannot leave one behind.
 
@@ -148,6 +153,7 @@ The owner can always open or break their own death chest. Anyone else is refused
 
 - **The `DEATH_CHEST_ACCESS` island flag** decides, by rank, who else may open or break a death chest on that island. Island owners change it in their island settings like any other protection flag. Its default comes from `chest.team-access`: members and above when `true`, the owner only when `false`.
 - Another player only gets in while the chest's owner is **still in that island's team**. A player who was kicked, or left, does not have their chest looted by the team they left.
+- **PvP looting** is off by default. With `pvp.killer-can-loot` on, a player who kills another player can also open and break the victim's death chest. See [Killer can loot](#killer-can-loot).
 - `chest.protect-from-explosions` keeps death chests out of creeper, TNT and bed explosion block lists.
 - `chest.protect-from-hoppers` stops hoppers and hopper minecarts pulling items out of death chests. Hoppers can still put items in.
 - A chest placed next to a death chest does not join it into a double chest, so a hopper under the ordinary half cannot drain it either.
@@ -287,6 +293,18 @@ chest:
   protect-from-hoppers: true
 ```
 
+### Killer can loot
+Let a player who kills another player open and break the victim's death chest. The victim keeps access too.
+
+When this is on, a player killed on an island that has PvP turned on gets their chest at the kill site, even if it isn't their island, so the killer can reach it. Kills over the void still send the chest to the victim's island. The island's own protection, such as who may open containers, still applies to the killer.
+
+The killer is always recorded, so turning this on later also covers chests that already exist.
+
+```yml
+pvp:
+  killer-can-loot: false
+```
+
 ### Store experience
 Store the player's dropped experience with the chest and give it back when it is opened.
 
@@ -333,6 +351,28 @@ It can also be toggled in game, without a restart, with `/[admin command] deathc
 ```yml
 debug: false
 ```
+
+## Changelog
+
+!!! warning "What's new in v1.1.0 — panel, holograms, access flag & PvP looting"
+    **Released:** 2026-12-17
+
+    Compatibility: BentoBox API 3.24.0+ · Minecraft 26.1.2 – 26.4 · Java 25.
+
+    - 🔡 **Death chest panel.** `/[player command] deathchest` opens a panel. The chat list is now `/[player command] deathchest list`.
+    - 🔡 **Holograms** above death chests, with a countdown. See [Holograms](#holograms).
+    - 🔺🔡 **`DEATH_CHEST_ACCESS` island flag.** Island owners choose who may open other players' death chests. See [Protection](#protection).
+    - ⚙️ **Limits by permission** for the number of chests and how long they last. See [Permissions](#permissions).
+    - 🔡 **Admin `give` and `tp` commands**, and a `debug` toggle.
+    - ⚙️🔡 **PvP looting**, off by default. See [Killer can loot](#killer-can-loot).
+    - ⚙️ **Hopper protection**, on by default. If players use hoppers to empty their own death chests, set `chest.protect-from-hoppers: false`.
+    - 🐛 Death chests no longer join with a chest placed beside them.
+
+    🔺 **`chest.team-access: false` now lets the island owner in.** It used to mean that only the player who died could open the chest. Server operators can now open any death chest on an island.
+
+    🔡 **Locale note:** if you customized `deathchest.hologram`, add `[time]` to it to show the countdown.
+
+    [Release v1.1.0](https://github.com/BentoBoxWorld/DeathChest/releases/tag/1.1.0)
 
 ## Translations
 
