@@ -40,6 +40,7 @@ Material for MkDocs reaches end of life on 2026-11-05, but the repo stays builda
   - `placeholders.csv` — All placeholder variables across BentoBox and addons
   - `flags.csv` — Protection flags (type, icon, description, defaults, ranks)
   - `minecraft-block-and-entity.json` — Block/entity icon CSS class mapping
+  - `platforms.csv` — Which game modes/addons run on Pumpkin (`supported`, `partial`, `planned`), since which BentoBox-rs version, and a short note on gaps. Components with no row are Paper only.
 - `docs/stylesheets/` — Custom CSS loaded via `extra_css` in `mkdocs.yml`
   - `bentobox-theme.css` — Blueprint palette override for the Material slate scheme (navy/cyan; Space Grotesk + Inter Tight + JetBrains Mono). Also defines all `.bb-*` layout classes used exclusively by `docs/index.md`.
   - `icons-minecraft-0.5.css` — Minecraft block/entity icon sprites
@@ -60,6 +61,12 @@ The `mkdocs-macros-plugin` allows Jinja2 macro calls inside Markdown files. Macr
 - `{{ placeholders_source("SourceName") }}` — Renders placeholders from a specific addon/source
 - `{{ flags_bundle("FLAG_TYPE") }}` — Renders a table of flags by type (e.g., `PROTECTION`, `SETTING`) across all sources
 - `{{ flags_source("SourceName", "FLAG_TYPE") }}` — Renders flags for a specific source
+- `{{ platform_support("Name") }}` — Pumpkin support note from `data/platforms.csv`. `addon_description()` already includes it, so game mode and addon pages get it automatically.
+- `{{ platform_matrix() }}` — Paper/Pumpkin support table (used on `docs/Pumpkin/index.md`)
+
+### Pumpkin platform
+
+BentoBox also runs on the Pumpkin server as BentoBox-rs (https://github.com/BentoBoxWorld/BentoBox-rs, local clone `~/Minecraft/pumpkin/bentobox-rs`): one `.wasm` plugin with game modes and addons built in, TOML config, `bentobox:`-prefixed permissions, no PlaceholderAPI. Shared pages stay platform-neutral; Pumpkin-specific content lives in `docs/Pumpkin/`. When BentoBox-rs releases, update `data/platforms.csv` and `docs/Pumpkin/`.
 
 ### Adding a New Game Mode or Addon
 

@@ -54,7 +54,7 @@ hide:
         <span class="bb-step-time">5 min</span>
       </div>
       <p class="bb-step-title">Install BentoBox</p>
-      <p class="bb-step-body">Drop the plugin in <code>/plugins</code>, restart Paper, you have a server.</p>
+      <p class="bb-step-body">Drop the plugin in <code>/plugins</code>, restart Paper, you have a server. Running Pumpkin? Use <a href="Pumpkin/Install">BentoBox for Pumpkin</a>.</p>
       <a href="BentoBox/Install-Bentobox" class="bb-step-link">Read guide &rarr;</a>
     </div>
     <div class="bb-step-card">

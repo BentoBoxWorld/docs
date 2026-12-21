@@ -1,0 +1,23 @@
+component,kind,pumpkin,since,note
+AOneBlock,gamemode,supported,0.1.0,"Bosses from MythicMobs and phases that need money are not there yet."
+BSkyBlock,gamemode,supported,0.1.0,
+AcidIsland,gamemode,partial,0.1.0,"Purified water, vent offerings and rain that spares cold and dry biomes are not there yet."
+CaveBlock,gamemode,planned,,
+SkyGrid,gamemode,planned,,
+Boxed,gamemode,planned,,
+Level,addon,partial,0.1.0,"Top tens by day, week and month, donated blocks, chest contents and `level setvalue` are not there yet."
+Challenges,addon,partial,0.1.0,"Team challenges, money rewards and the in-game editor are not there yet. Edit challenges in their `.json` file."
+Warps,addon,supported,0.1.0,"Only the island owner can place the warp sign."
+InvSwitcher,addon,partial,0.1.0,"Inventories for each island and the economy option are not there yet."
+Border,addon,planned,,
+Limits,addon,planned,,
+Biomes,addon,planned,,
+MagicCobblestoneGenerator,addon,planned,,
+Bank,addon,planned,,
+Likes,addon,planned,,
+Visit,addon,planned,,
+IslandFly,addon,planned,,
+Upgrades,addon,planned,,
+ControlPanel,addon,planned,,
+Greenhouses,addon,planned,,
+CheckMeOut,addon,planned,,
