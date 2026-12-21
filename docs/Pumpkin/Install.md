@@ -23,16 +23,19 @@ This page installs BentoBox on a [Pumpkin](https://pumpkinmc.org) server. For Pa
 
     Without `spawn_protection = 0`, players may be unable to break blocks on the first island, because Pumpkin protects the middle of every overworld, the game worlds included. Without `allow_flight = true`, players can be kicked for flying when they fall into the void.
 
-4. Download **one** of these files from the [releases page](https://github.com/BentoBoxWorld/BentoBox-rs/releases) and put it in the server's `plugins` folder:
+4. Download **one** of these files and put it in the server's `plugins` folder:
 
     | File | Contains |
     | --- | --- |
-    | `bentobox.wasm` | AOneBlock, BSkyBlock and AcidIsland, with all the addons |
-    | `bentobox-oneblock.wasm` | AOneBlock only, no addons |
-    | `bentobox-bskyblock.wasm` | BSkyBlock only, no addons |
-    | `bentobox-acidisland.wasm` | AcidIsland only, no addons |
+    | `bentobox-oneblock.wasm` | AOneBlock, with Level, Challenges, Warps and InvSwitcher |
+    | `bentobox-bskyblock.wasm` | BSkyBlock, with Level, Challenges, Warps and InvSwitcher |
+    | `bentobox-acidisland.wasm` | AcidIsland, with Level, Challenges, Warps and InvSwitcher |
+    | `bentobox.wasm` | All three game modes, with Level, Challenges, Warps and InvSwitcher |
 
-    Install only one file. The smaller ones are for servers that want a single game mode.
+    The single game mode files are on [Pumpkin's plugin marketplace](https://market.pumpkinmc.org) and the [releases page](https://github.com/BentoBoxWorld/BentoBox-rs/releases). `bentobox.wasm` is only on the releases page, because it is over the marketplace's 5 MB limit. Pumpkin has no command to install plugins, so download the file and copy it into `plugins` yourself.
+
+    !!! warning "Install only one file"
+        All four files are called `bentobox` inside, so Pumpkin loads only the first one and refuses the others ("another file declares the same name"). To run more than one game mode on a server, use `bentobox.wasm`.
 
 5. Start the server. When it asks, allow the plugin to write to its data folder.
 6. Join and type `/ob`, `/island` or `/ai`.
@@ -47,9 +50,21 @@ You should be good to go!
     allowed_permissions = ["fs.write.data"]
     ```
 
-## Turning game modes and addons off
+## Changing files
 
-There is no addons folder: everything is in the one file, and there is no setting to turn a part off. If you want only one game mode, install its single game mode file instead of `bentobox.wasm`.
+All the files keep their data in the same place, `plugins/data/bentobox/`. You can change from one to another, for example from `bentobox-oneblock.wasm` to `bentobox.wasm` to add BSkyBlock, and keep your islands. Stop the server, swap the file and start it again.
+
+There is no addons folder: the addons are inside the plugin file, and there is no setting to turn one off.
+
+??? tip "Running Pumpkin on Linux"
+    - The nightly `pumpkin-ARM64-Linux` build needs glibc 2.43, so it won't start on older distributions such as RHEL 9 or Oracle Linux 9 (glibc 2.34).
+    - The nightly `-musl` build is older and refuses the plugin with "built against an unsupported version of the API".
+
+    One way around both is to run the glibc build in a newer distribution's container, for example with Podman and Fedora 44:
+
+    ```bash
+    podman run -it --rm -p 25565:25565 -v ~/pumpkin:/srv:Z -w /srv registry.fedoraproject.org/fedora:44 ./pumpkin
+    ```
 
 ## Commands
 

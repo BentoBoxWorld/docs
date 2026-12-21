@@ -53,7 +53,7 @@ The main command players use to interact with a game mode. For BSkyBlock it is `
 The radius of the area around an island centre that is protected. No other player can build, break, or interact in this area without permission. Always smaller than or equal to half the [island distance](#island-distance). Can be expanded by admin command or player permission.
 
 ## Pumpkin
-A Minecraft server written in Rust. BentoBox for Pumpkin is one plugin file (`bentobox.wasm`) that holds the game modes and addons, with no addons folder. See [BentoBox for Pumpkin](Pumpkin/index.md).
+A Minecraft server written in Rust. BentoBox for Pumpkin is a single plugin file (such as `bentobox-oneblock.wasm`) that holds a game mode and the addons, with no addons folder. See [BentoBox for Pumpkin](Pumpkin/index.md).
 
 ## Rank
 A trust level assigned to players in relation to a specific island. From lowest to highest: **Banned**, **Visitor**, **Coop**, **Trusted**, **Member**, **Sub-Owner**, **Owner**. Ranks control what actions a player can take on an island. See [Teams](BentoBox/About/Teams.md).

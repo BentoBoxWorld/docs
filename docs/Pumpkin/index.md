@@ -3,7 +3,7 @@
 BentoBox runs on two kinds of server:
 
 - **Paper** (and Spigot-based servers). This is the BentoBox most of these docs describe: a Java plugin with addons as separate jars.
-- **[Pumpkin](https://pumpkinmc.org)**, the Minecraft server written in Rust. **BentoBox for Pumpkin** ([BentoBox-rs](https://github.com/BentoBoxWorld/BentoBox-rs)) is one plugin file that holds the game modes and addons.
+- **[Pumpkin](https://pumpkinmc.org)**, the Minecraft server written in Rust. **BentoBox for Pumpkin** ([BentoBox-rs](https://github.com/BentoBoxWorld/BentoBox-rs)) is one plugin file that holds a game mode, or all of them, together with the addons.
 
 The game is the same on both. Players use the same commands and menus. Phase files, blueprints, challenges, menu layouts and translations use the same formats, so the rest of these docs apply to Pumpkin as well. Where a page doesn't apply, it says so at the top.
 
@@ -14,7 +14,8 @@ The game is the same on both. Players use the same commands and menus. Phase fil
 
 | | Paper | Pumpkin |
 | --- | --- | --- |
-| What you install | BentoBox jar, plus a jar for each game mode and addon in `plugins/BentoBox/addons/` | One `.wasm` file in `plugins/`. No addons folder. |
+| What you install | BentoBox jar, plus a jar for each game mode and addon in `plugins/BentoBox/addons/` | One `.wasm` file in `plugins/`, for one game mode or all three, with the addons inside. No addons folder. |
+| Where to get it | [download.bentobox.world](https://download.bentobox.world), Hangar, Modrinth, GitHub | [Pumpkin marketplace](https://market.pumpkinmc.org), GitHub |
 | Game modes and addons | All of them | AOneBlock, BSkyBlock and AcidIsland, plus Level, Challenges, Warps and InvSwitcher (see below) |
 | Settings | `config.yml` (YAML) for each addon | `config.toml` (TOML) for each game, in `plugins/data/bentobox/` |
 | Database | YAML, JSON, MySQL, MariaDB, PostgreSQL, MongoDB, SQLite | JSON files |
