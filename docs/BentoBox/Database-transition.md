@@ -13,3 +13,10 @@ The default database for BentoBox is one that stores files on the file system us
 8. You are done!
 9. You can leave the database as the transition database, or you can now change it to the single database option, e.g., MYSQL.
 
+## Moving from YAML
+
+YAML is no longer supported as a database. From BentoBox 3.26.1, BentoBox disables itself at startup if the database type is `YAML` or one of the `YAML2...` transition options. Your data is not changed when this happens.
+
+To keep old YAML data, install BentoBox 3.26.0 and follow the steps above using `YAML2JSON`. When the migration is complete, set the database type to `JSON` and update BentoBox. If you have no YAML data to keep, just set the type to `JSON`.
+
+This only affects the database. Configuration files such as `config.yml` still use YAML.
