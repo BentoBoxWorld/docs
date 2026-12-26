@@ -18,7 +18,7 @@ The game is the same on both. Players use the same commands and menus. Phase fil
 | Where to get it | [download.bentobox.world](https://download.bentobox.world), Hangar, Modrinth, GitHub | [Pumpkin marketplace](https://market.pumpkinmc.org), GitHub |
 | Game modes and addons | All of them | AOneBlock, BSkyBlock and AcidIsland, plus Level, Challenges, Warps and InvSwitcher (see below) |
 | Settings | `config.yml` (YAML) for each addon | `config.toml` (TOML) for each game, in `plugins/data/bentobox/` |
-| Database | YAML, JSON, MySQL, MariaDB, PostgreSQL, MongoDB, SQLite | JSON files |
+| Database | JSON, MySQL, MariaDB, PostgreSQL, MongoDB, SQLite | JSON files |
 | Permissions | `bskyblock.island.team.invite` | `bentobox:bskyblock.island.team.invite` |
 | Placeholders | Through PlaceholderAPI, in any plugin | Only in BentoBox's own messages, menus and signs |
 | Other plugins | Vault, PlaceholderAPI, Multiverse and others | None yet |
